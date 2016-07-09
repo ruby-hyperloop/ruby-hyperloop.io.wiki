@@ -1,6 +1,6 @@
 ## Problem
 
-I have a Reactrb app I have been writing which has component in component in component (about 5 levels deep). The inner child component needs to tell the outermost component to reload its JSON and re-render. I have been using callbacks between components for children to speak to their parent, but its all feeling spaghetti like now as there are so many layers of components.
+I have a Reactrb app I have been writing which has component in component in component (about 5 levels deep). The inner child component needs to tell the outermost component to reload its JSON and re-render. I have been using callbacks between components for children to speak to their parent, but it's all feeling spaghetti like now as there are so many layers of components.
 
 Outside of Reactrb I've looked at Redux and Flux, but don't see how they fit in here.
 
@@ -8,11 +8,11 @@ What I want is a way of an inner component to send a message to the outermost co
 
 ## Answer
 
-Flux is a pattern, not a framework, but as you guessed its what you need! Happily we built the fundamental constructs you will need to implement a flux loop right into Reactrb!
+Flux is a pattern, not a framework, but as you guessed it's what you need! Happily we built the fundamental constructs you will need to implement a flux loop right into Reactrb!
 
 I'll start with a basic implementation. I'll add some real world hints later to keep your code clean!
 
-In your top level component use the export_state directive to you guessed it... export the state out side of the component.
+In your top level component use the export_state directive to you guessed it... export the state outside of the component.
 
 This does two things:
 * It makes the state variable a class level instance variable, so all instances of that top level component (but you probably will only have one) share that state variable.
