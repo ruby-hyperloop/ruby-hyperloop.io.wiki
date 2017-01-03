@@ -85,9 +85,11 @@ end
 
 ## Authorization 
 
-Authorization is baked into an Operation so the Operation will not execute if the authorization check fails. 
+`Operation`s executing on the client side are subject whatever Authorization policies are defined.  For example if an `Operation` attempts to read or update a Model, the Model's access policies will be enforced.  This is sufficient as the only access that the client has is through the models, so protecting the models will protect the server.
 
-> [MITCH, would it make sense for the authorization check to be preformed automatically on both the client and the server? There is huge advantage of this step being client side as we can easily configure the UI elements in our components based on knowing what the acting_user can or cannot do,and it is very nice that that logic is spelled out to us in the Operation but it feels like there needs to be a catch-all where the check is re-preformed as it would be if we were calling in through an API] 
+On the other hand an Operation executing on the Server has access to the entire server environment.  For example consider an Operation that uses the payment processor API, client access to server side operations must therefore be regulated independently of the model policies.   
+
+To regulate client access to server regulations, the policy mechanism defines the `allow_operation` regulation which can be defined either in the Operation itself, or in a Policy:
 
 ```ruby
 # the regulation can be defined directly in the operation class:
