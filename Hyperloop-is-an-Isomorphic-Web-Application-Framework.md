@@ -1,7 +1,7 @@
 # This page contains speculative potential direction for Hyperloop
 
 ## Background
-I have been thinking about our conversation about where to take Hyperloop. I believe we need to put a stake down that declares a ‘better’ architecture for a web application that borrows from the best of what is available today yet differentiates itself by overcoming some of the negative affects of the status quo. 
+We have been thinking about where to take Hyperloop and believe we need to put a stake down that declares a ‘better’ architecture for a web application that borrows from the best of what is available today yet differentiates itself by overcoming some of the negative affects of the status quo. 
 
 Also, I have been thinking long and hard about the key benefit Hyperloop can offer, and I believe it comes down to developer productivity (or conversely not wasting developer time) – allowing developers to do more, faster. This is what Rails offered (and still does) BUT you have to accept the constraints of multi page applications and overload your servers. 
 
@@ -29,29 +29,16 @@ Baking in authorization is also key. One system should govern who can do what an
 
 ## Proposal
 
-Hyperloop is an **Isomorphic Web Application Framework.** which elevates the core principal of DRY to eliminate the replication of code in a highly responsive modern web application where computation is distributed between the clients (browsers or apps) and the servers. 
+An Isomorphic Web Application (IWA) Framework as far as is practical shields the developer from worry about *where* code runs, and lets the developer focus on *what* the code should do.  In addition like any framework is supports a standardized structure so that code can easily be partioned, maintained and reused.  Hyperloop divides code into the following types:
 
-<<< Mitch says:  Not to happy with this >>>
-
-An Isomorphic Application consists of: 
-
++ **Models** for accessing data and encapsulating business objects
++ **Operations** for mutating data and encapsulating business logic
 + **Components** for interfacing with the user and encapsulating user interactions
-+ **Models** for accessing data and encapsulating business objects
-+ **Operations** for mutating data and encapsulating business logic
-
-<<< How is this? >>>
-
-An Isomorphic Web Application Framework as far as is practical shields the developer from worry about *where* code runs, and lets the developer focus on *what* the code should do.  In addition like any framework is supports a standardized structure so that code can easily be partioned, maintained and reused.  Hyperloop divides code into the following types:
-
-+ **Models** for accessing data and encapsulating business objects
-+ **Operations** for mutating data and encapsulating business logic
 + **Decorators** for providing reusable methods that can be used by the components
-+ **Components** for interfacing with the user and encapsulating user interactions
 + **Stores** to provide a common access point for components to update and read state
++ **Routers** for matching routes to components
 
 You will notice that there are no "controllers", ... blah blah ... going to bed but operations + decorators take care of the function of controllers.
-
-(don't forget Routers)
 
 Summary:
 
