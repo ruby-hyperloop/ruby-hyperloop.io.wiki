@@ -1,4 +1,33 @@
-[This page contains speculative potential direction for Hyperloop]
+# This page contains speculative potential direction for Hyperloop
+
+## Background
+I have been thinking about our conversation about where to take Hyperloop. I believe we need to put a stake down that declares a ‘better’ architecture for a web application that borrows from the best of what is available today yet differentiates itself by overcoming some of the negative affects of the status quo. 
+
+Also, I have been thinking long and hard about the key benefit Hyperloop can offer, and I believe it comes down to developer productivity (or conversely not wasting developer time) – allowing developers to do more, faster. This is what Rails offered (and still does) BUT you have to accept the constraints of multi page applications and overload your servers. 
+
+Alternatively, to take advantage of the huge distributed processing power of client machines (an iPhone is more powerful than Cray’s used to be) you need to think about your UI as being an application on its own right written in JavaScript so you end up with this multi-layered monster of UI, API, controllers, push notifications, models, microservices, etc etc. In multi languages and technologies, all need testing and all needing teams of people to change anything. Innovation is sacrificed by the enormous weight of administration. 
+
+Does it have to be this way? No! 
+
+The answer however is not as simple as redefining the View layer or just moving to one Isomorphic language. You need to think about the whole web application stack and propose an architecture and set of technologies which do not take you down this path. 
+
+What would an ideal web application architecture look like – what would be the goals?
+
++ Highly responsive UI (React based UI)
++ Distributed processing (uses client as appropriate)
++ API optional (used if needed for extensibility)
++ Client data synchronization as a part of the infrastructure (not application logic)
++ One set of business objects - models (available to client or server code)
++ Business logic mutation layer (easy to change and easy to test, runs on client or server)
++ One authorization system (for access and data distribution)
++ Database agnostic (through models)
++ One language Ruby (which will compile where needed – JS, Webasm, C via Crystal)
+
+I think the mutation layer is important. https://github.com/cypriss/mutations this is clearly the base idea taken into TRB (the syntax is very similar) but in my opinion, is the very best part of TRB. The idea of keeping all your business logic in just one place is such a strong one and I believe a fundamental part of defining a new web architecture. Using the models is a great way to render data, the models describe the business objects well, but in not specifying where and how data is modified leads to spaghetti code. Defining an architectural lawyer where all data mutations exist (aligned with authorization) I think is key. The argument then about the need for an API is secondary - an API is necessity if you for example are giving 3rd party development access. The API layer then of course access the models for read and the mutations for writing data. The mutation code could be client or server (depending on the application).  I guess what I am saying is that the HyperMesh approach should not argue to overload the models, but take the view that the point of the model layer is to wrap the database. 
+
+Baking in authorization is also key. One system should govern who can do what and what data is pushed to which client. Again, I don’t see this as a role of the model layer but something that works with the models, that data distribution technology and the mutation (business logic) layer. 
+
+## Proposal
 
 Hyperloop is an **Isomorphic Web Application Framework.** which elevates the core principal of DRY to eliminate the replication of code in a highly responsive modern web application where computation is distributed between the clients (browsers or apps) and the servers. 
 
