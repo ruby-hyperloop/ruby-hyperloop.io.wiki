@@ -1,2 +1,4 @@
-[Draft of website content describing 2017 Hyperloop Project Goals]
+[This page contains speculative potential direction for Hyperloop]
+
+
 
