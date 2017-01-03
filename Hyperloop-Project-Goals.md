@@ -1,4 +1,22 @@
 [This page contains speculative potential direction for Hyperloop]
 
+**Hyperloop is an Isomorphic Web Application architecture.**
+
+
+
+Summary:
+1) we will definitely use the Mutation/Operation concept but it needs a name like "Operation" that is a superset of mutation
+2) "Operations" (aka mutations) are useful extension to a simple "method" because they
+2a) give some structure and convention on naming
+2b) make it clear that unlike a normal "method" there really is no instance data, and that this is just a stateless method
+2c) provides useful helpfulness like param typing and defaults, and validations
+2d) provides a common return value (as a promise) that is transparent to where the method actually executes. This allows Operations to be easily made server_only without effecting the client code
+3) Extend the Policy mechanism to regulate which channels can call which server_only Operations. Like other regulations make it so the regulation can be placed either in a Channel policy (refering to the operations) or vice versa where the regulation is in the Operation, and refers to the channels that have access.
+4) for simplicity the server_only key is all that is needed to move the codes execution to the server and use RPCs from the client. If the developer wishes to "hide" the code from the client the block can be wrapped with an unless RUBY_ENGINE == 'opal' guard
+5) The only difference between mutations and operations is that mutations will persist some changes to the database.
+6) No need to implement Trailblazer 2.0 railway style DSL at this time
+Also I learned this:
+Its important to talk about "Isomorphic Applications" as opposed to isomorphic code. A lot of code in an isomorphic app will NOT run "everywhere".
+
 
 
