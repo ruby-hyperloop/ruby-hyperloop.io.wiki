@@ -1,6 +1,6 @@
 [This page contains speculative potential direction for Hyperloop]
 
-Hyperloop is an **Isomorphic Web Application Architecture.** which elevates the core principal of DRY to eliminate the replication of code in a highly responsive modern web application where computation is distributed between the clients (browsers or apps) and the servers. 
+Hyperloop is an **Isomorphic Web Application Framework.** which elevates the core principal of DRY to eliminate the replication of code in a highly responsive modern web application where computation is distributed between the clients (browsers or apps) and the servers. 
 
 An Isomorphic Application consists of: 
 
