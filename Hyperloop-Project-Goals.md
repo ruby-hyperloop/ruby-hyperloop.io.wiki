@@ -28,5 +28,45 @@ Summary:
 
 7 Also I learned this: Its important to talk about "Isomorphic Applications" as opposed to isomorphic code. A lot of code in an isomorphic app will NOT run "everywhere".
 
+# Operations
+
+```ruby
+# Define a command that signs up a user.
+class UserSignup < Hyperloop::Mutation::Base
+
+   ...allow_access to the currently logged in user channel.... <- some macro to do this
+   # HyperLoop::Mutations use syntax consistent with React::Component::Base
+   # here email and name are required, newsletter_subscribe is optional
+    param :email, type: String, matches: EMAIL_REGEX
+    param :name, type: String
+    param newsletter_subscribe: false, type: Boolean
+
+   # Instead of the render method we have the execute method
+   # execute is called only if the inputs validate. It does your business action.
+   execute(:server_only) do
+    user = User.create!(params)
+    NewsletterSubscriptions.create(email: params.email, user_id: user.id) if params.newsletter_subscribe
+    # have to figure out how the below works... I am figuring that you have server side mutations as well
+    UserMailer.async(:deliver_welcome, user.id)
+    user
+  end
+end
+```
+
+## Authorization 
+
+```ruby
+# the regulation can be defined directly in the operation class:
+class UserSignup < HyperLoop::Operation
+  allow_operation { acting_user } # must have a logged in user to do this operation
+  # allow_operation { acting_user.admin? } # would mean only admins could do the operation
+end
+
+# alternatively the regulations can be grouped in a general policy class (i.e. ApplicationPolicy or OperationPolicy)
+class OperationPolicy
+  allow_operation(UserSignup, SomeOtherOperation) { acting_user }
+end
+```
+
 
 
