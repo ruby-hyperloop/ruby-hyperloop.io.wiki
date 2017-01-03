@@ -40,6 +40,13 @@ An Isomorphic Web Application (IWA) Framework as far as is practical shields the
 
 You will notice that there are no "controllers", ... blah blah ... going to bed but operations + decorators take care of the function of controllers.
 
+Considerations
+
++ Rails caching - where with no controllers?
++ Validations in the models and also in the Operations?
++ The Hyperloop framework should recommend a testing strategy (can we test the Operations outside the browser?)
++ How coupled to Rails should this be? Elixir, Erlang and Phoenix calling?
+
 Summary:
 
 1 we will definitely use the Mutation/Operation concept but it needs a name like "Operation" that is a superset of mutation
