@@ -42,7 +42,8 @@ class UserSignup < Hyperloop::Mutation::Base
     param newsletter_subscribe: false, type: Boolean
 
    # Instead of the render method we have the execute method
-   # execute is called only if the inputs validate. It does your business action.
+   # execute is called only if the inputs validate and the acting_user is authorized  
+   # It does your business action. 
    execute(:server_only) do
     user = User.create!(params)
     NewsletterSubscriptions.create(email: params.email, user_id: user.id) if params.newsletter_subscribe
@@ -54,6 +55,10 @@ end
 ```
 
 ## Authorization 
+
+Authorization is baked into an Operation so the Operation will not execute if the authorization check fails. 
+
+> [MITCH, would it make sense for the authorization check to be preformed automatically on both the client and the server? There is huge advantage of this step being client side as we can easily configure the UI elements in our components based on knowing what the acting_user can or cannot do,and it is very nice that that logic is spelled out to us in the Operation but it feels like there needs to be a catch-all where the check is re-preformed as it would be if we were calling in through an API] 
 
 ```ruby
 # the regulation can be defined directly in the operation class:
