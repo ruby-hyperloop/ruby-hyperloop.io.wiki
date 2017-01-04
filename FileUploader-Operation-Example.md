@@ -2,7 +2,7 @@
 
 This example shows how Operations can be run on the client or the server.  In this case `CreateCloudTempUrl` and `CopyFromTempUrl` are authorized to run on the server after being invoked on the client, while `Upload` is designed to run on the client.  However the invocation is the same regardless of where the the Operation actually executes.  
 
-The policy regulation `allow_remote_operation` authorizes and Operation to be invoked from the client, as long as the provided block returns a truthy value *when the request is made.*  
+The policy regulation `allow_remote_operation` authorizes and Operation to be invoked from the client, as long as the provided block returns a truthy value *when the request is made.*  If no block is given `true` is assumed.
 
 So for example
 
