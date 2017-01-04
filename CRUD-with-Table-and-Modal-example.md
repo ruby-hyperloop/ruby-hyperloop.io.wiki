@@ -6,7 +6,7 @@ The Squad::Admin component renders a table with one line per squad and there are
 
 I have chosen this example as it perfectly illustrates the mess of UI, Models and business logic distributed throughout the front end and (post API) Trailblazer Operation code. Also it will hopefully illustrate the amount of code saving of a IWA (Isomorphic Web Application) architecture vs a Component/API/Controller/Concept/Model architecture.
 
-## Code as-is before refactoring
+## Code before refactoring
 
 Here is the big Admin component: (yes, I know its a huge component)
 
@@ -556,70 +556,7 @@ end
 
 ```
 
-And finally some API tests
-
-```ruby
-require 'test_helper'
-
-class SquadAPIOperationTest < MiniTest::Spec
-  include TestHTTPHelpers
-  include SquaddieTestSetup
-
-  before Squad do
-    api_test_setup
-  end
-
-  describe "GET squad" do
-    it "gets" do
-      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
-      tribe.persisted?.must_equal true
-      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
-      squad.persisted?.must_equal true
-      get "/api/v3/squad/#{squad.id}"
-      last_response.body.must_equal(
-        {
-          id: squad.id, name: "Test squad", mandate: "A valid mandate"
-        }.to_json)
-    end
-    it "gets include objectives" do
-      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
-      tribe.persisted?.must_equal true
-      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
-      squad.persisted?.must_equal true
-      objective = Objective::Create.(objective: {name: "Test objective2", note: "A valid note2", owner_type: "Squad", owner_id: squad.id }).model
-      objective.persisted?.must_equal true
-      get "/api/v3/squad/#{squad.id}?include=objectives"
-      last_response.body.must_equal(
-        {
-          id: squad.id, name: "Test squad", mandate: "A valid mandate",
-          objectives: [{id: objective.id, name: objective.name, note: objective.note}]
-        }.to_json)
-    end
-    it "renders a collection" do
-      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
-      tribe.persisted?.must_equal true
-      first = Squad::Create.(squad: {name: "Test squad 1", mandate: "A valid mandate", tribe_id: tribe.id}).model
-      second = Squad::Create.(squad: {name: "Test squad 2", mandate: "A valid mandate", tribe_id: tribe.id}).model
-      first.persisted?.must_equal true
-      second.name.must_equal "Test squad 2"
-      get "/api/v3/squad"
-      last_response.body.must_equal(
-        {
-          squads: [
-            {
-              id: first.id, name: first.name, mandate: first.mandate
-            },
-            {
-              id: second.id, name: second.name, mandate: second.mandate
-            },
-          ]
-        }.to_json)
-    end
-  end
-end
-```
-
-And finally, finally, finally the concept tests:
+The the Squad concept tests:
 
 ```ruby
 require 'test_helper'
@@ -772,3 +709,74 @@ class SquadCrudTest < MiniTest::Spec
 
 end
 ```
+
+And finally some API tests:
+
+```ruby
+require 'test_helper'
+
+class SquadAPIOperationTest < MiniTest::Spec
+  include TestHTTPHelpers
+  include SquaddieTestSetup
+
+  before Squad do
+    api_test_setup
+  end
+
+  describe "GET squad" do
+    it "gets" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      squad.persisted?.must_equal true
+      get "/api/v3/squad/#{squad.id}"
+      last_response.body.must_equal(
+        {
+          id: squad.id, name: "Test squad", mandate: "A valid mandate"
+        }.to_json)
+    end
+    it "gets include objectives" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      squad.persisted?.must_equal true
+      objective = Objective::Create.(objective: {name: "Test objective2", note: "A valid note2", owner_type: "Squad", owner_id: squad.id }).model
+      objective.persisted?.must_equal true
+      get "/api/v3/squad/#{squad.id}?include=objectives"
+      last_response.body.must_equal(
+        {
+          id: squad.id, name: "Test squad", mandate: "A valid mandate",
+          objectives: [{id: objective.id, name: objective.name, note: objective.note}]
+        }.to_json)
+    end
+    it "renders a collection" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      first = Squad::Create.(squad: {name: "Test squad 1", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      second = Squad::Create.(squad: {name: "Test squad 2", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      first.persisted?.must_equal true
+      second.name.must_equal "Test squad 2"
+      get "/api/v3/squad"
+      last_response.body.must_equal(
+        {
+          squads: [
+            {
+              id: first.id, name: first.name, mandate: first.mandate
+            },
+            {
+              id: second.id, name: second.name, mandate: second.mandate
+            },
+          ]
+        }.to_json)
+    end
+  end
+end
+```
+
+## First refactor - using IWA architecture
+
++ We can get rid of the Controller, API and API tests
++ Concept CRUD code will be refactored to be an Hyperloop Operation
++ Concept test code will be refactored
+
+....
