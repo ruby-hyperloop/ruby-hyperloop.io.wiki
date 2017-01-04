@@ -42,10 +42,10 @@ You will notice that there are no "controllers", ... blah blah ... going to bed 
 
 Considerations
 
-+ Rails caching - where with no controllers?
-+ Validations in the models and also in the Operations?
-+ The Hyperloop framework should recommend a testing strategy (can we test the Operations outside the browser?)
-+ How coupled to Rails should this be? Elixir, Erlang and Phoenix calling?
++ Rails caching - where with no controllers? *Mitch: Somewhere around the routing mechanism I think *
++ Validations in the models and also in the Operations? *Mitch: Trailblazer recommends in operations, we should support that?*
++ The Hyperloop framework should recommend a testing strategy (can we test the Operations outside the browser?) *Mitch: excellent point, not only a strategy but HyperLoop should provide clear test tools - I'll write some notes on this now*
++ How coupled to Rails should this be? Elixir, Erlang and Phoenix calling? *Mitch: IMO we can tie to rails.  Why not tie to rails, makes our life simple, and what is the downside?*
 
 Summary:
 
