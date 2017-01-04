@@ -775,8 +775,8 @@ end
 
 ## First refactor - using IWA architecture
 
-+ We can get rid of the Controller, API and API tests
++ We can get rid of the Controller, Representer, API and API tests
 + Concept CRUD code will be refactored to be an Hyperloop Operation
 + Concept test code will be refactored
 
-....
+....tbc
