@@ -71,19 +71,23 @@ Summary:
 
 ```ruby
 # Define a command that signs up a user.
-class UserSignup < Hyperloop::Mutation::Base
+class UserSignup < Hyperloop::Operation 
+   # note no base, as I doubt you would ever subclass off of something else
+   # thus Operations can only be defined as subclasses of HyperLoop::Operation
 
-   ...allow_access to the currently logged in user channel.... <- some macro to do this
+   # restrict access to the operation to logged in users.
+   allow_remote_access { acting_user }
+
    # HyperLoop::Mutations use syntax consistent with React::Component::Base
    # here email and name are required, newsletter_subscribe is optional
-    param :email, type: String, matches: EMAIL_REGEX
+    param :email, type: String, matches: EMAIL_REGEX # matches would be a cool add to React::Components!
     param :name, type: String
     param newsletter_subscribe: false, type: Boolean
 
    # Instead of the render method we have the execute method
-   # execute is called only if the inputs validate and the acting_user is authorized  
+   # execute is called only if the inputs validate and the acting_user is non-nil (in this case)  
    # It does your business action. 
-   execute(:server_only) do
+   def execute
     user = User.create!(params)
     NewsletterSubscriptions.create(email: params.email, user_id: user.id) if params.newsletter_subscribe
     # have to figure out how the below works... I am figuring that you have server side mutations as well
@@ -97,9 +101,9 @@ end
 
 `Operation`s executing on the client side are subject whatever Authorization policies are defined.  For example if an `Operation` attempts to read or update a Model, the Model's access policies will be enforced.  This is sufficient as the only access that the client has is through the models, so protecting the models will protect the server.
 
-On the other hand an Operation executing on the Server has access to the entire server environment.  For example consider an Operation that uses the payment processor API, client access to server side operations must therefore be regulated independently of the model policies.   
+On the other hand an Operation executing on the Server has access to the entire server environment.  For example consider an Operation that uses a payment processor API - client access to server side operations must therefore be regulated independently of the model policies.   
 
-To regulate client access to server regulations, the policy mechanism defines the `allow_operation` regulation which can be defined either in the Operation itself, or in a Policy:
+To regulate client access to server regulations, the policy mechanism defines the `allow_remote_access` regulation which can be defined either in the Operation itself, or in a Policy:
 
 ```ruby
 # the regulation can be defined directly in the operation class:
@@ -111,6 +115,11 @@ end
 # alternatively the regulations can be grouped in a general policy class (i.e. ApplicationPolicy or OperationPolicy)
 class OperationPolicy
   allow_operation(UserSignup, SomeOtherOperation) { acting_user }
+end
+
+# or even better
+class OperationPolicy
+  UserSignup.allow_operation { acting_user }
 end
 ```
 
