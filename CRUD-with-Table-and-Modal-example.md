@@ -1,14 +1,14 @@
 (incomplete wip)
 
-## This is a real life example taken from my Squaddie application. 
+# This is a real life example taken from my Squaddie application. 
 
 The Squad::Admin component renders a table with one line per squad and there are buttons for Editing, Deleting or creating new Squads. Edit or New open a Dialog over the Table. In this code all reading is done via ReactiveRecord and all writing is done via POST or PUT API calls to the backend.
 
-I choose this example as it perfectly illustrates the mess of UI, Models and business logic distributed throughout the front end and (post API) Trailblazer Operation code. 
+I have chosen this example as it perfectly illustrates the mess of UI, Models and business logic distributed throughout the front end and (post API) Trailblazer Operation code. Also it will hopefully illustrate the amount of code saving of a IWA (Isomorphic Web Application) architecture vs a Component/API/Controller/Concept/Model architecture.
 
-First I will paste all the code as it is today then refactor it as it will be so we can nicely compare.
+## Code as-is before refactoring
 
-Here is the module with the one big Admin component: (yes, I know its a huge component)
+Here is the big Admin component: (yes, I know its a huge component)
 
 ```ruby
 module Components
@@ -43,7 +43,7 @@ module Components
 
       def render
         div.container {
-          if false #state.squads.nil? || state.squads.loading?
+          if state.squads.nil? || state.squads.loading? # this is not working right yet
             br {}
             Shared::Spinner()
           else
@@ -307,5 +307,468 @@ module Components
     end
   end
 end
+```
 
+The comes the controller with the API calls
+
+```ruby
+class API::V3::SquadController < ApplicationController
+
+  respond_to :json
+
+  def show
+    respond API::V3::Squad::Show
+  end
+
+  def index
+    respond API::V3::Squad::Index
+  end
+
+  def create
+    res = run Squad::Create
+    status = res.errors.any? ? 422 : 201
+    respond_with(res.errors.any? ? res.errors : res.model, location: '/', status: status)
+  end
+
+  def update
+    res = run Squad::Update
+    status = res.errors.any? ? 422 : 201
+    respond_with(res.errors.any? ? res.errors : res.model, location: '/', status: status)
+  end
+
+  def destroy
+    res = run Squad::Delete
+    status = res.errors.any? ? 422 : 201
+    respond_with(res.errors.any? ? res.errors : res.model, location: '/', status: status)
+  end
+end
+```
+
+Then the representer (for JSON serialization and de-serialization)
+
+```ruby
+module API::V3
+  module Squad
+    module Representer
+      class Show < Roar::Decorator
+        include Roar::JSON
+        property :id
+        property :name
+        property :mandate
+        property :leader, decorator: API::V3::Member::Representer::Show
+        property :score_count
+        property :objective_count
+        property :key_result_count
+        property :tribe, decorator: API::V3::Tribe::Representer::Show,
+          if: ->(user_options:, **) { user_options["include_tribe"] }
+
+        property :can_delete?
+
+        property :last_score, decorator: API::V3::Score::Representer::Show,
+            if: ->(user_options:, **) { user_options["include_last_score"] }
+
+        collection :objectives, decorator: API::V3::Objective::Representer::Show,
+            if: ->(user_options:, **) { user_options["include_objectives"] }
+
+        collection :possible_parent_objectives, decorator: API::V3::Objective::Representer::Show,
+            if: ->(user_options:, **) { user_options["include_objectives"] }
+      end
+
+      class Index < Roar::Decorator
+        include Roar::JSON
+        collection :to_a, as: :squads, embedded: true, decorator: API::V3::Squad::Representer::Show
+      end
+    end
+  end
+end
+
+```
+
+Then the Squad CRUD concept (operation):
+
+```ruby
+class Squad < ActiveRecord::Base
+
+  def can_delete?
+    (objective_count == 0 && key_result_count == 0 && score_count == 0) ? true : false
+    # false
+  end
+
+  class Create < Trailblazer::Operation
+    include Model
+    model Squad, :create
+    contract do
+      property :name
+      property :mandate
+      property :tribe_id
+      property :leader_id
+
+      validates :tribe_id, presence: true
+      validate :valid_tribe?
+      validates :leader_id, presence: true
+      validate :valid_leader?
+      validates :name, presence: true
+      validates :name, length: {in: 5..30}
+      validates :mandate, presence: true
+      validates :mandate, length: {in: 5..200}
+
+      def valid_tribe?
+        errors.add("tribe_id", "not valid") unless Tribe.find_by_id(tribe_id)
+      end
+
+      def valid_leader?
+        errors.add("leader_id", "not valid") unless Member.find_by_id(leader_id)
+      end
+
+    end
+    def process(params)
+      validate(params[:squad]) do |f|
+        f.save
+        Rails.cache.delete_matched("count/squads")
+      end
+    end
+  end
+
+  class Update < Create
+    action :update
+  end
+
+  class Show < Trailblazer::Operation
+    include Model
+    model ::Squad, :find
+
+    def process(params)
+    end
+  end
+
+
+  class Index < Trailblazer::Operation
+    include Collection
+
+    def process(params)
+    end
+
+    def model!(params)
+      # Squad.includes(:leader, :objectives, :key_results).order(:name)
+      Squad.order(:name)
+    end
+  end
+
+  class Delete < Trailblazer::Operation
+    include Model
+    model Squad, :find
+    def process(params)
+      if model.can_delete?
+        model.destroy
+        Rails.cache.delete_matched("count/squads")
+      else
+        return invalid!
+      end
+    end
+  end
+
+end
+
+```
+
+Then the model:
+
+```ruby
+class Squad < ActiveRecord::Base
+
+  belongs_to :leader, class_name: :Member
+  belongs_to :tribe
+  belongs_to :home_page, class_name: :Page
+
+  has_many :objectives, -> { where is_enabled: true }, as: :owner
+  has_many :squad_members
+  has_many :members, through: :squad_members
+  has_many :key_results, through: :objectives
+  has_many :scores, through: :key_results
+  has_many :stars, through: :scores
+
+  default_scope -> { where(period_id: Period.current.id) }
+
+  # pass 0 for all tribes
+  scope :for_tribe, (lambda do |id|
+      where(tribe_id: id) if id != 0
+    end)
+  scope :for_period, (lambda do |period_id|
+      unscoped.where(period_id: period_id)
+    end)
+
+
+  def last_score
+    self.scores.first
+  end
+
+  def last_scored_at
+    scores.first.created_at if scores.any?
+  end
+
+  def score_count
+    # tested ok
+    Rails.cache.fetch("count/scores/squad/#{self.id}") do
+      self.scores.count
+    end
+  end
+
+  def objective_count
+    # tested ok
+    Rails.cache.fetch("count/objectives/squad/#{self.id}") do
+      objectives.count
+    end
+  end
+
+  def key_result_count
+    #  tested ok
+    Rails.cache.fetch("count/key_results/squad/#{self.id}") do
+      key_results.count
+    end
+  end
+
+  def parent
+    tribe
+  end
+
+  def children
+    nil
+  end
+
+  def set_period_on_create
+    self.period_id = Period.current.id
+    return true
+  end
+
+  def possible_parent_objectives
+    tribe.objectives
+  end
+
+  def name
+    db_name = read_attribute(:name)
+    if db_name && !db_name.downcase.include?("squad") && !db_name.downcase.include?("chapter")
+      db_name += " Squad"
+    end
+    db_name
+  end
+
+end
+
+```
+
+And finally some API tests
+
+```ruby
+require 'test_helper'
+
+class SquadAPIOperationTest < MiniTest::Spec
+  include TestHTTPHelpers
+  include SquaddieTestSetup
+
+  before Squad do
+    api_test_setup
+  end
+
+  describe "GET squad" do
+    it "gets" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      squad.persisted?.must_equal true
+      get "/api/v3/squad/#{squad.id}"
+      last_response.body.must_equal(
+        {
+          id: squad.id, name: "Test squad", mandate: "A valid mandate"
+        }.to_json)
+    end
+    it "gets include objectives" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      squad = Squad::Create.(squad: {name: "Test squad", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      squad.persisted?.must_equal true
+      objective = Objective::Create.(objective: {name: "Test objective2", note: "A valid note2", owner_type: "Squad", owner_id: squad.id }).model
+      objective.persisted?.must_equal true
+      get "/api/v3/squad/#{squad.id}?include=objectives"
+      last_response.body.must_equal(
+        {
+          id: squad.id, name: "Test squad", mandate: "A valid mandate",
+          objectives: [{id: objective.id, name: objective.name, note: objective.note}]
+        }.to_json)
+    end
+    it "renders a collection" do
+      tribe = Tribe::Create.(tribe: {name: "Test tribe", mandate: "A valid mandate"}).model
+      tribe.persisted?.must_equal true
+      first = Squad::Create.(squad: {name: "Test squad 1", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      second = Squad::Create.(squad: {name: "Test squad 2", mandate: "A valid mandate", tribe_id: tribe.id}).model
+      first.persisted?.must_equal true
+      second.name.must_equal "Test squad 2"
+      get "/api/v3/squad"
+      last_response.body.must_equal(
+        {
+          squads: [
+            {
+              id: first.id, name: first.name, mandate: first.mandate
+            },
+            {
+              id: second.id, name: second.name, mandate: second.mandate
+            },
+          ]
+        }.to_json)
+    end
+  end
+end
+```
+
+And finally, finally, finally the concept tests:
+
+```ruby
+require 'test_helper'
+
+class SquadCrudTest < MiniTest::Spec
+  describe "Squad CRUD" do
+    before do
+      Rails.cache.delete_matched("current/company")
+      Rails.cache.delete_matched("count")
+      period = Period::Create.(period: {name: "Period valid 1", start_date: Date.today, end_date: Date.tomorrow}).model
+      Company::Create.(company: {name: "Test company 2"})
+      @member = Member::Create.(member: {first_name: "John", last_name: "Smith",
+        email: "john@smith.com", password: 'AComplicated88test'}).model
+      Period::SetAsCurrentPeriod.run(id: period.id)
+      Period.count.must_equal 1
+      Company.count.must_equal 1
+      Member.count.must_equal 1
+      @tribe = Tribe::Create.(tribe: {name: "Test tribe",
+        mandate: "A valid mandate",
+        leader_id: @member.id
+      }).model
+      @tribe.persisted?.must_equal true
+      @tribe.name.must_equal "Test tribe"
+      @company_objective = Objective::Create.(objective: {name: "Test objective", note: "A valid note",
+        owner_type: "Company", owner_id: Company.current.id
+       }).model
+      @company_objective.persisted?.must_equal true
+    end
+
+    describe "Create" do
+      it "persists valid" do
+        squad = Squad::Create.(squad: {name: "Test squad",
+          mandate: "A valid mandate", tribe_id: @tribe.id,
+          leader_id: @member.id
+        }).model
+        squad.persisted?.must_equal true
+        squad.name.must_equal "Test squad"
+      end
+      it "invalid as too short" do
+        res, op = Squad::Create.run(squad: {name: "T", mandate: "A valid mandate", tribe_id: @tribe.id})
+        res.must_equal false
+        op.model.persisted?.must_equal false
+      end
+    end
+
+    describe "Update" do
+      it "persists valid after update" do
+        squad = Squad::Create.(squad: {name: "A name which is long enough",
+          mandate: "and a mandate", tribe_id: @tribe.id,
+          leader_id: @member.id
+        }).model
+        squad.persisted?.must_equal true
+        Squad::Update.(
+          id:     squad.id,
+          squad: {name: "A brand new name"}).model
+        squad.reload
+        squad.name.must_equal "A brand new name Squad"
+      end
+    end
+
+   describe "Delete" do
+     it "ok to delete" do
+       squad = Squad::Create.(squad: {name: "A name which is long enough",
+         mandate: "and a mandate", tribe_id: @tribe.id,
+         leader_id: @member.id
+        }).model
+       squad.persisted?.must_equal true
+       res, op = Squad::Delete.run(squad)
+       res.must_equal true
+       op.model.persisted?.must_equal false
+     end
+      it "must fail to delete Tribe if it has Squads" do
+        squad = Squad::Create.(squad: {name: "Test tribe",
+          mandate: "A valid mandate", tribe_id: @tribe.id,
+          leader_id: @member.id}
+        ).model
+        squad.persisted?.must_equal true
+        res, op = Tribe::Delete.run(@tribe)
+        res.must_equal false
+        op.model.persisted?.must_equal true
+      end
+     end
+
+     describe "Correct counts from cache" do
+       it "has correct Objective count" do
+         squad = Squad::Create.(squad: {name: "A name which is long enough",
+           mandate: "and a mandate", tribe_id: @tribe.id,
+           leader_id: @member.id
+          }).model
+         squad.persisted?.must_equal true
+         squad.objective_count.must_equal 0
+         squad_objective = Objective::Create.(objective: {name: "Test objective for squad", note: "A valid note",
+           owner_type: "Squad", owner_id: squad.id, parent_id: @company_objective.id
+          }).model
+         squad_objective.persisted?.must_equal true
+         squad.objective_count.must_equal 1
+         squad_objective2 = Objective::Create.(objective: {name: "Test objective 2 for squad", note: "A valid note",
+           owner_type: "Squad", owner_id: squad.id, parent_id: @company_objective.id
+          }).model
+         squad_objective2.persisted?.must_equal true
+         squad.objective_count.must_equal 2
+       end
+       it "has correct KeyResult count" do
+         squad = Squad::Create.(squad: {name: "A name which is long enough",
+           mandate: "and a mandate", tribe_id: @tribe.id,
+           leader_id: @member.id
+          }).model
+         squad.persisted?.must_equal true
+         squad_objective = Objective::Create.(objective: {name: "Test objective for squad", note: "A valid note",
+           owner_type: "Squad", owner_id: squad.id, parent_id: @company_objective.id
+          }).model
+         squad_objective.persisted?.must_equal true
+         squad.objective_count.must_equal 1
+         squad.key_result_count.must_equal 0
+         key_result = KeyResult::Create.(key_result: {name: "Test result", note: "A valid note",
+           objective_id: squad_objective.id
+          }).model
+         key_result.persisted?.must_equal true
+         squad.key_result_count.must_equal 1
+       end
+       it "has correct Score count" do
+         squad = Squad::Create.(squad: {name: "A name which is long enough",
+           mandate: "and a mandate", tribe_id: @tribe.id,
+           leader_id: @member.id
+          }).model
+         squad.persisted?.must_equal true
+         squad_objective = Objective::Create.(objective: {name: "Test objective for squad", note: "A valid note",
+           owner_type: "Squad", owner_id: squad.id, parent_id: @company_objective.id
+          }).model
+         squad_objective.persisted?.must_equal true
+         squad.objective_count.must_equal 1
+         squad.key_result_count.must_equal 0
+         key_result = KeyResult::Create.(key_result: {name: "Test result", note: "A valid note",
+           objective_id: squad_objective.id
+          }).model
+         key_result.persisted?.must_equal true
+         squad.key_result_count.must_equal 1
+         squad.score_count.must_equal 0
+         score = Score::Create.(score: {note: "Test note", key_result_id: key_result.id,
+           achievement: 1, confidence: 1, created_by_id: @member.id}).model
+         score.persisted?.must_equal true
+         squad.score_count.must_equal 1
+         score2 = Score::Create.(score: {note: "Test note2", key_result_id: key_result.id,
+           achievement: 1, confidence: 1, created_by_id: @member.id}).model
+         score2.persisted?.must_equal true
+         squad.score_count.must_equal 2
+       end
+     end
+   end
+
+end
 ```
