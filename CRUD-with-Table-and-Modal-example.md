@@ -1,3 +1,5 @@
+(incomplete wip)
+
 ## This is a real life example taken from my Squaddie application. 
 
 The Squad::Admin component renders a table with one line per squad and there are buttons for Editing, Deleting or creating new Squads. Edit or New open a Dialog over the Table. In this code all reading is done via ReactiveRecord and all writing is done via POST or PUT API calls to the backend.
