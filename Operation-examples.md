@@ -55,15 +55,14 @@ module Operations
     end
 
     class UpdateInterestedUsers < HyperLoop::Operation
-      param :book, type: Book, matcher: -> (book) { !book.interested_users.include? acting_user }
+      param :book, type: Book
       allow_remote_operation { acting_user }
       
       def execute
-        #unless params.book.interested_users.include? acting_user
+        return if params.book.interested_users.include? acting_user
         params.book.interested_users << acting_user
         params.book.save
         UserMailer.book_email(acting_user, params.book)
-        #end
       end
     end
 
