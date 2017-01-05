@@ -3,15 +3,15 @@
 
 + **Decorators** for providing reusable methods that can be used by the components (do we need decorators at this time or could the be a future add - are they necussary to get out the door) 
 + Rails caching - where with no controllers? *Mitch: Somewhere around the routing mechanism I think*
-+ Validations in the models and also in the Operations? *Mitch: Trailblazer recommends in operations, we should support that?*
-+ currently `acting_user` is defined for the sake of regulation only, and is only available on the server side, inside of regulation.  But you are the second person to intuitively believe it should be there... So there is some work to be done to make that happen 👍 
-+ When sending models back to the server should we send the unsaved state or the last saved state?  Both are possible, but certainly just referencing the model in its last saved state is easier.  However imagine you were running on the server and you added a `book` to a cart, and then without saving the cart invoked an operation on the cart.  You would certainly expect the operation to accept the in-memory cart, and then do stuff to it.  So I think in fact we need to send the current unsaved state to the server.  If the server saves it, the changes will get reflected by synchromesh.
 + This leads to the next point.  Lets say an operation is currently authorized for the acting_user.  Okay fine.  But lets say inside that operation we attempt to access some data that is *NOT* authorized for that user.  Do we accept that as okay or abort and rollback.
 + Terminology: "The policy regulation `allow_remote_operation` authorizes and Operation to be invoked from the client" - I think this is unclear as remote just means not-here. I am assuming that in this case you are saying that the operation can be preformed on the server? My view is that the reasons someone would want to specify something must be done on the server are security and practicality, so we need to make it easy for them to designate some code as only running on the server - like `execute_server_only` or something to that affect. 
 
 
 ## Agreed - outstanding
++ Validations in the models and also in the Operations? *Mitch: Trailblazer recommends in operations, we should support that?*
++ currently `acting_user` is defined for the sake of regulation only, and is only available on the server side, inside of regulation.  But you are the second person to intuitively believe it should be there... So there is some work to be done to make that happen 👍 
 + The Hyperloop framework should recommend a testing strategy (can we test the Operations outside the browser?) *Mitch: excellent point, not only a strategy but HyperLoop should provide clear test tools - I'll write some notes on this now*
++ When sending models back to the server should we send the unsaved state or the last saved state?  Both are possible, but certainly just referencing the model in its last saved state is easier.  However imagine you were running on the server and you added a `book` to a cart, and then without saving the cart invoked an operation on the cart.  You would certainly expect the operation to accept the in-memory cart, and then do stuff to it.  So I think in fact we need to send the current unsaved state to the server.  If the server saves it, the changes will get reflected by synchromesh. / Decision is to act as if it were all running on one machine - if an object is passed to an Operation then that's what gets executed (the object in its current state).
 
 ## Closed - resolved
 + we will definitely use the Mutation/Operation concept but it needs a name like "Operation" that is a superset of mutation - we are going with Operation
