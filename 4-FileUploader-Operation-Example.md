@@ -137,9 +137,11 @@ module FileUploader
 
     restricted_server_operation { acting_user }
 
-    execute scope: :server_only, allow_client_access_for: -> { acting_user }
+    execute scope: :server_only, allow_client_access_for: ->() { FileLoader:authorized? }
       [url, uuid]
     end
+
+    # note you have to define an authorized method
 
     def url
       FileUploader.client.get_object_https_url(
@@ -173,8 +175,8 @@ module FileUploader
 
     restricted_server_operation { acting_user }
 
-    def execute
-      FileUploader.client.copy_object(
+    execute scope: :server_only, allow_client_access_for: ->() { FileLoader:authorized? }
+        FileUploader.client.copy_object(
         FileUploader.config[:temp_directory], params.uuid,
         FileUploader.config[:directory], params.uuid,
         'Content-Type' => temp_file.content_type
