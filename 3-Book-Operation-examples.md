@@ -35,10 +35,11 @@ module Operations
 
     class EmailUserAboutBook < HyperLoop::ServerOperation
       # client code knows nothing about UserMailer, so this has to be a Server Operation
+
+      allow_operation { acting_user }
      
       param :book, type: Book
       param :user, type: User
-      allow_operation { acting_user }
 
       execute do
         UserMailer.book_email(params.user, params.book)
