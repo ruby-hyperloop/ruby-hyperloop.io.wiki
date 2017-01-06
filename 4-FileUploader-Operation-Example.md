@@ -137,7 +137,7 @@ module FileUploader
 
     restricted_server_operation { acting_user }
 
-    def execute
+    execute scope: :server_only, allow_client_access_for: -> { acting_user }
       [url, uuid]
     end
 
