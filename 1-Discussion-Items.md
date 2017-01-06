@@ -1,10 +1,19 @@
+Hyperloop is a framework writing rich responsive client applications. (period) 
+What makes HyperLoop unique?
++ You write in Ruby (no JS)
++ Direct access to the shared synchronized application database described by Active Record Models
++ Direct access to server side *Operations*
++ 
+
 
 ## Open - to be discussed
-
-+ **Decorators** for providing reusable methods that can be used by the components (do we need decorators at this time or could the be a future add - are they necussary to get out the door) 
++ **Philosophy 101** The "path of least resistance" should be to write code that is intended to run on the client. Hyperloop supports "server only" operations, and model methods, but these should only be when needed for narrow defined tasks such as connecting to APIs with secure tokens.   In other words a hyperloop application runs on a client but shares a common synchronized database with all other clients, and has access to other server functions via "server side" Operations.  Lets make it really simple:  Hyperloop is a framework writing client applications that includes access to a database that is shared and synchronized with 
++ **Decorators** for providing reusable methods that can be used by the components (do we need decorators at this time or could the be a future add - are they necessary to get out the door) 
 + Rails caching - where with no controllers? *Mitch: Somewhere around the routing mechanism I think*
 + This leads to the next point.  Lets say an operation is currently authorized for the acting_user.  Okay fine.  But lets say inside that operation we attempt to access some data that is *NOT* authorized for that user.  Do we accept that as okay or abort and rollback.
 + Terminology: "The policy regulation `allow_remote_operation` authorizes and Operation to be invoked from the client" - I think this is unclear as remote just means not-here. I am assuming that in this case you are saying that the operation can be preformed on the server? My view is that the reasons someone would want to specify something must be done on the server are security and practicality, so we need to make it easy for them to designate some code as only running on the server - like `execute_server_only` or something to that affect. *Agree that perhaps "remote" is not clear, and elsewhere we use client/server, so perhaps should stick with server.  Background thoughts on this:   A plain "vanilla" operation is isomorphic and will run on the same computer that it was invoked from.  If its invoked from the client (either in a component, or another operation) than it will run on the client.  If its invoked from the server (by a controller, or some other operation) than it will run on the server.  But what if the client wants to invoke a operation on the server?  The only thing we have to insure is that the client has permission to do that, so unless we want to have some redundancy (perhaps not a bad thing) the policy enabling the client to call the operation is all we need.* 
++ Promises on Server: So code is truly isomorphic we should have the promise library on the server.  However an operation on the server will always immediately return (i.e. its promise will be resolved.)  Is this dumb? 
+
 
 
 ## Agreed - outstanding
