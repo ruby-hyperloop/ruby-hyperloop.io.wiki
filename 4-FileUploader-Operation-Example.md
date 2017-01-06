@@ -135,7 +135,7 @@ module FileUploader
   class CreateCloudTempUrl < HyperLoop::Operation
     param :file_name, type: String
 
-    allow_remote_operation
+    restricted_server_operation { acting_user }
 
     def execute
       [url, uuid]
@@ -171,7 +171,7 @@ module FileUploader
   class CopyFromTempUrl < HyperLoop::Operation
     param :uuid
 
-    allow_remote_operation
+    restricted_server_operation { acting_user }
 
     def execute
       FileUploader.client.copy_object(
