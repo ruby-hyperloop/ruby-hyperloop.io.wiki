@@ -132,14 +132,18 @@ module FileUploader
   # creates a temporary cloud bucket and returns the url to upload to, and the
   # internal uuid for transfering from temporary to permanent location after the
   # load is complete
-  class CreateCloudTempUrl < HyperLoop::Operation
+  class CreateCloudTempUrl < HyperLoop::ServerOperation
     param :file_name, type: String
 
-    restricted_server_operation { acting_user }
+    allow_operation { acting_user }
 
-    execute scope: :server_only, allow_client_access_for: ->() { FileLoader:authorized? }
+    def execute
       [url, uuid]
     end
+
+    # execute scope: :server_only, allow_client_access_for: ->() { FileLoader:authorized? }
+    #  [url, uuid]
+    # end
 
     # note you have to define an authorized method
 
