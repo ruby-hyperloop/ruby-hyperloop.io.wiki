@@ -3,7 +3,7 @@ What makes HyperLoop unique?
 + You write in Ruby (no JS)
 + Direct access to the shared synchronized application database described by Active Record Models
 + Direct access to server side *Operations*
-+ 
++ Integrates easily with existing Rails application
 
 
 ## Open - to be discussed
