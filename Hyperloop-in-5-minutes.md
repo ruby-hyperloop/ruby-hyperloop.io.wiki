@@ -116,3 +116,18 @@ class OperationPolicy
 end
 ```
 
+## Routing
+
+We also provide a DSL which wraps ReactRouter for full single page application routing:
+
+```ruby
+route("/", mounts: App, index: Home) do
+  route("about")
+  route("inbox") do
+    redirect('messages/:id').to { | params | "/messages/#{params[:id]}" }
+  end
+  route(mounts: Inbox) do
+    route("messages/:id")
+  end
+end
+```
