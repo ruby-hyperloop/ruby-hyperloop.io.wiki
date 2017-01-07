@@ -1,6 +1,6 @@
 # Hyperloop elevator pitch
 
-Hyperloop is an Isomorphic Web Application Framework which allows developers to produce and maintain modern, interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem as well as all front end JavaScript libraries including React - all using one language - Ruby. 
+Hyperloop is an Isomorphic Web Application Framework which allows developers to build modern interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem and all front end JavaScript libraries including React - all using one language - Ruby. 
 
 The goal of HyperLoop is to allow the developer to write code that is directed toward solving the user's needs in the most straight forward manner, without redundant code, unnecessary APIs, or artificial separation between client and server.
 
@@ -8,7 +8,7 @@ This guide will take you through all the main Hyperloop architectural layers.
 
 ## Components
 
-We have a DSL which wraps Facebook's React and compiled to JavaScript by Opal. We also have access to the full universe of JavaScript libraries seamlessly from within our Ruby code. Our DSL looks like this:
+We have a Component based DSL which wraps React and is compiled to JavaScript using Opal. We also have access to the full universe of JavaScript libraries seamlessly from within our Ruby code. Our DSL looks like this:
 
 ```ruby
 class BookList < React::Component::Base
@@ -24,7 +24,7 @@ end
 
 ## Models
 
-We have full access to the ActiveRecord models on the client or the server which means we can use the models directly within our Components without needing an API:
+We have full access to the ActiveRecord models on the client or the server which means we can use the models directly within our Components without needing the abstraction of an API:
 
 ```ruby
 class BookList < React::Component::Base
@@ -40,7 +40,7 @@ class BookList < React::Component::Base
 end
 ```
 
-Changes made to Models on a client or server are automatically synchronized to all other authorized connected clients using ActionCable or other push technologies. 
+Changes made to Models on a client or server are automatically synchronized to all other authorized connected clients using ActionCable, pusher.com or polling.
 
 ## Operations
 
