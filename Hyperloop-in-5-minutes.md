@@ -94,4 +94,25 @@ class AddToActingUsersWatchList < HyperLoop::ServerOperation
 end
 ```
 
+## Authorization
+
+Access to our Models and Operations is controlled by Policies that describe what the current acting_user is authorized to do.
+
+```
+# the regulation can be defined directly in the operation class:
+class UserSignup < HyperLoop::Operation
+  allow_operation { acting_user } # must have a logged in user to do this operation
+  # allow_operation { acting_user.admin? } # would mean only admins could do the operation
+end
+
+# alternatively the regulations can be grouped in a general policy class (i.e. ApplicationPolicy or OperationPolicy)
+class OperationPolicy
+  allow_operation(UserSignup, SomeOtherOperation) { acting_user }
+end
+
+# or even better
+class OperationPolicy
+  UserSignup.allow_operation { acting_user }
+end
+```
 
