@@ -1,6 +1,6 @@
 # Hyperloop elevator pitch
 
-Hyperloop is an Isomorphic Web Application Framework which empowers developers to build modern interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem and all front end JavaScript libraries including React - all using one language - Ruby. 
+Hyperloop is an Isomorphic Web Application Framework which empowers a developer to build a modern interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem and all front end JavaScript libraries including React - all using one language - Ruby. 
 
 The goal of HyperLoop is to allow the developer to write code that is directed toward solving the user's needs in the most straight forward manner, without redundant code, unnecessary APIs, or artificial separation between client and server.
 
