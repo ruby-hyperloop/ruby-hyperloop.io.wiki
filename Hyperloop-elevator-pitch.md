@@ -72,7 +72,7 @@ class AddBookToBasket < HyperLoop::Operation
 end
 ```
 
-Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is available to the client or server code. Hyperloop handles the mechanics of this seamlessly. 
+Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is available to the client or server code. Hyperloop handles the mechanics of this seamlessly without the need for an API. This blending of client-server functionality is a key attribute of this architecture. 
 
 ```ruby
 class AddToActingUsersWatchList < HyperLoop::ServerOperation
@@ -96,7 +96,7 @@ end
 
 ## Authorization
 
-Access to our Models and Operations is controlled by Policies that describe what the current acting_user is authorized to do.
+Access to our Models and Operations is controlled by Policies that describe what the current acting user is authorized to do.
 
 ```ruby
 # the regulation can be defined directly in the operation class:
@@ -131,3 +131,9 @@ route("/", mounts: App, index: Home) do
   end
 end
 ```
+
+## Bennifits 
+
++ One language - Ruby everywhere
++ Full power of Rails, React and the entire JavaScript universe 
++ Components, Models and Operations encapsulate functionality for clean, predictable, testable code
