@@ -1,6 +1,6 @@
 # Hyperloop elevator pitch
 
-Hyperloop is an Isomorphic Web Application Framework which empowers a developer to build a modern interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem and all front end JavaScript libraries including React - all using one language - Ruby. 
+Hyperloop is an Isomorphic Web Application Framework which empowers a developer to build modern interactive web applications quickly. Hyperloop includes full access to the entire Rails ecosystem and all front-end JavaScript libraries including React - all using one language - Ruby. 
 
 The goal of HyperLoop is to allow the developer to write code that is directed toward solving the user's needs in the most straight forward manner, without redundant code, unnecessary APIs, or artificial separation between client and server.
 
@@ -24,7 +24,7 @@ end
 
 ## Models
 
-We have full access to the ActiveRecord models on the client or the server which means we can use the models directly within our Components without needing the abstraction of an API:
+We also have full access to the ActiveRecord models on the client or the server which means we can use the models directly within our Components without needing the abstraction of an API:
 
 ```ruby
 class BookList < React::Component::Base
@@ -44,7 +44,7 @@ Changes made to Models on a client or server are automatically synchronized to a
 
 ## Operations
 
-We encapsulate our business logic into Operations so we do not need to overload our Models or Components and can write business logic code which will run on the client or server:
+Our business logic is encapsulated in Operations so we do not need to overload our Models or Components and we can therefore write code which will run on the client or server:
 
 ```ruby
 class BookList < React::Component::Base
@@ -72,7 +72,7 @@ class AddBookToBasket < HyperLoop::Operation
 end
 ```
 
-Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is available to the client or server code. Hyperloop handles the mechanics of this seamlessly without the need for an API. This blending of client-server functionality is a key attribute of this architecture. 
+Some Operations only make sense on the server so we have a concept of a Server Operation which will not only execute on the server but is also available to the client. Hyperloop handles the mechanics of this seamlessly without the need for an API. This blending of client-server functionality is a key attribute of this architecture. 
 
 ```ruby
 class AddToActingUsersWatchList < HyperLoop::ServerOperation
@@ -132,9 +132,9 @@ route("/", mounts: App, index: Home) do
 end
 ```
 
-## Bennifits 
+## Benefits 
 
-+ One language - Ruby everywhere - reduces complexity and lets developers build a solutions quickly
-+ Client side execution for distributed processing and a rich interactive user experience
++ One language - Ruby everywhere - reduces complexity and lets developers build solutions quickly
++ Client-side execution for distributed processing and a rich interactive user experience
 + Full power of Rails, React and the entire JavaScript universe 
 + Components, Models and Operations architecture encapsulate functionality for clean, predictable, testable code
