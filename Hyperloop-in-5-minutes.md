@@ -4,8 +4,6 @@ Hyperloop is an Isomorphic Web Application Framework which allows developers to 
 
 The goal of HyperLoop is to allow the developer to write code that is directed toward solving the user's needs in the most straight forward manner, without redundant code, unnecessary APIs, or artificial separation between client and server.
 
-A Hyperloop application is a whole application framework where there is a clear architectural separation between the user interface, routing, models, business logic, policy and authorization. 
-
 This guide will take you through all the main Hyperloop architectural layers.
 
 ## Components
@@ -61,7 +59,7 @@ class BookList < React::Component::Base
   end
 end
 
-class AddBookToBasket < HyperLoop::Action
+class AddBookToBasket < HyperLoop::Operation
   # Add a book to the basket and add to users watchlist
   param :book, type: Book
 
@@ -71,3 +69,27 @@ class AddBookToBasket < HyperLoop::Action
   end
 end
 ```
+
+Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is still available to the client or server code. 
+
+```ruby
+class AddToActingUsersWatchList < HyperLoop::ServerOperation
+  # Add a book the the current acting_user's watch list, and
+  # send an initial email about the book.
+
+  # This Operation can only be run on the server because it is going
+  # to sending mail, so it inherits from ServerOperation.
+
+  # only clients with a logged in user can access this action.
+  allow_operation { acting_user }
+
+  param :book, type: Book
+
+  def execute
+    return if acting_user.watch_list.include? params.book
+    WatchListMailer.new_book_email WatchList.create(user: acting_user,  book: params.book) 
+  end
+end
+```
+
+
