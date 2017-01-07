@@ -40,7 +40,7 @@ class BookList < React::Component::Base
 end
 ```
 
-Changes made to Models on a client or server are automatically synchronized to all other authorized connected clients using ActionCable, pusher.com or polling.
+Changes made to Models on a client or server are automatically synchronized to all other authorized connected clients using ActionCable, pusher.com or polling. The synchronization is completely automatic and magical to behold. 
 
 ## Operations
 
