@@ -41,3 +41,33 @@ class BookList < React::Component::Base
   end
 end
 ```
+
+## Operations
+
+We encapsulate business logic into Operations so we do not need to overload the Models and can write business logic code which will run on the client or server:
+
+```ruby
+class BookList < React::Component::Base
+  # Display each book in our catalog unless its already in the cart basket.
+  # When the user clicks on a book, add it the Basket.
+  render(UL) do
+    Book.all.each do |book|
+      LI { "Add #{book.name}" }.on(:click) do
+        AddBookToBasket(book: book) do |outcome|
+          alert "Failed to add the book" unless outcome.success?
+        end
+      end unless acting_user.basket.include? book
+    end
+  end
+end
+
+class AddBookToBasket < HyperLoop::Action
+  # Add a book to the basket and add to users watchlist
+  param :book, type: Book
+
+  def execute
+    acting_user.basket << book 
+    AddToActingUsersWatchList(book: params.book)
+  end
+end
+```
