@@ -98,7 +98,7 @@ end
 
 Access to our Models and Operations is controlled by Policies that describe what the current acting_user is authorized to do.
 
-```
+```ruby
 # the regulation can be defined directly in the operation class:
 class UserSignup < HyperLoop::Operation
   allow_operation { acting_user } # must have a logged in user to do this operation
@@ -118,7 +118,7 @@ end
 
 ## Routing
 
-We also provide a DSL which wraps ReactRouter for full single page application routing:
+We also provide a DSL which wraps ReactRouter for full single page application routing and passing data between components:
 
 ```ruby
 route("/", mounts: App, index: Home) do
