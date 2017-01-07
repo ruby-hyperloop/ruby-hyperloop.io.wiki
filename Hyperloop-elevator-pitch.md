@@ -15,7 +15,7 @@ class BookList < React::Component::Base
   render(UL) do
     10.times do |i|
       LI { "Number #{i}" }.on(:click) do
-          Alert "You clicked on #{1}!"
+          Alert "You clicked on #{i}!"
       end 
     end
   end
