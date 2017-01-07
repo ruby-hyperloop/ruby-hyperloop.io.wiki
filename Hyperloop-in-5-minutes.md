@@ -24,7 +24,7 @@ end
 
 ## Models
 
-We have full access to the ActiveRecord models from the client or the server which means we can use the models directly within our Components:
+We have full access to the ActiveRecord models on the client or the server which means we can use the models directly within our Components without needing an API:
 
 ```ruby
 class BookList < React::Component::Base
@@ -40,9 +40,11 @@ class BookList < React::Component::Base
 end
 ```
 
+Changes made to Models on a client or server are automatically synchronized to all other authorized connected clients using ActionCable or other push technologies. 
+
 ## Operations
 
-We encapsulate business logic into Operations so we do not need to overload the Models and can write business logic code which will run on the client or server:
+We encapsulate our business logic into Operations so we do not need to overload our Models or Components and can write business logic code which will run on the client or server:
 
 ```ruby
 class BookList < React::Component::Base
@@ -70,7 +72,7 @@ class AddBookToBasket < HyperLoop::Operation
 end
 ```
 
-Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is still available to the client or server code. 
+Some Operations only make sense on the server so we have a concept of a Server Operation which will only execute on the server but is available to the client or server code. Hyperloop handles the mechanics of this seamlessly. 
 
 ```ruby
 class AddToActingUsersWatchList < HyperLoop::ServerOperation
