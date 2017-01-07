@@ -123,17 +123,18 @@ We also provide a DSL which wraps ReactRouter for full single page application r
 ```ruby
 route("/", mounts: App, index: Home) do
   route("about")
-  route("inbox") do
-    redirect('messages/:id').to { | params | "/messages/#{params[:id]}" }
+  route("books") do
+    redirect('book/:id').to { | params | "/books/#{params[:id]}" }
   end
-  route(mounts: Inbox) do
-    route("messages/:id")
+  route(mounts: Books) do
+    route("books/:id")
   end
 end
 ```
 
 ## Bennifits 
 
-+ One language - Ruby everywhere
++ One language - Ruby everywhere - reduces complexity and lets developers build a solutions quickly
++ Client side execution for distributed processing and a rich interactive user experience
 + Full power of Rails, React and the entire JavaScript universe 
-+ Components, Models and Operations encapsulate functionality for clean, predictable, testable code
++ Components, Models and Operations architecture encapsulate functionality for clean, predictable, testable code
