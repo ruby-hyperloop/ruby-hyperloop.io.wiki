@@ -15,7 +15,7 @@ class BookList < React::Component::Base
   render(UL) do
     10.times do |i|
       LI { "Number #{i}" }.on(:click) do
-          Alert "You clicked me!"
+          Alert "You clicked on #{1}!"
       end 
     end
   end
@@ -44,7 +44,7 @@ Changes made to Models on a client or server are automatically synchronized to a
 
 ## Operations
 
-Our business logic is encapsulated in Operations so we do not need to overload our Models or Components and we can therefore write code which will run on the client or server:
+Our business logic is encapsulated in reusable Operations that do not complicate our Models or Components.  Operations are isomorphic and we can execute them on the client or server:
 
 ```ruby
 class BookList < React::Component::Base
@@ -80,7 +80,7 @@ class AddToActingUsersWatchList < HyperLoop::ServerOperation
   # send an initial email about the book.
 
   # This Operation can only be run on the server because it is going
-  # to sending mail, so it inherits from ServerOperation.
+  # to be sending mail, so it inherits from ServerOperation.
 
   # only clients with a logged in user can access this action.
   allow_operation { acting_user }
@@ -102,17 +102,18 @@ Access to our Models and Operations is controlled by Policies that describe what
 # the regulation can be defined directly in the operation class:
 class UserSignup < HyperLoop::Operation
   allow_operation { acting_user } # must have a logged in user to do this operation
-  # allow_operation { acting_user.admin? } # would mean only admins could do the operation
 end
 
-# alternatively the regulations can be grouped in a general policy class (i.e. ApplicationPolicy or OperationPolicy)
-class OperationPolicy
-  allow_operation(UserSignup, SomeOtherOperation) { acting_user }
-end
-
-# or even better
+# or even better: keep Policies separate from implementation
 class OperationPolicy
   UserSignup.allow_operation { acting_user }
+end
+
+# Access to models is also controlled by policies
+class BookPolicy
+  # only admins can create or update books.  Nobody can destroy
+  allow_change(on: [:create, :update]) { acting_user.admin? }
+  # etc
 end
 ```
 
@@ -137,4 +138,5 @@ end
 + One language - Ruby everywhere - reduces complexity and lets developers build solutions quickly
 + Client-side execution for distributed processing and a rich interactive user experience
 + Full power of Rails, React and the entire JavaScript universe 
++ Transparent, automatic and secure client-server communication built into Models and Operations
 + Components, Models and Operations architecture encapsulate functionality for clean, predictable, testable code
