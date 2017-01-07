@@ -8,9 +8,9 @@ A Hyperloop application is a whole application framework where there is a clear 
 
 This guide will take you through all the main Hyperloop architectural layers.
 
-## Interactive User Interface
+## Components
 
-We have a DSL which wraps Facebook's React and is compiled to JavaScript by Opal. We also have access to the full universe of JavaScript libraries seamlessly from within our Ruby code. Our user interface Components look like this:
+We have a DSL which wraps Facebook's React and compiled to JavaScript by Opal. We also have access to the full universe of JavaScript libraries seamlessly from within our Ruby code. Our DSL looks like this:
 
 ```ruby
 class BookList < React::Component::Base
@@ -25,6 +25,8 @@ end
 ```
 
 ## Models
+
+We have full access to the ActiveRecord models from the client or the server which means we can use the models directly within our Components:
 
 ```ruby
 class BookList < React::Component::Base
