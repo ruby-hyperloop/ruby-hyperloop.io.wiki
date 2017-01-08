@@ -2,7 +2,7 @@
 
 # HyperLoop elevator pitch
 
-HyperLoop is an Isomorphic Web Application Framework based on *Components, Operations, Models and Policies*.  HyperLoop wants to you to enjoy quickly build modern interactive web applications. HyperLoop includes full access to the entire Rails ecosystem and all front-end JavaScript libraries including React - all using one language - Ruby. 
+HyperLoop is an Isomorphic Web Application Framework based on *Components, Operations, Models and Policies*.  HyperLoop wants to you to enjoy quickly building modern interactive web applications. HyperLoop includes full access to the entire Rails ecosystem and all front-end JavaScript libraries including React - all using one language - Ruby. 
 
 The goal of HyperLoop is to allow the developer to write code that is directed toward solving the user's needs in the most straight forward manner, without redundant code, unnecessary APIs, or artificial separation between client and server.
 
