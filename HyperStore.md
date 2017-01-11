@@ -306,4 +306,8 @@ action -> store -> dispatcher -> view
 
 Where we understand that 'actions' are simply methods on stores and not separate from them.
 
-Simply put: in Flux the dispatcher dispatches actions to stores, but in HyperStore the dispatcher dispatches state and state changes to components. HyperStore keeps track of what states have been accessed during rendering of the current component and will then notify (via the normal React.js state mechanism) when any of those states change.  
+Simply put: in Flux the dispatcher dispatches actions to stores, but in HyperStore the dispatcher dispatches state and state changes to components. HyperStore keeps track of what states have been accessed during rendering of the current component and will then notify (via the normal React.js state mechanism) when any of those states change.
+
+## More ...
+
+Check out this [[page||combining-operations-and-stores]] to see how to combine Operations with Stores  
