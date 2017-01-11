@@ -1,4 +1,4 @@
-The HyperStore wiki page presented an example class called `GitHubUserStream`
+The [HyperStore wiki page](/hyperstore) presented an example class called `GitHubUserStream`
 
 Here is that class:
 
