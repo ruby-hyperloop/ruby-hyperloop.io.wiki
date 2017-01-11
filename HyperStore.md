@@ -145,9 +145,7 @@ class GitHubUserStream < HyperStore::Base
     @promise.then { select_random_user }
   end
 
-  private
-
-  state_reader :user # short hand for def user; state.user; end
+  private_state :user
 
 end
 
