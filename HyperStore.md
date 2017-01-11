@@ -273,7 +273,7 @@ In HyperStore you "hide" state data inside the store, and provide accessor metho
 
 *Actions define the internal API of your application. They capture the ways in which anything might interact with your application. They are simple objects that have a "type" field and some data.*
 
-In HyperStore there is special action concept.  Rather actions are simply methods on Stores that will *update* the state of that store.  When such methods are called, and the state is updated this will trigger any components observing (*subscribed to* in flux terms) that state to be rerendered.  To help keep things understandable the convention is to add the bang (!) to name of action methods.
+In HyperStore there is no special action concept.  Rather actions are simply methods on Stores that will *update* the state of that store.  When such methods are called, and the state is updated this will trigger any components observing (*subscribed to* in flux terms) that state to be rerendered.  To help keep things understandable the convention is to add the bang (!) to name of action methods.
 
 ### Store
 
