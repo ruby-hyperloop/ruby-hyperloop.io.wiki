@@ -310,4 +310,4 @@ Simply put: in Flux the dispatcher dispatches actions to stores, but in HyperSto
 
 ## More ...
 
-Check out this [[page||combining-operations-and-stores]] to see how to combine Operations with Stores  
+Check out this [[page|combining-operations-and-stores]] to see how to combine Operations with Stores  
