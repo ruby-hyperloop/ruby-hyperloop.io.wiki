@@ -354,9 +354,9 @@ Here is the basic reason we need a Store:  Both the `User` and `App` components 
 
 But as soon as we need something outside of `User` to act on the streams, we have to somehow give access the `User`'s internal state.  This is technically possible, but now we are getting view logic mixed up with operational logic.
 
-So the construction of the stream gets moved upwards, and the stream is passed down to the child.  Now the parent owns the state variables, and can easily reload them.  But how does child now perform its own local reload?  This is where the "two-way" binding mentioned above comes into play.  For example, we could pass to User a call back method, which the User will invoke when it wants to reload.  In fact, the HyperReact DSL makes this very easy to do and in limited cases, this might make sense, but as the Facebook quote says these two-way bindings can quickly make the system hard to understand.
+So the construction of the stream gets moved upwards, and the resulting user is passed down to the child as "dumb" object.  Now the parent owns the state variables, and can easily reload them.  But how does child now perform its own local reload?  This is where the "two-way" binding mentioned above comes into play.  For example, we could pass to User a call back method, which the User will invoke when it wants to reload.  In fact, the HyperReact DSL makes this very easy to do and in limited cases, this might make sense, but as the Facebook quote says these two-way bindings can quickly make the system hard to understand.
 
-So what the Store does for us is move the ownership of reactive states out of any particular component, and centralize it.
+So what the Store does for us is move the ownership of reactive states out of any particular component, and centralize it.  Components focus on displaying data, and the logic for responding to actions on data gets moved into Store classes.  Everybody is happy!
 
 ## More ...
 
