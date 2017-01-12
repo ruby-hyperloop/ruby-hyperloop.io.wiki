@@ -318,6 +318,46 @@ Here is key quote from the [facebook flux overview](https://facebook.github.io/f
 
 Right!  Agreed and moving the dispatcher one step to left does not alter the above quote a bit!
 
+Let's look again at our sample components that are using the streams:
+
+```ruby
+class App < React::Component::Base
+
+  before_mount do
+    @streams = Array.new(5) { GitHubUserStream.new }
+  end
+
+  render(DIV) do
+    DIV(class: :header) do
+      H2 { 'Who to follow' }
+      A(class: :refresh) { 'Refresh' }.on(:click) { @streams.each &:reload! }
+    end
+    UL(class: :suggestions) do
+      @streams.each { |stream| LI { User(stream: stream) } if stream.loaded? }
+    end
+  end
+end
+
+class User < React::Component::Base
+
+  param :stream, type: GitHubUserStream
+
+  render(DIV) do
+    IMG(src: params.stream.avatar)
+    A(class: :username, target: :_blank, href: params.stream.user_url) { params.stream.user_name }
+    A(class: :close, href: '#') { 'x' }.on(:click) { params.stream.reload! }
+  end
+end
+```
+
+Here is the basic reason we need a Store:  Both the `User` and `App` components act on (`reload!`) the streams.  Consider if we did not have the requirement for `App` to reload all the streams.  In this case, we could let each `User` component have its own local user object state, and manage its own stream creation and reloading.  Each stream would simply deliver a stream of "dumb" objects containing the url, name, and avatar.  The on_click action would simply get a new user object, and update its state.
+
+But as soon as we need something outside of `User` to act on the streams, we have to somehow give access the `User`'s internal state.  This is technically possible, but now we are getting view logic mixed up with operational logic.
+
+So the construction of the stream gets moved upwards, and the stream is passed down to the child.  Now the parent owns the state variables, and can easily reload them.  But how does child now perform its own local reload?  This is where the "two-way" binding mentioned above comes into play.  For example, we could pass to User a call back method, which the User will invoke when it wants to reload.  In fact, the HyperReact DSL makes this very easy to do and in limited cases, this might make sense, but as the Facebook quote says these two-way bindings can quickly make the system hard to understand.
+
+So what the Store does for us is move the ownership of reactive states out of any particular component, and centralize it.
+
 ## More ...
 
 Check out this [[page|combining-operations-and-stores]] to see how to combine Operations with Stores  
