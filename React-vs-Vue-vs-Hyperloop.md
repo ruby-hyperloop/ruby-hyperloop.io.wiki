@@ -33,13 +33,13 @@ How does HyperReact stack up against these?
 Going down the list in order of above...
 
 Vue's strengths compared to HyperReact?
-+ (+) HyperReact is pure ruby, so you get the simplicity of a templating language like Vue, with the added advantage that instead of learning the html + template extensions + js, you only learn Ruby.
++ (+) HyperReact is pure Ruby, so you get the simplicity of a templating language like Vue, with the added advantage that instead of learning the html + template extensions + js, you only learn Ruby.
 + (+) HyperReact's DSL is simple and tries to be consistent with other Ruby libraries like ActiveRecord.  Like Vue setup is as easy as including a single js file.  Like Vue, HyperReact treats states more like "smart" variables, and handles comparisons and reactive updates for you.
 + (-) HyperReact is even bigger than React, and slightly slower.  So if you have to have a minimal size app stick with Vue.  
 
 React's strengths compared to HyperReact?  
 + (+) Like React HyperReact scales really well (after all under the hood its just React)
-+ (-) HyperReact shines on the web.  However, while proof of concept for native apps has been done, it's not yet ready for production.  So if you need native app support *now* stay with React.
++ (-) HyperReact shines on the web.  However, while proof of concept for native apps has been done, it's not yet ready for production.  So if you need native app support *right now* stay with React.
 + (+) Because HyperReact is built on React you get all the ecosystem and library goodness.  *Plus*, because it's Ruby and integrates with Rails you get all that goodness too.  Including isomorphic testing!
 
 React and Vue's common strengths compared to HyperReact?
@@ -61,7 +61,7 @@ As noted there are a couple of negatives to be aware of:  HyperReact generates s
 
 And of course Hyperloop is brand new.  There are just a couple of production apps out there so far, but it's based on tried and true technologies:  React, Opal (Ruby -> JS transpiler) and Rails.  You can even begin using it in existing Rails or React apps, side by side with existing code.
 
-So what does Hyperloop code look like compared to React and Vue?  Here is the same sample component using HyperReact.
+So what does HyperReact code look like compared to React and Vue?  Here is the same sample component using HyperReact.
 
 ```ruby
 <div data-reactrb-mount="App"></div>
