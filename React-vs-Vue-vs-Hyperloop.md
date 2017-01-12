@@ -38,7 +38,7 @@ Vue's strengths compared to HyperReact?
 + (-) HyperReact is even bigger than React, and slightly slower.  So if you have to have a minimal size app stick with Vue.  
 
 React's strengths compared to HyperReact?  
-+ (+) Like React HyperReact scales really well (after all under the hood its just React)
++ (+) Like React HyperReact scales really well (after all under the hood it's just React.)
 + (-) HyperReact shines on the web.  However, while proof of concept for native apps has been done, it's not yet ready for production.  So if you need native app support *right now* stay with React.
 + (+) Because HyperReact is built on React you get all the ecosystem and library goodness.  *Plus*, because it's Ruby and integrates with Rails you get all that goodness too.  Including isomorphic testing!
 
@@ -94,3 +94,5 @@ Some things to note:
 + The `React::Component::Base` class takes care of most of boiler plate needed in the React version keeping things short and sweet.
 
 In case you want to see it running here is the jsFiddle:  https://jsfiddle.net/catmando/4ftytL0n/2/
+
+This fiddle uses the HyperExpress cdn, which is the easiest way to get started, and works for playing and static pages.  Code is compiled on the fly after the page load.  For a full scale App you would use the HyperRails gem which adds HyperReact and other Hyperloop gems into an existing rails application.
