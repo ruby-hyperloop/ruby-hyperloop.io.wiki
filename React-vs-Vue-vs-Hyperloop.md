@@ -2,9 +2,9 @@
 
 Today @fkchang posted a [nice article](https://medium.com/js-dojo/react-or-vue-which-javascript-ui-library-should-you-be-using-543a383608d#.gkdbab6r1) on the strengths and weaknesses of React vs. Vue
 
-I thought I would extend the conversation by adding a comparison of Hyperloop.
+I thought I would extend the conversation by adding a comparison of Hyperloop's HyperReact DSL.
 
-Here is the summary from that article:
+Here is the summary of Vue and React's strengths from that article:
 
 ***
 
@@ -28,21 +28,21 @@ However, both React and Vue are exceptional UI libraries and have more similarit
 
 ***
 
-How does Hyperloop stack up against these?
+How does HyperReact stack up against these?
 
 Going down the list in order of above...
 
-Vue's strengths compared to Hyperloop?
-+ (+) HyperReact is Hyperloop's React DSL (HyperReact) and its is pure ruby, so you get the simplicity of a templating language like Vue, with the added advantage that you instead of learning the html + template extensions + js, you only learn Ruby.
-+ (+) HyperReact's DSL is simple and tries to be consistent with other ruby libraries like ActiveRecord.  Like Vue setup is as easy as including a single js file.  Like Vue HyperReact treats states more like "smart" variables, and handles comparisons and reactive updates for you.
+Vue's strengths compared to HyperReact?
++ (+) HyperReact is pure ruby, so you get the simplicity of a templating language like Vue, with the added advantage that instead of learning the html + template extensions + js, you only learn Ruby.
++ (+) HyperReact's DSL is simple and tries to be consistent with other Ruby libraries like ActiveRecord.  Like Vue setup is as easy as including a single js file.  Like Vue, HyperReact treats states more like "smart" variables, and handles comparisons and reactive updates for you.
 + (-) HyperReact is even bigger than React, and slightly slower.  So if you have to have a minimal size app stick with Vue.  
 
-React's strengths compared to Hyperloop?  
-+ (+) Like React Hyperloop scales really well.
-+ (-) Hyperloop shines on the web.  However, while proof of concept for native apps has been done, it's not yet ready for production.  So if you need native app support *now* stay with React.
-+ (+) Because Hyperloop is built on React you get all the eco system and library goodness.  *Plus* because its ruby and integrates with Rails you get all that goodness too.  Including isomorphic testing!
+React's strengths compared to HyperReact?  
++ (+) Like React HyperReact scales really well (after all under the hood its just React)
++ (-) HyperReact shines on the web.  However, while proof of concept for native apps has been done, it's not yet ready for production.  So if you need native app support *now* stay with React.
++ (+) Because HyperReact is built on React you get all the ecosystem and library goodness.  *Plus*, because it's Ruby and integrates with Rails you get all that goodness too.  Including isomorphic testing!
 
-React and Vue's common strengths compared to Hyperloop?
+React and Vue's common strengths compared to HyperReact?
 + (+) Fast rendering with virtual DOM
 + (+) Lightweight (not as light but still relatively light)
 + (+) Reactive components
@@ -59,7 +59,7 @@ So what is the downside?
 
 As noted there are a couple of negatives to be aware of:  HyperReact generates slightly more bulky code than JSX, and because of the extra layer it is slightly slower. 
 
-And of course Hyperloop is brand new, but it's based on tried and true technologies:  React, Opal (Ruby -> JS transpiler) and Rails.
+And of course Hyperloop is brand new.  There are just a couple of production apps out there so far, but it's based on tried and true technologies:  React, Opal (Ruby -> JS transpiler) and Rails.  You can even begin using it in existing Rails or React apps, side by side with existing code.
 
 So what does Hyperloop code look like compared to React and Vue?  Here is the same sample component using HyperReact.
 
@@ -88,9 +88,9 @@ end
 Some things to note:  
 
 + It looks very similar to the Vue definition.
-+ Because its Ruby you get a much richer set of built in libraries.  I.e. Ruby `reverse` acts on strings just fine.
-+ States in Hyperloop are implemented by React but are managed so they act like Vue states.
-+ Hyperloop states are updated using the bang (!) method, which works with all data types (unlike Vue.)
++ Because it's Ruby you get a much richer set of built-in methods.  I.e. Ruby `reverse` acts on strings just fine.
++ States in HyperReact are implemented by React but are managed so they act like Vue states.
++ HyperReact states are always updated using the bang (!) method, which works with all data types, such as array's, hashes, or application defined classes. *Vue gives you two mechanisms: assignment, and the `set` function.*
 + The `React::Component::Base` class takes care of most of boiler plate needed in the React version keeping things short and sweet.
 
 In case you want to see it running here is the jsFiddle:  https://jsfiddle.net/catmando/4ftytL0n/2/
