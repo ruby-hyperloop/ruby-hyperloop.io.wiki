@@ -30,7 +30,7 @@ end
 
 Now that we have this component defined here is how we can use it:
 
-```
+```ruby
 class AForm < Form
   param :name
   def close
