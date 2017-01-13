@@ -1,6 +1,6 @@
 @catmando
 
-Today @fkchang posted a [nice article](https://medium.com/js-dojo/react-or-vue-which-javascript-ui-library-should-you-be-using-543a383608d#.gkdbab6r1) on the strengths and weaknesses of React vs. Vue
+Today @fkchang chatted about a [good article](https://medium.com/js-dojo/react-or-vue-which-javascript-ui-library-should-you-be-using-543a383608d#.gkdbab6r1) on the strengths and weaknesses of React vs. Vue
 
 I thought I would extend the conversation by adding a comparison of Hyperloop's HyperReact DSL.
 
