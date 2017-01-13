@@ -358,6 +358,10 @@ So the construction of the stream gets moved upwards, and the resulting user is 
 
 So what the Store does for us is move the ownership of reactive states out of any particular component, and centralize it.  Components focus on displaying data, and the logic for responding to actions on data gets moved into Store classes.  Everybody is happy!
 
+## How about Redux and Mobx
+
+ReactStore is almost exactly like Mobx, and like Mobx you can use ReactStores to implement a Redux like structure but you are not forced into that pattern.  
+
 ## More ...
 
 Check out this [[page|combining-operations-and-stores]] to see how to combine Operations with Stores  
