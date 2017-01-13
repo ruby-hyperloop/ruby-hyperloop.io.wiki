@@ -34,7 +34,7 @@ Now that we have this component defined here is how we can use it:
 class AForm < Form
   param :name
   def close
-    if state.opened!(false)
+    if state.opened!(false) # keep in mind bang methods return the current state
       state.message! "I am closing..."
       after(2) { state.message! nil }
     end
