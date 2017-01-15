@@ -201,7 +201,7 @@ class Form < React::Component::Base
   param :name
 
   def open
-    listen_for CloseAll # by default we will look for a method named close_all
+    listen_for CloseAll # by default send the event to a method named close_all
     state.my_state! :open
   end
 
