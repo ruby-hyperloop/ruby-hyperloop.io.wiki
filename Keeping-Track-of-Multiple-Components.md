@@ -194,7 +194,7 @@ Its pretty tidy, but there is still a lot of boiler plate in FormStore.  I am th
 class CloseAll < HyperEvent
 end
 
-class Form < React::Component::Base
+class AForm < React::Component::Base
 
   include HyperEvent::Helpers
 
@@ -237,7 +237,7 @@ class App < React::Component::Base
 end
 ```
 
-Wow, that is better!  Our two components remain almost exactly the same but we completely do away with the Form class.
+Wow, that is better!  Our two components remain almost exactly the same but we completely do away with the Form class, and replace with an Event class, that takes care of all the boiler plate!
 
 But wait there is more!  Notice that we returned a *promise* for the timer.  This will let the CloseAll event know when the close operation has completed, allowing us to improve our UI with just one line of code:
 
