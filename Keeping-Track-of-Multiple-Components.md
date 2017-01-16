@@ -154,35 +154,20 @@ We will soon introduce HyperStore to the Hyperloop library which will clean up t
 
 ```ruby
 class FormStore < HyperStore
+ private_state open_forms: [], scope: :class
   module Helpers
     def open_form!
-      FormStore.open_form self
+      state.open_forms! << self
     end
     def closing_form!
-      FormStore.close_form self
+      state.open_forms!.delete self
     end
   end
   class << self
-
-    private_state open_forms: []
-
     def close_all!
       state.open_forms.dup.each { |form| form.close! }
     end
-
-    def open_form(obj)
-      state.open_forms! << obj
-    end
-    
-    def close_form(obj)
-      state.open_forms!.delete(obj)
-    end
-
-    def form_open?
-      state.open_forms.any?
-    end
   end
-
 end
 ```
 
@@ -237,7 +222,7 @@ class App < React::Component::Base
 end
 ```
 
-Wow, that is better!  Our two components remain almost exactly the same but we completely do away with the Form class, and replace with an Event class, that takes care of all the boiler plate!
+Wow, that is better!  Our two components remain almost exactly the same but we completely do away with the Form class, and replace with an Event class, that takes care of all the boilerplate!
 
 But wait there is more!  Notice that we returned a *promise* for the timer.  This will let the CloseAll event know when the close operation has completed, allowing us to improve our UI with just one line of code:
 
@@ -255,3 +240,76 @@ class App < React::Component::Base
   end
 end
 ```
+
+### HyperStore revisited
+
+While the Event based solutions looks really nice, I wonder if it's generally applicable.  If we go back to the HyperStore example we can see it's not a pure flux loop.  Part of the state is in the Form components, and part is back in the HyperStore class. This confuses things and makes it difficult if we want to add the ability to "know" if the form is closing.
+
+Lets move all the state into the HyperStore and see what we get:
+
+```ruby
+class FormStore < HyperStore
+
+  state_accessor form_state: :closed
+  private_state forms: [], scope: :class
+
+  def open_form!
+    state.form_state! :open
+    state.forms! << self
+  end
+
+  def close_form!
+    state.form_state! :closing
+    after(2) { state.forms!.delete self }
+  end
+
+  class << self
+    def close_all!
+      state.forms.each { |form| form.close_form! if form.state.form_state == :open }
+    end
+    def open?
+      state.forms.detect { |form| form.state.form_state == :open }
+    end
+    def closing?
+      state.forms.detect { |form| form.state.form_state == :closing }
+    end
+  end
+
+end
+
+class AForm < React::Component::Base
+
+  param :name
+
+  before_mount { @store = FormStore.new }
+
+  before_unmount { @store.close_form! }
+
+  render(DIV) do
+    "I am #{params.name} ".span
+    case @store.form_state
+    when :opened
+      BUTTON { 'close me' }.on(:click) { @store.close_form! }
+    when :closed
+      BUTTON { 'open me' }.on(:click) { @store.open_form! }
+    else
+      SPAN { 'closing...' }
+    end
+  end
+end
+
+class App < React::Component::Base
+  render(DIV) do
+    AForm(name: 'form 1')
+    AForm(name: 'form 2')
+    if FormStore.closing?
+      DIV { 'closing...' }
+    elsif FormState.open?
+      BUTTON { 'Close All' }.on(:click) { FormStore.close_all! }
+    end
+  end
+end
+```
+
+While this is a bit more code than the Event version, the implementation is explicit, and in a real example there would probably other activities attached to the Store.
+
