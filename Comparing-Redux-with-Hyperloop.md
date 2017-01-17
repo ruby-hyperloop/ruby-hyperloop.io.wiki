@@ -1,6 +1,6 @@
 In trying to find how Hyperloop models and flux-stores relate, I was rereading the Redux tutorials.  After having been away from that for a while I was amazed how clean Hyperloop is compared to the typical JSX code.
 
-For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI and function.
+For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI and function.  (* *note that the code presented is slightly different from the hyperloop tutorial as it uses the most recent version of the DSL.*)
 
 Here are the component code files, which are roughly divided the same way between the two apps.
 
