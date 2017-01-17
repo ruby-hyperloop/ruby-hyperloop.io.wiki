@@ -1,6 +1,6 @@
-In trying to find how Hyperloop models and flux-stores relate, I was rereading the Redux tutorials.  After having been away from that for a while I was amazed how clean Hyperloop is compared to the typical JSX code.
+In trying to find how Hyperloop models and flux-stores relate, I was rereading the Redux tutorials.  After having been away from that for a while I was amazed how clean Hyperloop's HyperReact DSL is compared to the typical JSX code.
 
-For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI and function.  (* *note that the code presented is slightly different from the hyperloop tutorial as it uses the most recent version of the DSL.*)
+For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI and function.  (* *note that the code presented is slightly different from the linked Hyperloop tutorial as it uses the most recent version of the DSL.*)
 
 Here are the component code files, which are roughly divided the same way between the two apps.
 
@@ -26,11 +26,11 @@ In addition there are the following "store/action/model" definition files.
 |---|---|---|
 |Total | 364 | 99 |
 
-Note that not only is the Hyperloop version less than 1/3 the size, it is persisting and synchronizing the todo list across multiple browsers!
+Note that not only is the Hyperloop version less than 1/3 the size, it is persisting and synchronizing the todo list across multiple browsers!  
 
 There is nothing wrong with more lines of code, as long as the extra code is adding extra comprehension and making the code easier to maintain.  Unfortunately, I would say this is not the case!
 
-Let's look at the TodoItem.js (65 SLOC) vs. todo_item.rb (21 SLOC) files.
+I looked specifically at the TodoItem.js (65 SLOC) file and compared it to todo_item.rb (21 SLOC) file.
 
 First, there is a preamble in the JS file (4 lines) which does not exist in the ruby file.
 
@@ -76,7 +76,7 @@ Then we define the properties, and state (11 lines in JSX vs 3 in Ruby)
 
 ```
 
-The JS version is simply more verbose.  To define a state in JS is 3 lines compared to 1 in HyperReact.  In addition the JS code has an additional 3 declarations for the `deleteTodo`, `editTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord,  reactive (read flux) methods like `delete` and the `complete` accessor are built into the `Todo` model - no extra charge!  
+The JS version is simply more verbose.  In addition the JS code has an additional 3 declarations for the `deleteTodo`, `editTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord,  reactive (read flux) methods like `delete` and the `complete` accessor are built into the `Todo` model - no extra charge!  
 
 In the JS file we now have 2 helper methods (13 SLOC) which don't exist in the Ruby version:
 
