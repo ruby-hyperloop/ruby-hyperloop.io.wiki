@@ -1,6 +1,6 @@
-In trying to find how models and flux stores relate, I was rereading the Redux tutorials.  After having been away from that for a while I was amazed clean Hyperloop is compared to the typical JSX code.
+In trying to find how Hyperloop models and flux-stores relate, I was rereading the Redux tutorials.  After having been away from that for a while I was amazed how clean Hyperloop is compared to the typical JSX code.
 
-For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI.
+For example here is a comparison of [Redux TodoMVC](https://github.com/reactjs/redux/tree/master/examples/todomvc) and [Hyperloop TodoMVC](https://github.com/ruby-hyperloop/todo-tutorial) which provide the same Todo UI and function.
 
 Here are the component code files, which are roughly divided the same way between the two apps.
 
@@ -8,9 +8,9 @@ Here are the component code files, which are roughly divided the same way betwee
 |-----------|-------------|-----------|--------|
 | Footer.js | 71 | 29 | footer_link.rb, footer.rb |
 | Header.js, MainSection.js  | 103 | 25 | index.rb |
-| TodoItem.js | 65 | 23 | todo_item.rb |
+| TodoItem.js | 65 | 21 | todo_item.rb |
 | TodoTextInput.js | 53 | 20 | edit_item.rb |
-|Total | 292 | 97 |
+|Total | 292 | 95 |
 
 In addition there are the following "store/action/model" definition files.
 
@@ -24,15 +24,15 @@ In addition there are the following "store/action/model" definition files.
 
 |  | React/Redux | Hyperloop |
 |---|---|---|
-|Total | 364 | 101 |
+|Total | 364 | 99 |
 
-Note only is the Hyperloop version is less than 1/3 the size, it is persisting and synchronizing the todo list across multiple browsers!
+Note that not only is the Hyperloop version less than 1/3 the size, it is persisting and synchronizing the todo list across multiple browsers!
 
-There is nothing wrong with more lines of code, as long as the extra code is adding extra comprehension and making the code easier to maintain.  Unfortunately I would say this is not the case.
+There is nothing wrong with more lines of code, as long as the extra code is adding extra comprehension and making the code easier to maintain.  Unfortunately, I would say this is not the case!
 
-Let's look at the TodoItem.js (65 SLOC) vs. todo_item.rb (26 SLOC) files.
+Let's look at the TodoItem.js (65 SLOC) vs. todo_item.rb (21 SLOC) files.
 
-First there is a preamble in the JS file (4 lines) which does not exist in the ruby file.
+First, there is a preamble in the JS file (4 lines) which does not exist in the ruby file.
 
 ```javascript
 import React, { Component, PropTypes } from 'react'
@@ -40,7 +40,7 @@ import classnames from 'classnames'
 import TodoTextInput from './TodoTextInput'
 ```
 
-Then we have the class wrapper which is essentially the same (2 lines) in JS vs Ruby:
+Then we have the class wrapper which is essentially the same 2 lines in JS vs Ruby:
 
 ```javascript
 export default class TodoItem extends Component {
@@ -54,7 +54,7 @@ class TodoItem < React::Component::Base
 end
 ```
 
-Then we define the properties, and state (11 lines Redux vs 3)
+Then we define the properties, and state (11 lines in JSX vs 3 in Ruby)
 
 ```javascript
   static propTypes = {
@@ -76,9 +76,9 @@ Then we define the properties, and state (11 lines Redux vs 3)
 
 ```
 
-The JS version is simply more verbose.  To define a state in JS is 3 lines compared to 1 in HyperReact.  In addition the JS code has an additional 2 declarations for the `deleteTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord methods like `delete`, and the `complete` accessor are built into the `Todo` model no extra charge.  
+The JS version is simply more verbose.  To define a state in JS is 3 lines compared to 1 in HyperReact.  In addition the JS code has an additional 3 declarations for the `deleteTodo`, `editTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord methods like `delete`, and the `complete` accessor are built into the `Todo` model - no extra charge!  
 
-In the JS file we now have 2 helper methods (13 SLOC) defined which don't exist in the Ruby version:
+In the JS file we now have 2 helper methods (13 SLOC) which don't exist in the Ruby version:
 
 ```javascript
   handleDoubleClick = () => {
@@ -96,7 +96,7 @@ In the JS file we now have 2 helper methods (13 SLOC) defined which don't exist 
 
 ```
 
-These methods are defined in blocks directly in the Ruby code, so there is a bit of a stylistic choice here.  If we had pulled them out as methods `handleDoubleClick` would also be three lines long, but `handleSave` would only be four lines, as once again ActiveRecord is going to make handling the Todo's internal state easier.
+These methods are defined in blocks directly in the Ruby render method, so there is a bit of a stylistic choice here.  If we had pulled them out as methods `handleDoubleClick` would also be three lines long, but `handleSave` would only be four lines, as once again ActiveRecord is going to make handling the Todo's internal state easier.
 
 Finally we get to the `render` method.  In React/Redux it looks like this:
 ```javascript
@@ -137,7 +137,7 @@ Finally we get to the `render` method.  In React/Redux it looks like this:
   }
 ```
 
-Before we look at the details of these 34 lines there are some JS statements which are simply not needed in Ruby, and which really clutter up reading the code.  These are:
+Before we look at the details of these 34 lines (vs 15 in Ruby) there are some JS statements which are simply not needed in Ruby, and which really clutter up reading the code.  These are:
 
 ```javascript
     const { todo, completeTodo, deleteTodo } = this.props
@@ -157,11 +157,11 @@ Before we look at the details of these 34 lines there are some JS statements whi
     )
 ```
 
-These 8 lines which are almost 25% of the JS render method, add very little clarity to the method.  What do these 8 lines do?
+These 8 lines which are almost 25% of the JS render method, and add very little clarity to the method.  What do these 8 lines do?
 
-First we reassign the props to a intermediate constants (presumably to save a little time, and to make it so we can shorten `this.props[:todo]` to just `todo`.  In Hyperloop you access props more directly using the `params` object which takes care of accessing and caching the property, so you would say `params.todo`.  *A note:  originally you could just say `todo` without the `params.` prefix, but it was determined that made the code harder to read.  So this behavior is being deprecated.  A case where more typing is helpful.*
+First we reassign the props to intermediate constants presumably to save a little time, and to make it so we can shorten `this.props[:todo]` to just `todo`.  In Hyperloop you access props more directly using the `params` object which takes care of accessing and caching the property, so you would say `params.todo`.  *A note:  originally you could just say `todo` without the `params.` prefix, but it was determined that made the code harder to read.  So this behavior is being deprecated.  A case where more typing is helpful.*
 
-Then I (for stylistic reasons I assume) we compute the child of the `li` element before actually generating the element.  Perhaps the mix of JSX and JS code would quickly get confusing if nested too deeply. 
+Then (for stylistic reasons I assume) we compute the child of the `li` element before actually generating the element.  Perhaps the mix of JSX and JS code would quickly get confusing if nested too deeply? 
 
 Finally, you have to wrap the whole thing in a return statement, which is just an artifact of JS.
 
@@ -192,59 +192,75 @@ class TodoItem < React::Component::Base
 end
 ```
 
-and here is the JSX class:
+and here is the complete JSX class:
 ```jsx
 import React, { Component, PropTypes } from 'react'
 import classnames from 'classnames'
+import TodoTextInput from './TodoTextInput'
 
-export default class TodoTextInput extends Component {
+export default class TodoItem extends Component {
   static propTypes = {
-    onSave: PropTypes.func.isRequired,
-    text: PropTypes.string,
-    placeholder: PropTypes.string,
-    editing: PropTypes.bool,
-    newTodo: PropTypes.bool
+    todo: PropTypes.object.isRequired,
+    editTodo: PropTypes.func.isRequired,
+    deleteTodo: PropTypes.func.isRequired,
+    completeTodo: PropTypes.func.isRequired
   }
 
   state = {
-    text: this.props.text || ''
+    editing: false
   }
 
-  handleSubmit = e => {
-    const text = e.target.value.trim()
-    if (e.which === 13) {
-      this.props.onSave(text)
-      if (this.props.newTodo) {
-        this.setState({ text: '' })
-      }
+  handleDoubleClick = () => {
+    this.setState({ editing: true })
+  }
+
+  handleSave = (id, text) => {
+    if (text.length === 0) {
+      this.props.deleteTodo(id)
+    } else {
+      this.props.editTodo(id, text)
     }
-  }
-
-  handleChange = e => {
-    this.setState({ text: e.target.value })
-  }
-
-  handleBlur = e => {
-    if (!this.props.newTodo) {
-      this.props.onSave(e.target.value)
-    }
+    this.setState({ editing: false })
   }
 
   render() {
+    const { todo, completeTodo, deleteTodo } = this.props
+
+    let element
+    if (this.state.editing) {
+      element = (
+        <TodoTextInput text={todo.text}
+                       editing={this.state.editing}
+                       onSave={(text) => this.handleSave(todo.id, text)} />
+      )
+    } else {
+      element = (
+        <div className="view">
+          <input className="toggle"
+                 type="checkbox"
+                 checked={todo.completed}
+                 onChange={() => completeTodo(todo.id)} />
+          <label onDoubleClick={this.handleDoubleClick}>
+            {todo.text}
+          </label>
+          <button className="destroy"
+                  onClick={() => deleteTodo(todo.id)} />
+        </div>
+      )
+    }
+
     return (
-      <input className={
-        classnames({
-          edit: this.props.editing,
-          'new-todo': this.props.newTodo
-        })}
-        type="text"
-        placeholder={this.props.placeholder}
-        autoFocus="true"
-        value={this.state.text}
-        onBlur={this.handleBlur}
-        onChange={this.handleChange}
-        onKeyDown={this.handleSubmit} />
+      <li className={classnames({
+        completed: todo.completed,
+        editing: this.state.editing
+      })}>
+        {element}
+      </li>
     )
   }
 }
 ```
+
+I don't intend this to be such a rant, and it probably sounds more negative than I intend this to be.
+
+Hyperloop is built on top of React, which is great.  The problem is that JS just doesn't have the expressive power especially when it comes to meta-programming and creating DSLs that Ruby does.  Instead of a nice clean syntax the mix of HTML and JS presented by JSX is confusing, and to de-confuse things you add more code.  Furthermore the because Hyperloop is also built on the tried and true syntax of ActiveRecord, again you have an increase in comprehension with a reduction in code.
