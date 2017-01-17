@@ -76,7 +76,7 @@ Then we define the properties, and state (11 lines in JSX vs 3 in Ruby)
 
 ```
 
-The JS version is simply more verbose.  To define a state in JS is 3 lines compared to 1 in HyperReact.  In addition the JS code has an additional 3 declarations for the `deleteTodo`, `editTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord methods like `delete`, and the `complete` accessor are built into the `Todo` model - no extra charge!  
+The JS version is simply more verbose.  To define a state in JS is 3 lines compared to 1 in HyperReact.  In addition the JS code has an additional 3 declarations for the `deleteTodo`, `editTodo` and `completeTodo` params.  Because Hyperloop uses ActiveRecord,  reactive (read flux) methods like `delete` and the `complete` accessor are built into the `Todo` model - no extra charge!  
 
 In the JS file we now have 2 helper methods (13 SLOC) which don't exist in the Ruby version:
 
@@ -261,6 +261,6 @@ export default class TodoItem extends Component {
 }
 ```
 
-I don't intend this to be such a rant, and it probably sounds more negative than I intend this to be.
+I didn't intend this to be such a rant, and it probably sounds more negative than I intend this to be.
 
-Hyperloop is built on top of React, which is great.  The problem is that JS just doesn't have the expressive power especially when it comes to meta-programming and creating DSLs that Ruby does.  Instead of a nice clean syntax the mix of HTML and JS presented by JSX is confusing, and to de-confuse things you add more code.  Furthermore the because Hyperloop is also built on the tried and true syntax of ActiveRecord, again you have an increase in comprehension with a reduction in code.
+Hyperloop is built on top of React, which is a great library.  The problem is that JS just doesn't have the expressive power especially when it comes to meta-programming and creating DSLs that Ruby does.  Instead of a nice clean syntax the mix of HTML and JS presented by JSX is confusing, and to de-confuse things you add more code.  Furthermore, because Hyperloop is also built on tried and true of ActiveRecord, again you have an increase in comprehension with a reduction in code.
