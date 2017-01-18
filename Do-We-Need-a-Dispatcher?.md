@@ -118,3 +118,16 @@ end
 ```
 
 It actually reads as well as the "non-dispatched" version, and does remove the extra instance variable from `AForm`, and removes all the separate instance states from the store. 
+
+### Can Components Receive Actions?
+
+Sure why not!  Should they?  Most of the time probably not.
+
+### Remaining Questions
+
+So now we are left with the following questions:
+
++ When do I use an Operation vs an Action?
++ When do use an action method in a store verses receiving and Action?
++ What is the difference between a Model, a Store, and some other ruby Class?
++ Can I just make a component also be a store?
