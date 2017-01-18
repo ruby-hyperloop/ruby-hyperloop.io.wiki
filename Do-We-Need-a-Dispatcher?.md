@@ -77,7 +77,7 @@ class FormStore < HyperStore::Base
   end
 
   def self.my_state(form = current_component)
-    state.form_state[form]
+    state.form_state[form] || :closed
   end
   
   %w(open closing).each do |method|
