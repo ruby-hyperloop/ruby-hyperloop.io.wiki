@@ -19,19 +19,19 @@ I don't think we want to do this.
 1. If the event is really related to a specific store, then adding the Events as separate objects just adds additional code, which serves no purposes, and in fact obscures what is going on.  
 2. It pretty much forces Stores to be singletons.  This is a given in standard flux, but it has not been assumed in Hyperloop, and we have good examples where its not appropriate. 
 
-Have a look at the UserIconStream example, and imagine writing this as strict flux store.  It just adds a lot of cruft for no purpose.  
+Have a look at the [UserIconStream](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Combining-Operations-and-Stores) example, and imagine writing this as strict flux store.  It just adds a lot of cruft for no purpose.  
 
 ### Make the Dispatcher equal partners with other action mechanisms.
 
-Currently if you want to invoke an action, you call a method (either class or instance) on the store.  Stores can then call other stores, as needed. 
+Currently, if you want to invoke an action, you call a method (either class or instance) on the store.  Stores can then call other stores, as needed. 
 
 You can also use Operations to group actions together.  So for the case of updating a country (as shown above) you would have an Operation called `UpdateCountry` whose `execute` method simply updated the country and city stores.
 
-If you view Actions as a specialized Operation, where the Stores register themselves with the operation then it fits well with the the rest of Hyperloop.
+If you view Actions as a specialized Operation, where the Stores register themselves with the operation then it fits well with the rest of Hyperloop.
 
 ### Ignore the Dispatcher
 
-The reason for not adding the dispatcher is to keep things simple.  Hyperloop follows the Ruby philosophy of providing several ways to get the job done.  Sometimes we can get carried away with this.  Adding the dispatcher just adds more choices, and of course is more code to maintain.
+The reason for not adding the dispatcher would be to keep things simple.  Hyperloop follows the Ruby philosophy of providing several ways to get the job done.  Sometimes we can get carried away with this.  Adding the dispatcher just adds more choices, and of course is more code to maintain.
 
 That said there are cases where having dispatchable actions would simplify things.  
 
