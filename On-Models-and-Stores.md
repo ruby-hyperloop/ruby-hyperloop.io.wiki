@@ -46,7 +46,22 @@ ListActions = {
 
 ```
 
-With HyperStore we would might say:
+If we want to use a Dispatcher we would say:
+
+```ruby
+module ListActions
+  class Add < HyperEvent
+    param :item
+  end
+end
+
+class ListStore
+  private_state list: [], scope: :class
+  receives ListActions::Add { |item| state.list! << item }
+end
+```  
+
+Or because using the dispatcher is optional in Hyperloop we can shorten this to
 
 ```ruby
 class ListStore < HyperStore::Base
@@ -57,14 +72,18 @@ class ListStore < HyperStore::Base
 end
 ```
 
-and with HyperMesh (ActiveRecord):
+and let the Store be the only receiver of the add! event.
+
+and with HyperMesh (ActiveRecord) all we have to say is
 ```ruby
 class List < ActiveRecord::Base
 end
 ```
 which would also persist the new items.
 
-What is the difference between a "Store", a "Model", and a plain old "Class"? I found this [answer](http://stackoverflow.com/questions/30204249/whats-the-difference-between-a-store-and-a-model) to be quite useful:
+What is the difference between a "Store", a "Model", and a plain old "Class"?  When should use dispatchable events, and when should I just include action events in my Stores?  
+
+I found this [answer](http://stackoverflow.com/questions/30204249/whats-the-difference-between-a-store-and-a-model) to be quite useful in thinking about this:
 
 >Stores are domain models, not ORM models.
 
