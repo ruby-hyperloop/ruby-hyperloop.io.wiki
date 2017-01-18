@@ -1,3 +1,5 @@
+## Spoiler Alert:  The answer is no, but lets add one anyway
+
 The classic flux includes a Dispatcher.
 
 What is it for?
@@ -8,7 +10,7 @@ Bottom line:  The dispatcher allows stores to be decoupled from actions.  Instea
 
 Moving forward we have three choices:
 
-1. Include a dispatcher, and make using it the course of least resistance to act on a HyperStore.
+1. Mainline the dispatcher, and make using it the course of least resistance to act on a HyperStore.
 2. Add a dispatcher, but make it an equal partner with the alternatives.
 3. Ignore the dispatcher.
 
@@ -16,8 +18,8 @@ Moving forward we have three choices:
 
 I don't think we want to do this.   
 
-1. If the event is really related to a specific store, then adding the Events as separate objects just adds additional code, which serves no purposes, and in fact obscures what is going on.  
-2. It pretty much forces Stores to be singletons.  This is a given in standard flux, but it has not been assumed in Hyperloop, and we have good examples where its not appropriate. 
+1. If the event is really related to a specific store, then adding the Actions as separate objects just adds additional code, which serves no purposes, and in fact obscures what is going on.  
+2. It pretty much forces Stores to be singletons.  This is a given in standard flux, but it has not been assumed in Hyperloop, and we have good examples where it's not appropriate. 
 
 Have a look at the [UserIconStream](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Combining-Operations-and-Stores) example, and imagine writing this as strict flux store.  It just adds a lot of cruft for no purpose.  
 
