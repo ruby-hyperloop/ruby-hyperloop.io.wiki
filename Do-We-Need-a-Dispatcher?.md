@@ -80,12 +80,8 @@ class FormStore < HyperStore::Base
     state.form_state[form]
   end
   
-  def self.open?
-    state.form_state.has_value? :open
-  end
-
-  def self.closing?
-    state.form_state.has_value? :closing
+  %(open? closing?).each do |method|
+    define_method method { state.form_state.has_value? method }
   end
 end
 
