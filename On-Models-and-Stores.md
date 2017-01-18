@@ -49,7 +49,7 @@ ListActions = {
 With HyperStore we would might say:
 
 ```ruby
-class List < HyperStore::Base
+class ListStore < HyperStore::Base
   private_state list: [], scope: :class
   def add!(item)
     state.list! << item
@@ -67,4 +67,66 @@ which would also persist the new items.
 
 FYI there are libraries like Mobx and Reflux that implement flux without as much boilerplate, but none as short as Hyperloop, mainly because of Ruby's superior meta-programming capabilities that allows us to hide the boilerplate behind methods like `private_state`, and `state` in the base classes.
 
-So here is my question:  In several [places](http://blog.andrewray.me/flux-for-stupid-people/) statements are made like: *A store is not a model. A store contains models.*.  Huh?  Please somebody edit this document and explain it to me.
+What is the difference between a "Store", a "Model", and a plain old "Class"? I found this [answer](http://stackoverflow.com/questions/30204249/whats-the-difference-between-a-store-and-a-model) to be quite useful:
+
+>Stores are domain models, not ORM models.
+
+>They manage application state for a logical domain. They can manage state using collections, single values or a combination of both.
+
+>But they have a number of specific features that set them apart from normal models:
+
+> 1. They have no setters. No one changes the stores from the outside.
+> 2. The only way data gets into stores is through the callback they register with the dispatcher. They receive every action that goes through the system through this callback. They define which actions they will respond to, ignoring most of them.
+> 3. The only methods they publicly expose are a set of getters and methods to register/unregister listeners.
+> 4. When the state they manage changes, they emit a change event. This alerts the view layer that the state of the store has changed, so the views can query for the new data they need, using the getters.
+They can call for new data, but when that data is returned it should be in the form of a new action so that all the stores may respond to it. Doing this ensures the resiliency of the application -- you always have all new data throughout the entire system.
+
+>Some people prefer to call for new data in the action creators, rather than the stores, which enforces that the new data will originate with an action. This is perfectly acceptable and actually is more common, I believe. But really either style is fine.
+
+How does Hyperloop relate to this?  The simple answer is that Hyperloop agrees with the true spirit and rationale behind this but greatly simplifies the actual implementation of these principles. 
+
+Let's take it apart section by section.
+
+>Stores are domain models, not ORM models.
+
+Hyperloop says:  *Stores are domain models, not **necessarily** ORM models.*  In Hyperloop ORM models *can* be Stores.  Hyperloop can automatically create server side persisted stores using ActiveRecord models to define the persistence, scopes, relationships, and helper methods.  Of course, you can have plain HyperStores that are not associated with a server-side model.
+
+>But they have a number of specific features that set them apart from normal models:
+
+> 1. They have no setters. No one changes the stores from the outside.
+
+Hyperloop says: *Like any well-crafted class a Store should not expose its internal data representation.  This is particularly important when it comes to updating the internal state.*    Consider the above List store example.  In the JS example, I would say `ListActions.add(12)` to add 12 to my List store.  With a HyperStore I would say `ListStore.add!(12)`.  Both in effect change the stores state, but in a way the protects the client from knowing any details of how the Store is implemented.
+
+> 2. The only way data gets into stores is through the callback they register with the dispatcher. They receive every action that goes through the system through this callback. They define which actions they will respond to, ignoring most of them.
+
+Hyperloop says: *Methods that will change the internal state of Stores by convention have names ending with a bang (!).  This alerts the client that invoking this method will result in state changes, that will result in subsequent rerendering of any clients depending on the Store's state.*   The description above is actually an implementation detail.  The real critical thing here is that there is some naming convention so that the developer can easily identify an action.  In the JS Flux case the actions are grouped under objects named "...Actions".
+
+> 3. The only methods they publicly expose are a set of getters and methods to register/unregister listeners.
+
+Hyperloop says: Well it just says what it says above.  Listener registration is automatic.
+
+> 4. When the state they manage changes, they emit a change event. This alerts the view layer that the state of the store has changed, so the views can query for the new data they need, using the getters. ...
+
+Hyperloop says:  *Stores keep their internal state in reactive state variables.  When the store updates its state it uses the state's bang (!) method, which will take care of notifying the view layer of any dependent views that the state has changed*
+
+>Some people prefer to call for new data in the action creators, rather than the stores, which enforces that the new data will originate with an action. This is perfectly acceptable and actually is more common, I believe. But really either style is fine.
+
+Hyperloop takes this philosophy.  If the store needs to be updated (say via an API call) there should be an action method (named with a bang please) that will update the stores internal state.  See [xxx](xxx) for example.
+
+
+HyperStores are domain models that may or may not be ORM models. In Hyperloop your rails ActiveRecord models are a type of HyperStore where the ActiveRecord class is used to define the persistence, scopes, relationships, and helper methods.  Of course, you can have plain HyperStores that are not associated with a server-side model.
+
+The key feature that sets a HyperStore apart from a regular ruby Class is that its internal state is stored in reactive state variables.  These work just like normal instance variables except that they will cause the view layer to rerender when they change.  The bookkeeping to track who gets updated, when what state changes is all done internally by HyperStore.
+
+Any methods on a HyperStore that will reactively update state are called *actions*, and by convention have names that end in an exclamation (!) mark.  
+
+Comparing HyperStore with a conventional Flux Store.
+
+| Concept | Flux | HyperStore |
+|---------|------|------------|
+|models vs. stores| Flux typically distinguishes between ORM models and stores | An ActiveRecord model is a kind of HyperStore, so where desired database persistence can be automatic |
+|setter methods and other side effects|Anything with a side effect is defined into an action that goes through a central dispatcher. Actions may be grouped into *Action Creators.* | HyperStore methods that have side effects are also called Actions, for clarity should have names ending with exclamation marks.  HyperStore's are domain models and so the class definition should provide a protocol definition with both getters and actions in one place. |
+|The dispatcher| Stores register with dispatcher so they can receive actions | In HyperStore the underlying purpose of the dispatcher is seen as an implementation detail, and is moved from in front of the store, to between the store and the view.  So all actions go directly to a store, but the resulting updates to views are dispatched by a central mechanism.  This subtle shift allows for a great deal of the normal Flux boilerplate code to disappear.|
+|listeners|views explicitly "listen" to state changes on stores| A view is automatically registered as a listener if it depends on the current state of a store. |
+|change events| When flux stores change they must broadcast the change by some event mechanism | HyperStore state variables have setter methods, that will automatically broadcast changes to the state as changes are made.  Under the hood its just like normal flux, but just takes less work on the programmers part.|
+
