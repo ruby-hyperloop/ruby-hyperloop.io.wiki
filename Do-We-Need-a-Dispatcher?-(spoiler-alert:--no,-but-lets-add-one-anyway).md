@@ -41,7 +41,7 @@ That said there are cases where having dispatchable actions would simplify thing
 
 A HyperStore would have a method `receives` that takes an Action class, and a block, symbol or proc.  
 
-Here is the ever investigated ["close all forms"]() example rewritten using Actions:
+Here is the ever investigated ["Keeping Track of Multiple Components"](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Keeping-Track-of-Multiple-Components#hyperstore-revisited) example rewritten using Actions:
 
 ```ruby
 class OpenForm < HyperAction
@@ -119,4 +119,4 @@ class App < React::Component::Base
 end
 ```
 
-It actually reads as well as the "non-dispatched" version, and does remote the extra instance variable from `AForm`, and removes a lot of state from the store.    
+It actually reads as well as the "non-dispatched" version, and does remove the extra instance variable from `AForm`, and removes all the separate instance states from the store. 
