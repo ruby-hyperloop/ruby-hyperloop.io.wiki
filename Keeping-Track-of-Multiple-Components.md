@@ -313,3 +313,4 @@ end
 
 While this is a bit more code than the Event version, the implementation is explicit, and in a real example there would probably other activities attached to the Store.
 
+Finally have a look at what the App looks like if rewritten using the Action class [here.](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Do-We-Need-a-Dispatcher%3F#what-would-it-look-like)
