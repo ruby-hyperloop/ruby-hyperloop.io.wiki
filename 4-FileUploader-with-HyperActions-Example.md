@@ -1,8 +1,8 @@
-### Invoking Server Side Operations From The Client 
+### Invoking Server Side HyperActions From The Client 
 
-This example shows how Operations can be run on the client or the server.  In this case `CreateCloudTempUrl` and `CopyFromTempUrl` are authorized to run on the server after being invoked on the client, while `Upload` is designed to run on the client.  However the invocation is the same regardless of where the the Operation actually executes.  
+This example shows how HyperActions can be run on the client or the server.  In this case we have two Actions - `CreateCloudTempUrl` and `CopyFromTempUrl` - that are authorized to run on the server after being invoked on the client, while the `Upload` Action is designed to run on the client.  However Action invocation is the same regardless of where the Action actually executes.  
 
-The policy regulation `allow_remote_operation` authorizes and Operation to be invoked from the client, as long as the provided block returns a truthy value *when the request is made.*  If no block is given `true` is assumed.
+The policy regulation `allow_remote_operation` authorizes an Action to be invoked from the client, as long as the provided block returns a truthy value *when the request is made.*  If no block is given `true` is assumed.
 
 So for example
 
@@ -22,7 +22,7 @@ Like other regulations these methods can be grouped into a Policy File to keep a
 
 ```ruby
 class ApplicationPolicy # or perhaps OperationPolicy
-  # outside of an Operation class definition you need to include the class(es) that you
+  # outside of an Action class definition you need to include the class(es) that you
   # are regulating
   allow_remote_operation(FileLoader::CreateCloudTempUrl, FileLoader::CopyFromTempUrl) { acting_user }
 end
@@ -32,7 +32,7 @@ end
 
 `allow_remote_operation(FileLoader::RemoteOperations) { acting_user }`  
 
-In otherwords set up a constant with the list of classes that are involved.  Or perhaps like this:
+In other words set up a constant with the list of classes that are involved.  Or perhaps like this:
 
 `FileLoader.authorized_for { acting_user }` where authorized_for looks about like this:
 
@@ -45,9 +45,9 @@ module FileLoader
 end
 ```
 
-### Operations Run As Instances
+### Actions Run As Instances
 
-An Operation is *like* a Class method, but unlike a Class Method each invocation it is executed in its own instance.  This allows the use of internal helper methods and instance variables to keep the code very clean and tidy, and of course allows several instances to be running at once.
+An Action is *like* a Class method, but unlike a Class Method each invocation it is executed in its own instance.  This allows the use of internal helper methods and instance variables to keep the code very clean and tidy, and of course allows several instances to be running at once.
 
 ### Example
 
@@ -56,7 +56,7 @@ An Operation is *like* a Class method, but unlike a Class Method each invocation
 # optional update_progress callback will be sent the progress (0.00-1.00)
 module FileUploader
   # e.g. FileUploader::Upload(file: Element['file'], file: Element)
-  class Upload < HyperLoop::Operation
+  class Upload < HyperAction
     param :file
     param :file_name
     param update_progress: -> {}, type: Proc
@@ -132,7 +132,7 @@ module FileUploader
   # creates a temporary cloud bucket and returns the url to upload to, and the
   # internal uuid for transfering from temporary to permanent location after the
   # load is complete
-  class CreateCloudTempUrl < HyperLoop::ServerOperation
+  class CreateCloudTempUrl < HyperAction
     param :file_name, type: String
 
     allow_operation { acting_user }
@@ -174,7 +174,7 @@ module FileUploader
 
   # copies the file referenced by the uuid param from the temporary
   # upload location to the permanent public accessible cloud location
-  class CopyFromTempUrl < HyperLoop::Operation
+  class CopyFromTempUrl < HyperAction
     param :uuid
 
     restricted_server_operation { acting_user }
