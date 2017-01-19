@@ -35,13 +35,17 @@ If you view Actions as a specialized Operation, where the Stores register themse
 
 The reason for not adding the dispatcher would be to keep things simple.  Hyperloop follows the Ruby philosophy of providing several ways to get the job done.  Sometimes we can get carried away with this.  Adding the dispatcher just adds more choices, and of course is more code to maintain.
 
-That said there are cases where having dispatchable actions would simplify things.  
+That said there are cases where having dispatchable actions would simplify things. 
+
+It would seem the middle ground of including a dispatch mechanism that is integrated into Hyperloop is our best fit. 
 
 ## What would it look like?
 
-`Actions` would be subclasses of `HyperAction`, and can contain optional param descriptions just like Operations.
+Thinking about Actions as a type of Operation or indeed Operations as a special case of Actions, leads to merging them into a single `HyperAction` class.  
 
-A HyperStore would have a method `receives` that takes an Action class, and a block, symbol or proc.  
+HyperAction will work just like an Operation as understood today, *except HyperAction will have a predefined `execute method` that broadcasts the occurrence of the Action to all registered receivers.
+
+To create a custom Operation you would subclass HyperAction butt add your own `execute` method just like Operations are currently understood.  
 
 Here is the ever investigated ["Keeping Track of Multiple Components"](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Keeping-Track-of-Multiple-Components#hyperstore-revisited) example rewritten using Actions:
 
@@ -119,15 +123,19 @@ end
 
 It actually reads as well as the "non-dispatched" version, and does remove the extra instance variable from `AForm`, and removes all the separate instance states from the store. 
 
+Plus another very nice advantage of this approach is that an Action's `execute` method can call `super` and "rebroadcast" the Action to any other registered receivers.  So a HyperAction can act like both a Flux Action and a Trailblazer Operation at the same time.
+
 ### Can Components Receive Actions?
 
 Sure why not!  Should they?  Most of the time probably not.
+
+Still allowing small systems to treat a component as a Store, a Component will be useful and might also help to simplify tutorials.
 
 ### Remaining Questions
 
 So now we are left with the following questions:
 
-+ When do I use an Operation vs an Action?
-+ When do use an action method in a store verses receiving and Action?
++ When do I use flux style "dispatched" actions versus Actions with custom execute methods?
++ When do use an action method in a store versus receiving an Action?
 + What is the difference between a Model, a Store, and some other ruby Class?
-+ Can I just make a component also be a store?
++ When should just let a component also be a Store
