@@ -129,7 +129,7 @@ Plus another very nice advantage of this approach is that an Action's `execute` 
 
 Sure why not!  Should they?  Most of the time probably not.
 
-Still allowing small systems to treat a component as a Store, a Component will be useful and might also help to simplify tutorials.
+Still allowing small systems to treat a component as a Store will be useful and might also help to simplify tutorials.
 
 ### Remaining Questions
 
