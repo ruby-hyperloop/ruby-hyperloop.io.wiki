@@ -1,4 +1,4 @@
-## Hyperloop is not a Framework...
+# Hyperloop is not a Framework...
 
 unless you want it to be.  
 
@@ -6,7 +6,7 @@ Hyperloop is a collection of Ruby classes packaged in several gems so that you c
 
 So without further ado, let's get stuck into the Structure of a Hyperloop Application.
 
-### Stores
+## Stores
 
 Sitting at the base of your Application are one or more *Stores.*  This is the same "Store" that Flux talks about. In Hyperloop, Stores are created by subclassing the `HyperStore` base class.
 
@@ -69,12 +69,12 @@ As new words are added, our component will rerender because the contents of `all
 
 Hyperloop Components have all the features of normal React components and more.  For the complete description of the DSL (domain specific language) and other details see [the documentation]().
 
-### HyperActions
+### Action Objects
 
-So far in our example, we have defined the `add!` action directly in the Store.  It is sometimes useful to structure the actions as separate entities.  
+So far in our example, we have defined the `add!` action directly in the Store.  It is sometimes useful to structure the actions as separate objects.  
 
-+ Actions defined as separate entities allow Components to be completely separate from the Store being updated, which can facilitate reuse.
-+ Actions defined as separate entities can access multiple stores, and do more complex tasks.
++ Actions defined as separate objects allow Components to be completely separate from the Store being updated, which can facilitate reuse.
++ Actions defined as separate objects can access multiple stores, and do more complex tasks.
 
 In the classic Flux pattern, *all* actions are defined as separate entities.  Hyperloop is much less opinionated.  In cases where the action is clearly associated with a specific Store, then go right ahead and define it as an action method in the store.  If on the other hand the Action has a general meaning which can be described without reference to a particular store or state, then it probably should be created as a separate entity. 
 
