@@ -18,9 +18,11 @@ Finally, Policies define the regulations that govern who has permission to do wh
 
 So what makes Hyperloop better?
 
-First, there is almost no boilerplate, API transformations between client and server, or redundant code.  Hyperloop strives to make every line of code have direct meaning towards the problem being solved, not towards wiring up the system.
+First, there are almost no boilerplate, API transformations between client and server, or redundant code.  Hyperloop strives to make every line of code have direct meaning towards the problem being solved, not towards wiring up the system.
 
 This keeps your Hyperloop applications short and sweet.  How short and sweet?  The standard Todo application written in Redux for example, comes in at 369 lines of code versus less than 100 in Hyperloop.  And the Hyperloop app has persistence and multi-client data synchronization built-in.  Adding these to the Redux app might add another 200 or more lines.
 
-Secondly, 
+Second, there are no back-end or front-end developers in Hyperloop.  Hyperloop treats your application as a unified whole, and so developers are free to align themselves with the customer, instead of with their role in the system.
+
+Third, your Hyperloop code is written in one language.  While it's true that any code developer can switch between languages
 
