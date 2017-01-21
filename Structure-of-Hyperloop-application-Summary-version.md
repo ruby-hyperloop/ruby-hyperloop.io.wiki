@@ -14,4 +14,4 @@ Models conceptually are Stores plus Actions that are automatically distributed a
 
 Finally, Policies define the regulations that govern who has permission to do what across the distributed application.
 
-
+![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/master/images/SCAMP-schematic.png)
