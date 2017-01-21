@@ -1,4 +1,4 @@
-Hyperloop is an integrated, distributed Ruby stack for rapidly building Web Applications. Historically web apps have been designed and developed in two components - the server-side or back-end, and the client-side or front-end.
+Hyperloop is an integrated, distributed Ruby stack for rapidly building Web Applications. Historically web apps have been designed and developed in two parts - the server-side or back-end, and the client-side or front-end.
 
 Hyperloop breaks down the client-server barrier and lets you think about your application as a single *integrated* whole.  Hyperloop allows for the major functions of your application to be *distributed* across all the clients running the application. 
 
