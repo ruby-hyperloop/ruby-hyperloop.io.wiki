@@ -15,3 +15,12 @@ Models conceptually are Stores plus Actions that are automatically distributed a
 Finally, Policies define the regulations that govern who has permission to do what across the distributed application.
 
 ![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/master/images/SCAMP-schematic.png)
+
+So what makes Hyperloop better?
+
+First, there is almost no boilerplate, API transformations between client and server, or redundant code.  Hyperloop strives to make every line of code have direct meaning towards the problem being solved, not towards wiring up the system.
+
+This keeps your Hyperloop applications short and sweet.  How short and sweet?  The standard Todo application written in Redux for example, comes in at 369 lines of code versus less than 100 in Hyperloop.  And the Hyperloop app has persistence and multi-client data synchronization built-in.  Adding these to the Redux app might add another 200 or more lines.
+
+Secondly, 
+
