@@ -109,7 +109,46 @@ If we click the 'Clear All' button, we will send the `Reset` action, and again t
 
 Hyperloop Components have all the features of normal React components and more.  For the complete description of the DSL (domain specific language) and other details see [the documentation]().
 
-### HyperAction
+### More Complex Actions
+
+Every Action has an `execute` method.  The base definition of `execute` will simply dispatch (send) the action to each registered receiver.  To create more complex actions the `execute` method can be redefined.
+
+For example:
+
+```ruby
+class AddRandomWord < HyperAction
+  def execute    
+    HTTP.get("http://randomword.setgetgo.com/get.php", dataType: :jsonp) do |response|
+      AddWord(word: response.json[:Word])
+    end
+  end
+end
+```
+
+The execute method 'orchestrates' the action which represents some piece of your applications business logic.  
+
+### Running Actions on the Server
+
+In any real world application, there are going to be chunks of your business logic that need to run on the server, usually because of security concerns.
+
+To enable this HyperAction has the `allow_remote_access` method, which both indicates that the Actions's `execute` method is to run on the server, and tell's the system when this is allowed.
+
+For example 
+
+```ruby
+class SendEmailToActingUser < HyperAction
+  # allow remote access (from the client) if
+  # there is a valid acting_user
+  allow_remote_access { acting_user }
+  param :message
+  def execute
+    UserMailer.Notification(acting_user, params.message)
+  end
+end
+```
+
+
+    
 
 So far in our example, we have defined the `add!` action directly in the Store.  It is sometimes useful to structure the actions as separate objects.  
 
