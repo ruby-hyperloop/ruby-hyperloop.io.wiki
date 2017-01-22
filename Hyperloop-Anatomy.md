@@ -1,8 +1,8 @@
 #### Stores...
 
-+ are where the state of your App lives. [*](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#state-lives-in-stores)  
++ are where the state of your App lives. [*more](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#state-lives-in-stores)  
 + are the like [**Flux stores**](http://blog.andrewray.me/flux-for-stupid-people/).  
-+ should be kept simple and synchronous!
++ should be kept simple and synchronous! [*more](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#keep-stores-synchronous-and-simple)
 
 #### Components...
 
