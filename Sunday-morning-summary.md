@@ -9,7 +9,7 @@ All the advantages of a nice neat architecture and you can follow the Flux patte
 + Use Models and/or Stores and add your business logic into either as class methods
 + Encapsulate your business logic into Action classes that mutate Models and/or Stores
 
-Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work. If you want to invoke a secure API on another server then you are out of luck as you need to build some boilerplate scaffolding so that the call comes from your server and not your client - you know how to do this"
+Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work - you know how to do this, you better get started"
 
 Luckily, we don’t want to put you through this hell so we have a way of automatically building an API for you so you can invoke a method on an Action (or Store or Model) as if it were local but the execution of that method will be done on the server as if it were an API call.
 
