@@ -1,29 +1,30 @@
-#### Stores
+#### Stores...
 
-+ This is where the state of your App lives.  
-+ These are the same as Flux stores.  
-+ Keep Stores simple!
++ are where the state of your App lives.  
++ are the same as Flux stores.  
++ should be kept simple and synchronous!
 
-#### Components
+#### Components...
 
-+ These are React components written in Ruby
-+ They display the state of the store
-+ They also bind user input events to *Actions*
++ are React components written in **Ruby**!
++ display the state of the Stores!
++ also bind user input events to **Actions**!
 
 ![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/master/images/SCAMP-schematic.png)
 
-#### Actions
+#### Actions...
 
-+ Actions update stores
-+ Connect to external APIs
-+ Can be automatically dispatched or execute complex business logic
-+ Can run on the client or server
++ update the Stores.
++ can connect to external APIs!
++ can be automatically dispatched or ...
++ can execute complex business logic!
++ can run on the client or server!
 
-#### Models
+#### Models...
 
-+ Are ActiveRecord models accessible synced between client and server
-+ Combine Stores and Actions
-+ Like Stores they should be kept simple and sweet
++ are ActiveRecord models accessible on client and server.
++ are built on Stores and Actions.
++ like Stores, should be kept simple and sweet!
 
 #### Policies
 
