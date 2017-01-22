@@ -12,7 +12,7 @@ All the advantages of a nice neat architecture and you can follow the Flux patte
 + Use Actions as Flux events and have Stores listen for them being broadcasted
 + Encapsulate your business logic into Action classes that mutate Models and/or Stores
 
-**Stores and Models hold data, Actions mutate their data. Actions cannot hold data. Stores can listen for and receive Actions as events. Components watch for state changes in Models or Stores and re-render when necessary.**
+**Stores and Models hold state, Actions mutate state. Actions cannot hold data. Stores can listen for and receive Actions as events. Components watch for state changes in Models or Stores and re-render when necessary.**
 
 Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work fine".
 
