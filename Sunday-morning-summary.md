@@ -4,7 +4,7 @@ Any change to state (in either a Model or Store) will cause any Component watchi
 
 Actions change Store state or change the underlying Model data (which is like state). Actions can simply be thought of as class methods of Stores or Models or they can be classes in their own right if it makes sense to re-use them or if you want to chain Actions together.
 
-If you prefer closer adherence to the Flux pattern, you can use Actions just like Flux events and your Stores can listen for them being broadcasted. Flux also insists that Stores contain Models and you can follow this pattern if you like but it is not enforced in Hyperloop.
+**If you prefer closer adherence to the Flux pattern, you can use Actions just like Flux events and your Stores can listen for them being broadcasted. Flux also insists that Stores contain Models and you can follow this pattern if you like but it is not enforced in Hyperloop as our Modals are accessed directly by our Components.**
 
 All the advantages of a nice neat architecture and you can follow the Flux pattern if you like. You have three options:
 
