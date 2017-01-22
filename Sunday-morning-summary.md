@@ -4,14 +4,17 @@ Any change to state (in either a Model or Store) will cause any Component watchi
 
 Actions change Store state or change the underlying Model data (which is like state). Actions can simply be thought of as class methods of Stores or Models or they can be classes in their own right if it makes sense to re-use them or if you want to chain Actions together.
 
-All the advantages of a nice neat architecture and you can follow the Flux pattern if you like. You have two options:
+If you prefer closer adherence to the Flux pattern, you can use Actions just like Flux events and your Stores can listen for them being broadcasted. Flux also insists that Stores contain Models and you can follow this pattern if you like but it is not enforced in Hyperloop.
+
+All the advantages of a nice neat architecture and you can follow the Flux pattern if you like. You have three options:
 
 + Use Models and/or Stores and add your business logic into either as class methods
++ Use Actions as Flux events and have Stores listen for them being broadcasted
 + Encapsulate your business logic into Action classes that mutate Models and/or Stores
 
-Stores and Models hold data, Actions mutate their data. Actions cannot hold data.
+**Stores and Models hold data, Actions mutate their data. Actions cannot hold data. Stores can listen for and receive Actions as events. Components watch for state changes in Models or Stores and re-render when necessary.**
 
-Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work - you know how to do this, you better get started"
+Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work fine".
 
 Luckily, we don’t want to put you through this hell so we have a way of automatically building an API for you so you can invoke a method on an Action (or Store or Model) as if it were local but the execution of that method will be done on the server as if it were an API call.
 
