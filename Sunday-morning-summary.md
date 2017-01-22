@@ -14,6 +14,8 @@ All the advantages of a nice neat architecture and you can follow the Flux patte
 
 **Stores and Models hold state, Actions mutate state. Actions cannot hold data. Stores can listen for and receive Actions as events. Components watch for state changes in Models or Stores and re-render when necessary.**
 
+------------ changes to remote Actions coming...
+
 Now we have a thorny issue in that we want Actions to be able to invoke functionality that might not be available on the client. Of course, we could just say “hide your server functionality behind an API and simply call that API from within your Action and everything will work fine".
 
 Luckily, we don’t want to put you through this hell so we have a way of automatically building an API for you so you can invoke a method on an Action (or Store or Model) as if it were local but the execution of that method will be done on the server as if it were an API call.
