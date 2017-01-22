@@ -29,6 +29,8 @@ class << self
 end
 ```
 
+Example: 
+
 ```ruby
 class Cart < HyperStore
   # Cart.new creates a new cart
@@ -54,5 +56,13 @@ class Cart < HyperStore
   end
 end
 ```      
+
+## Keep Stores Synchronous and Simple
+
+Consider the cart example above.  There is no business logic whatsoever in the Cart store.  The cart does not know how sum its own value, compute taxes, or validate if the item added is available.  These all should go into Actions
+
+*@barriehadfield Whoops!  This is not going to work!  Actions can't return values... So what do we do?  Add states to the cart such cart_value and taxes and have the Action AddToCart and the item and compute the value and taxes?  Seems weird *
+
+
   
   
