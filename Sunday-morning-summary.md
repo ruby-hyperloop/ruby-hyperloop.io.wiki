@@ -1,4 +1,4 @@
-Stores and Models are basically the same things, they hold state. With a Store, the state will be made up of local ruby variables whereas with a Model the state will be linked to remote ActiveRecord, and (according to Policy) that state will change all on its own when the underlying data changes.
+Stores and Models are basically the same things, they hold state. With a Store, the state will be made up of local ruby variables whereas with a Model the state will be linked to remote ActiveRecord models, and (according to Policy) that state will change magically when the underlying remote data changes.
 
 Any change to state (in either a Model or Store) will cause any Component watching that state to rerender.
 
