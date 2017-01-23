@@ -8,7 +8,7 @@
 
 + are views written in a [Ruby DSL for React.]() [*(more on React...)*]()
 + display the state of the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores)!
-+ also [bind user input events]() to [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions)!
++ also [bind user input events]() to [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#operations)!
 
 ![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/source/source/images/SCOMP-schematic.png)
 
@@ -25,7 +25,7 @@
 #### Models...
 
 + are [**ActiveRecord**](http://guides.rubyonrails.org/active_record_basics.html) models accessible on client and server. [(*more on ActiveRecord...*)](http://guides.rubyonrails.org/active_record_basics.html)
-+ are built on [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores) and [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions).
++ are built on [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores) and [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#operations).
 + like [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores), should be kept [simple and sweet!]()
 
 #### Policies...
