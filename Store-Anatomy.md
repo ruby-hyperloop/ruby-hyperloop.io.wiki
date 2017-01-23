@@ -15,21 +15,34 @@ class WorldClock < HyperStore
   attr_reader :time_zone_offset
 
   def current_time
-    LocalClock.gmt+time_zone_offset
+    WorldClock.gmt+time_zone_offset
   end
+
+  def WorldClock.all
+    state.all || []
+  end
+
 
   def initialize(name, lattitude, longitude, time_zone_offset)
     @name, @lattitude, @longitude, @time_zone_offset = 
       [name, lattitude, longitude, time_zone_offset]
   end
 
-  def LocalClock.gmt
+  def WorldClock.gmt
     unless state.gmt
       every(1) { state.gmt! = Time.now.gmt }
       state.gmt! = Time.now
     end
     state.gmt
   end
+
+  def WorldClock.new(*args)
+    super.tap do |new_clock|
+      state.all! = [] unless state.all
+      state.all! << new_clock
+    end
+  end
+
 end  
 ```  
 
@@ -54,6 +67,8 @@ Notice that in the `gmt` method we update and access a state variable named `sta
 So when we first render our 'new-york' DIV, we read the value of `state.gmt`.  Our store now "knows" that when `state.gmt` changes that DIV will have to be re-rendered.
 
 To alert the reader of the code that we are changing the state, the name of the state variable has the exclamation mark (!) appended to it when it is changed or modified.  
+
+We have a second state variable called `all` that keeps the list of all clocks created.  We will use this in another example.
 
 ## Stores are like Flux Stores
 
