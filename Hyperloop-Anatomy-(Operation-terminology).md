@@ -1,8 +1,8 @@
 #### Stores...
 
-+ are where the [state of your App lives.](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#state-lives-in-stores)  
-+ are just like [Flux stores.]() [*(more about Flux...)*](http://blog.andrewray.me/flux-for-stupid-people/)  
-+ should be kept [simple and synchronous!](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#keep-stores-synchronous-and-simple)
++ are where the [state of your App lives.](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Store-Anatomy#stores-are-where-the-state-of-your-application-lives)  
++ are just like [Flux stores.](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Store-Anatomy#stores-are-like-flux-stores) [*(more about Flux...)*](http://blog.andrewray.me/flux-for-stupid-people/)  
++ should be kept [simple and synchronous!](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Store-Anatomy#keep-stores-simple)
 
 #### Components...
 
