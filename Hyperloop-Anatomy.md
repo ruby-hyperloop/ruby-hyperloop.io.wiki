@@ -10,7 +10,7 @@
 + display the state of the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores)!
 + also bind user input events to [**Actions**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions)!
 
-![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/master/images/SCAMP-schematic.png)
+![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/source/source/images/SCAMP-schematic.png)
 
 #### Actions...
 
