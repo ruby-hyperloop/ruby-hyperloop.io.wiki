@@ -49,7 +49,7 @@ end
 Now we can create a clock and post the time to the console every minute like this:
 
 ```ruby
-new_york = WorldClock('New York', 40.7128, -74.0059, 5.hours)
+new_york = WorldClock.new('New York', 40.7128, -74.0059, 5.hours)
 every(1.minute) { puts new_york.current_time }  
 ``` 
 
