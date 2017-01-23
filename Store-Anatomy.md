@@ -69,4 +69,6 @@ Stores are Ruby Classes, so you may be tempted to add more intelligence than nee
 
 In the WordClock Store we delegate the computation of the name, latitude, longitude and time zone, upwards, to the caller, and avoid the temptation to automatically figure this all out based on say the name.  Elsewhere we will see that Operations are the best place to put that logic.
 
+Although we make an exception in our WorldClock example, in general Hyperloop would recommend that you keep all Store code synchronous.  This mainly means don't try to make HTTP requests or call other functions that return promises that will resolve in the future.  In the section on "Operations" we will return to this example and remove the call to `every` to demonstrate the advantage of this approach (even in a small case like this.) 
+
 
