@@ -108,4 +108,4 @@ class App < React::Component::Base
 end
 ```
 
-When we generate the SELECT we bind a change handler to the block `{ ||e| add_clock e.value } which will remove the selected clock from the `@locations` list, and create a new clock.  WorldClock's `all` method will be updated causing a re-render with the new clock being displayed.
+When we generate the SELECT we bind a change handler to the block `{ ||e| add_clock e.value }` which will remove the selected clock from the `@locations` list, and create a new clock.  WorldClock's `all` method will be updated causing a re-render with the new clock being displayed.
