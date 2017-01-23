@@ -14,8 +14,8 @@
 
 #### Operations...
 
-+ are like [**Trailblazer Operations**]() [*more on TrailBlazer](http://trailblazer.to/)
-+ and also work like [**Flux Actions**]() [*more on Flux](http://blog.andrewray.me/flux-for-stupid-people/)
++ are like [Trailblazer **Operations**.]() [(*more on TrailBlazer...*)](http://trailblazer.to/)
++ and also [work like Flux Actions.]() [(*more on Flux...*)](http://blog.andrewray.me/flux-for-stupid-people/)
 + can update the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores).
 + can [connect to external APIs!]()
 + can be [automatically dispatched]() (like Flux Actions) or ...
@@ -24,11 +24,11 @@
 
 #### Models...
 
-+ are [**ActiveRecord**](http://guides.rubyonrails.org/active_record_basics.html) models accessible on client and server. [*more on ActiveRecord](http://guides.rubyonrails.org/active_record_basics.html)
++ are [**ActiveRecord**](http://guides.rubyonrails.org/active_record_basics.html) models accessible on client and server. [(*more on ActiveRecord...*)](http://guides.rubyonrails.org/active_record_basics.html)
 + are built on [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores) and [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions).
 + like [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores), should be kept [simple and sweet!]()
 
 #### Policies...
 
-+ Protect [**Remote Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions) and [**Models**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#models) from unauthorized Access. [*more]()
-+ Can be grouped in [Policy classes]() separate from the classes being protected.
++ protect Remote [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions) and [**Models**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#models) from [unauthorized access.]()
++ can be grouped in [Policy classes]() separate from the classes being protected.
