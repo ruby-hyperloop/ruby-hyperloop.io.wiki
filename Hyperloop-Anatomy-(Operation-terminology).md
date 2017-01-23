@@ -1,12 +1,12 @@
 #### Stores...
 
-+ are where the state of your App lives. [*more](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#state-lives-in-stores)  
-+ are just like [**Flux stores**](http://blog.andrewray.me/flux-for-stupid-people/).  
++ are where the [state of your App lives.](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#state-lives-in-stores)  
++ are just like [Flux stores.]() [*(more about Flux...)*](http://blog.andrewray.me/flux-for-stupid-people/)  
 + should be kept [simple and synchronous!](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Anatomy-Store#keep-stores-synchronous-and-simple)
 
 #### Components...
 
-+ are [React components written in **Ruby**]()
++ are views written in a [Ruby DSL for React.]() [*(more on React...)*]()
 + display the state of the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores)!
 + also [bind user input events]() to [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#actions)!
 
@@ -14,11 +14,11 @@
 
 #### Operations...
 
-+ are like [Trailblazer **Operations**.]() [(*more on TrailBlazer...*)](http://trailblazer.to/)
-+ and also [work like Flux Actions.]() [(*more on Flux...*)](http://blog.andrewray.me/flux-for-stupid-people/)
++ are like [Trailblazer **Operations**](). [*(more on TrailBlazer...)*](http://trailblazer.to/)
++ and also [work like Flux Actions](). [*(more on Flux...)*](http://blog.andrewray.me/flux-for-stupid-people/)
 + can update the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores).
-+ can [connect to external APIs!]()
-+ can be [automatically dispatched]() (like Flux Actions) or ...
++ can [connect to external APIs]()!
++ like Flux Actions, can be [automatically dispatched]()!
 + can [execute complex business logic]()!
 + can [run on the client or server!]()
 
