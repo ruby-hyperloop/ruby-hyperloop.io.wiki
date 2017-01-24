@@ -33,7 +33,7 @@ Note that its easy to read the DSL:  All uppercase names are built-in tags, Came
 
 ## Displaying Stores
 
-Using a Store in your component is simple Ruby code.  We will use our [WorldClock store](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Store-Anatomy#stores-are-where-the-state-of-your-application-lives) in a couple of components to displays the current time for London and New York.
+Using a Store in your component is simple Ruby code.  We will use our [WorldClock store](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Store-Anatomy#stores-are-where-the-state-of-your-application-lives) in a couple of components to display the current time for London and New York.
 
 ```ruby
 class DisplayTime < React::Component::Base
