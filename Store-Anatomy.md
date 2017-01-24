@@ -77,7 +77,8 @@ If you have heard of or used Flux, then this is the same idea but extended to ke
 
 + A store can be a singleton class (as in Flux)
 + or it can have many instances (like our example above.)
-+ The wiring up between stores, actions, dispatchers, and components is automatic.
++ The wiring up between stores, actions, dispatchers, components and promises is largely automatic.
++ A store is a Ruby class and you are encouraged to use good data abstraction to hide the internal representation of your store.
 
 ## Keep Stores Simple
 
