@@ -37,77 +37,65 @@ Using a Store in your component is simple Ruby code.  We will use our [WorldCloc
 
 ```ruby
 class DisplayTime < React::Component::Base
-  param :clock, type: WorldClock
+  param :clock
+  param :format # time format string
   render(DIV) do
-    "The time in #{params.clock.name} is #{params.clock.current_time}"
+    "The time in #{params.clock.name} is "\
+    "#{params.clock.current_time % params.format}"
   end
 end
 
 class App < React::Component::Base
+  CLOCKS = [
+    WorldClock.new('New York', 40.7128, -74.0059, 5.hours), 
+    WorldClock.new('London', 51.5074, -0.1278, 0)
+  ]
+  FORMATS = {12 => "...", 24 => "..."}
   render(DIV) do
-    DisplayTime clock: WorldClock.new('New York', 40.7128, -74.0059, 5.hours)
-    DisplayTime clock: WorldClock.new('London', 51.5074, -0.1278, 0)
+    CLOCKS.each do |clock|
+      DisplayTime format: FORMATS[12], clock: clock
+    end
   end
 end
 ```
+
+Our component is very happy because we have full access to all of Ruby's great style.  We put our clocks into a constant array and then iterate through that array.  We are not sure whether we should display the clock in 12 or 24-hour time, so we set up both formats and for now hard code our app to use the 12-hour (AM/PM) format.
 
 ## Binding Input Events
 
-It is easy to bind user input events in Components.  For example, let's allow the user to select from different cities and add those WorldClocks to the UI dynamically.  
+It is easy to bind user input events in Components.  We will provide a button to change the time format from 12 to 24-hour clock.
 
-First, we will need a simple static class to return a sample list of locations:
+We want to present a SELECT drop down with the choices 12 and 24.  When the user *changes* the SELECT we want to change the format.  
 
-```ruby
-class Location
-  LOCATIONS = {
-    'New York' =>      [40.7128,  -74.0059, 5.hours],
-    'London' =>        [51.5074,  -0.1278, 0],
-    'Mumbai' =>        [19.0760,  72.8777, 5.hours+30.minutes],
-    'Bangkok' =>       [13.7563,  100.5018, 7.hours],
-    'Sydney' =>        [-33.8688, 151.2093, 11.hours],
-    'San Francisco' => [37.7749,  122.4194, -8],
-    'Buenos Aires' =>  [-34.6037, -58.3816, -3]
-  ]
-  def self.all 
-    LOCATIONS
-  end
-end
-```
-
-Now let's define our application:
+Any time we respond to a user event we are going to change state somewhere in the system.  For now, we are going to keep a private state called `format` in our App component.  Like Stores, Components can also declare and use state variables.  Like any state variable, as it changes any components depending on the current state of the variable will be updated.
 
 ```ruby
 class App < React::Component::Base
 
-  def remaining_locations
-    Location.all.keys.select do |location|
-      WordClock.all.detect { |clock| clock.name == location }
+  FORMATS = {12 => "...", 24 => "..."}
+
+  CLOCKS = [
+    WorldClock.new('New York', 40.7128, -74.0059, 5.hours), 
+    WorldClock.new('London', 51.5074, -0.1278, 0)
+  ]
+
+  private_state format: FORMATS[12] # initial format to 12-hour
+
+  render(DIV) do
+    CLOCKS.each do |clock|
+      DisplayTime format: state.format, clock: clock
     end
-  end
-
-  def add_clock(name)
-    WorldClock.new name, *Locations.all[name]
-  end
-
-  def build_select 
     SELECT do
-      remaining_locations do |name|
-        OPTION(value: name) { name }
-      end
-    end.on(:change) { |e| add_clock e.value }
-  end
-    
-  render(DIV)
-    build_select unless @locations.empty?
-    WorldClock.all.each { |clock| DisplayTime clock: clock }
+      FORMATS.each { |name, format| OPTION(value: format) { value } }
+    end.on(:change) { |e| state.format! = e.value }
   end
 end
 ```
 
-When we generate the SELECT we bind the change event to the block 
+Whenever the SELECT changes the
 ```ruby
-{ |e| add_clock e.value }
+{ |e| state.format! = e.value }
 ```
-which will remove the selected clock from the `@locations` list, and create a new clock.  WorldClock's `all` method will be updated causing a re-render with the new clock being displayed.
+block is run.  This updates the format state variable which will cause a re-render of both clock components. 
 
-Notice how are component is tangled up massaging the city data into a WorldClock.  We will be able to abstract a lot of that work out to an Operation.  You will often see event handlers invoking a single Operation that exists separate from both the component and the store.
+Again the key to understanding user events is that *they always update state*.  
