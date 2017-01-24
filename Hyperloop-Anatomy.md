@@ -10,7 +10,7 @@
 + [display the state](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Component-Anatomy/#displaying-stores) of the [**Stores**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#stores)!
 + also [bind user input events](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Component-Anatomy#binding-input-events) to [**Operations**](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Hyperloop-Anatomy#operations)!
 
-![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/source/source/images/SCOMP-schematic.png)
+![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/source/source/images/HSCOMP-schematic.png)
 
 #### Operations...
 
