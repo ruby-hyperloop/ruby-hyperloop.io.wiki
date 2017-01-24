@@ -56,7 +56,9 @@ But becuase it is a Reactive `Store` we can also say this:
 
 ```ruby
 # assume we have a div with id='new-york' some place in our code
-Element['div#new-york'].render { "The time in #{new_york.name} is #{new_york.current_time}" }
+Element['div#new-york'].render do 
+  "The time in #{new_york.name} is #{new_york.current_time}"
+end
 ```
 
 This will automatically rerender the contents of the 'new-york' DIV *whenever the store changes!* 
