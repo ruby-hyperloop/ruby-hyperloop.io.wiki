@@ -18,10 +18,6 @@ class WorldClock < HyperStore
     WorldClock.gmt+time_zone_offset
   end
 
-  def WorldClock.all
-    state.all || []
-  end
-
   def initialize(name, lattitude, longitude, time_zone_offset)
     @name, @lattitude, @longitude, @time_zone_offset = 
       [name, lattitude, longitude, time_zone_offset]
@@ -34,14 +30,6 @@ class WorldClock < HyperStore
     end
     state.gmt
   end
-
-  def WorldClock.new(*args)
-    super.tap do |new_clock|
-      state.all! = [] unless state.all
-      state.all! << new_clock
-    end
-  end
-
 end  
 ```  
 
@@ -52,7 +40,7 @@ new_york = WorldClock.new('New York', 40.7128, -74.0059, 5.hours)
 every(1.minute) { puts new_york.current_time }  
 ``` 
 
-But becuase it is a Reactive `Store` we can also say this:
+But because it is a Reactive `Store` we can also say this:
 
 ```ruby
 # assume we have a div with id='new-york' some place in our code
@@ -69,8 +57,6 @@ So when we first render our 'new-york' DIV, `current_time` calls `gmt`, which re
 
 To alert the reader of the code that we are changing the state, the name of the state variable has the exclamation mark (!) appended to it when it is changed or modified.  
 
-We have a second state variable called `all` that keeps the list of all clocks created.  We will use this in another example.
-
 ## Stores are like Flux Stores
 
 If you have heard of or used Flux, then this is the same idea but extended to keep things easy.
@@ -86,4 +72,5 @@ Stores are Ruby Classes, so you may be tempted to add more intelligence than nee
 
 In the WordClock Store we delegate the computation of the name, latitude, longitude and time zone, upwards, to the caller, and avoid the temptation to automatically figure this all out based on say the name.  Elsewhere we will see that Operations are the best place to put that logic.
 
-Although we make an exception in our WorldClock example, in general Hyperloop would recommend that you keep all Store code synchronous.  This mainly means don't try to make HTTP requests or call other functions that return promises that will resolve in the future.  In the section on "Operations" we will return to this example and remove the call to `every` to demonstrate the advantage of this approach (even in a small case like this.) 
+> In general, Hyperloop would recommend that you keep all Store code synchronous.  This mainly means don't try to make HTTP requests or call other methods that return promises that will resolve in the future.  The one reasonable [exception to this is periodic events](http://stackoverflow.com/questions/25630611/should-flux-stores-or-actions-or-both-touch-external-services) like the WorldClock uses.   
+> This may not be true... Probably the only consideration is keeping the store simple.
