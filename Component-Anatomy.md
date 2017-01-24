@@ -93,7 +93,7 @@ class App < React::Component::Base
     )
   end
 
-  def select 
+  def build_select 
     SELECT do
       @locations.each do |location|
         OPTION(value: location) { location[:name] }
@@ -102,10 +102,16 @@ class App < React::Component::Base
   end
     
   render(DIV)
-    select unless @locations.empty?
+    build_select unless @locations.empty?
     WorldClock.all.each { |clock| DisplayTime clock: clock }
   end
 end
 ```
 
-When we generate the SELECT we bind a change handler to the block `{ ||e| add_clock e.value }` which will remove the selected clock from the `@locations` list, and create a new clock.  WorldClock's `all` method will be updated causing a re-render with the new clock being displayed.
+When we generate the SELECT we bind the change event to the block 
+```ruby
+{ |e| add_clock e.value }
+```
+which will remove the selected clock from the `@locations` list, and create a new clock.  WorldClock's `all` method will be updated causing a re-render with the new clock being displayed.
+
+Notice how are component is tangled up massaging the city data into a WorldClock.  We will be able to abstract a lot of that work out to an Operation.  You will often see event handlers invoking a single Operation that exists separate from both the component and the store.
