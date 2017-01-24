@@ -59,14 +59,14 @@ First, we will need a simple static class to return a sample list of locations:
 
 ```ruby
 class Location
-  LOCATIONS = [
-    {name: 'New York', lattitude: 40.7128, longitude: -74.0059, time_zone_offset: 5.hours},
-    {name: 'London', lattitude: 51.5074, longitude: -0.1278, time_zone_offset: 0},
-    {name: 'Mumbai', lattitude: 19.0760, longitude: 72.8777, time_zone_offset: 5.hours+30.minutes},
-    {name: 'Bangkok', lattitude: 13.7563, longitude: 100.5018, time_zone_offset: 7.hours},
-    {name: 'Sydney', lattitude: -33.8688, longitude: 151.2093, time_zone_offset: 11.hours},
-    {name: 'San Francisco', lattitude: 37.7749, longitude: 122.4194, time_zone_offset: -8},
-    {name: 'Buenos Aires', lattitude: -34.6037, longitude: -58.3816, time_zone_offset: -3}
+  LOCATIONS = {
+    'New York' =>      [40.7128,  -74.0059, 5.hours],
+    'London' =>        [51.5074,  -0.1278, 0],
+    'Mumbai' =>        [19.0760,  72.8777, 5.hours+30.minutes],
+    'Bangkok' =>       [13.7563,  100.5018, 7.hours],
+    'Sydney' =>        [-33.8688, 151.2093, 11.hours],
+    'San Francisco' => [37.7749,  122.4194, -8],
+    'Buenos Aires' =>  [-34.6037, -58.3816, -3]
   ]
   def self.all 
     LOCATIONS
@@ -79,24 +79,20 @@ Now let's define our application:
 ```ruby
 class App < React::Component::Base
 
-  before_mount do
-    # runs when the component is first mounted
-    @locations = Location.all
+  def remaining_locations
+    Location.all.keys.select do |location|
+      WordClock.all.detect { |clock| clock.name == location }
+    end
   end
 
-  def add_clock(clock)
-    @locations.delete(clock)
-    WorldClock.new(
-      @locations[:name], 
-      @locations[:lattitude], @locations[:longitude], 
-      @locations[:time_zone_offset]
-    )
+  def add_clock(name)
+    WorldClock.new name, *Locations.all[name]
   end
 
   def build_select 
     SELECT do
-      @locations.each do |location|
-        OPTION(value: location) { location[:name] }
+      remaining_locations do |name|
+        OPTION(value: name) { name }
       end
     end.on(:change) { |e| add_clock e.value }
   end
