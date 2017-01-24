@@ -53,7 +53,7 @@ end
 
 ## Binding Input Events
 
-It is easy to bind user input events to your UI components.  For example, let's allow the user to select from different cities and add those WorldClocks to the UI dynamically.  
+It is easy to bind user input events in Components.  For example, let's allow the user to select from different cities and add those WorldClocks to the UI dynamically.  
 
 First, we will need a simple static class to return a sample list of locations:
 
