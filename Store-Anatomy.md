@@ -22,7 +22,6 @@ class WorldClock < HyperStore
     state.all || []
   end
 
-
   def initialize(name, lattitude, longitude, time_zone_offset)
     @name, @lattitude, @longitude, @time_zone_offset = 
       [name, lattitude, longitude, time_zone_offset]
@@ -53,7 +52,7 @@ new_york = WorldClock.new('New York', 40.7128, -74.0059, 5.hours)
 every(1.minute) { puts new_york.current_time }  
 ``` 
 
-But what makes it a `Store` is that we can say this:
+But becuase it is a Reactive `Store` is that we can say this:
 
 ```ruby
 # assume we have a div with id='new-york' some place in our code
