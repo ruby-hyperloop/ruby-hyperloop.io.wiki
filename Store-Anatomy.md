@@ -62,9 +62,9 @@ Element['div#new-york'].render { "The time in #{new_york.name} is #{new_york.cur
 
 This will automatically rerender the contents of the 'new-york' DIV *whenever the store changes!* 
 
-Notice that in the `gmt` method we update and access a state variable named `state.gmt`.  State variables work the same as Ruby instance variables like `@name`, except that when they change, *all the parts of the display that are depending on the current value will be updated.*
+Notice that the `current_time` method, that in the `gmt` method we update and access a state variable named `state.gmt`.  State variables work the same as Ruby instance variables like `@name`, except that when they change, *all the parts of the display that are depending on the current value will be updated.*
 
-So when we first render our 'new-york' DIV, we read the value of `state.gmt`.  Our store now "knows" that when `state.gmt` changes that DIV will have to be re-rendered.
+So when we first render our 'new-york' DIV, `current_time` calls `gmt`, which reads the value of `state.gmt`.  Our store now "knows" that when `state.gmt` changes that DIV will have to be re-rendered.
 
 To alert the reader of the code that we are changing the state, the name of the state variable has the exclamation mark (!) appended to it when it is changed or modified.  
 
