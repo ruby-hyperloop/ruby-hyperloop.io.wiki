@@ -1,8 +1,8 @@
 ## React Components in Ruby!
 
-At the core of a Hyperloop application are components.  These are your views, and instead of being written in ERB, HAML, JSX or some other templating language, they are written as Ruby classes which build React components.
+At the core of a Hyperloop application are components.  These are your views, and instead of being written in ERB, HAML, JSX, Mustache, Dirty Underwear or some other templating language, they are written as Ruby classes which build React components.
 
-For example here is a simple component that displays a user with their avatar and a link to their web site:
+For example here is a simple component that displays a user with their avatar and a link to their website:
 
 ```ruby
 class User < React::Component::Base
@@ -46,11 +46,17 @@ class DisplayTime < React::Component::Base
 end
 
 class App < React::Component::Base
+
+  FORMATS = {
+    12 => "%a, %e %b %Y %l:%M:%S %p", 
+    24 => "%a, %e %b %Y %H:%M:%S"
+  }
+
   CLOCKS = [
     WorldClock.new('New York', 40.7128, -74.0059, 5.hours), 
     WorldClock.new('London', 51.5074, -0.1278, 0)
   ]
-  FORMATS = {12 => "...", 24 => "..."}
+
   render(DIV) do
     CLOCKS.each do |clock|
       DisplayTime format: FORMATS[12], clock: clock
@@ -72,7 +78,10 @@ Any time we respond to a user event we are going to change state somewhere in th
 ```ruby
 class App < React::Component::Base
 
-  FORMATS = {12 => "...", 24 => "..."}
+  FORMATS = {
+    12 => "%a, %e %b %Y %I:%M:%S %p", 
+    24 => "%a, %e %b %Y %H:%M:%S"
+  }
 
   CLOCKS = [
     WorldClock.new('New York', 40.7128, -74.0059, 5.hours), 
