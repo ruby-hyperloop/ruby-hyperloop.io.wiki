@@ -9,7 +9,6 @@ implementation.
 
 
 ## Prerequisites
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-1)
 
 > - Opal/Ruby ??? (original had stuff about ES6)
    - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
@@ -23,7 +22,6 @@ implementation.
 
 
 ## 1. Getting started
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-2)
 
 1. make a new directory
 2. add a file named index.html
@@ -60,7 +58,6 @@ Refresh `examples/my-todomvc/index.html` in your browser.
 
 
 ## 3. Setting up Your App Structure
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-4)
 
 Set up folder structure:
 
@@ -79,8 +76,7 @@ src
 ```
 
 Create the Operations (known as Actions + ActionTypes in Flux)
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-5)
-
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-1)
 ```ruby
 class AddTodo < HyperOperation
   param :text 
@@ -91,9 +87,9 @@ HyperOperation takes care of setting up the dispatcher, action-types and action-
 
 Now we can set up our first Store!  Add a file named stores/todo_store.rb.  The Store will save
 information about all of the Todo objects in our application. 
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-6) 
 
 Following the original Flux TodoMVC, TodoStore will only have class methods.
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-2) 
 ```ruby
 # stores/todo_store.rb
 class TodoStore < HyperStore::Base
@@ -108,8 +104,7 @@ end
 Notice how we decouple the AddTodo Operation from its implementation using the `receives` method.
 
 Let's set up a simple top level React component.  Add a file `components/app.rb`.
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-7)
-
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-3)
 ```ruby
 class App < React::Component::Base
   render(DIV) { 'Hello from Hyperloop!' }
@@ -117,11 +112,10 @@ end
 ```
 
 Flux uses containers to further decouple stores from the application components.  In Hyperloop this is not necessary as the bindings between components and stores are dynamic and automatic.
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-8)
+####[view the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-3)
 
 
 Finally, let's update the our index.html file to load our app component
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-9)
 
 ```html
 blah blah
@@ -133,7 +127,6 @@ We are using HyperExpress in this tutorial so that is all you have to do.  In a 
 
 
 ## 4. Rendering some Todos
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-10)
 
 In `stores/todo_store.rb` we are going to...
 
@@ -142,6 +135,7 @@ In `stores/todo_store.rb` we are going to...
 3. push a new Todo onto state.todos in our AddTodo receiver.
 4. add an `all` method (a getter) to return the array of todos. 
 
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-3)
 ```ruby
 # stores/todo_store.rb
 class TodoStore < HyperStore
@@ -163,10 +157,9 @@ end
 Notice that `state.todos` returns the current value of todos, but `state.todos!` indicates that we are modifying the state.  
 
 Let's fill out or application components to actually render the Todos that are being stored. 
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-11)
 
 Update `components/components.rb`.
-
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-4)
 ```ruby
 class AppView < React::Component::Base
   render(DIV) do
@@ -216,7 +209,6 @@ end
 ```
 
 To make sure it all works we have to create some fake data for now. 
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-12)
 
 ```ruby
 ready? do
@@ -230,9 +222,9 @@ end
   - _Keep in mind that it's not interactive yet, so no buttons will work_
 
 ## 5. Adding some interactivity
-####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-13)
-Let's add a few more Operations (called Actions in flux) so that the buttons do something.
 
+Let's add a few more Operations (called Actions in flux) so that the buttons do something.
+####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-5)
 ```ruby
 class DeleteTodo < HyperOperation
   param :todo
