@@ -5,7 +5,7 @@ classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
 
 ## Prerequisites
-####[compare with hyperloop version]()
+####[compare with hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-with-flux-version-1)
 
 - ES6
   - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
