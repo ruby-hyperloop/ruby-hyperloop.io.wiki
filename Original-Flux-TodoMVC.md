@@ -1,10 +1,11 @@
 # flux-todomvc
-[compare with hyperloop version]()
+####[compare with hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-with-flux-version)
 This example is where you should start. It walks you through creating the
 classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
 
 ## Prerequisites
+####[compare with hyperloop version]()
 
 - ES6
   - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
