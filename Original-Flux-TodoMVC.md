@@ -5,7 +5,6 @@ classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
 
 ## Prerequisites
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
 
 - ES6
   - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
@@ -17,7 +16,6 @@ implementation.
   - [Flux Utils](../../docs/Flux-Utils.md)
 
 ## 1. Getting started
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-2)
 
 Clone and build the flux repo:
 
@@ -41,7 +39,6 @@ Open `examples/my-todomvc/index.html` in your browser.
 - [ ] **You should see a blank page that says "Hello World!"**
 
 ## 2. Set up TodoMVC assets
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-3)
 
 Copy assets from `examples/todomvc-common`
 
@@ -82,7 +79,6 @@ Refresh `examples/my-todomvc/index.html` in your browser.
   - _If it doesn't, make sure `npm run watch` is still running_
 
 ## 3. Setting up Flux
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-4)
 Set up folder structure:
 
 ```
@@ -100,7 +96,7 @@ src
 ```
 
 Now we setup the dispatcher, actions, and action creators.
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-5)
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
 Set up `TodoDispatcher`. Here we just need to import dispatcher from Flux
 and instantiate a new dispatcher to use throughout the application.
 
@@ -145,8 +141,7 @@ export default Actions;
 Now we can set up our first store! Open `data/TodoStore.js`. This will save
 information about all of the Todo objects in our application. It will use an
 Immutable map as the state.
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-6)
-
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-2)
 ```js
 import Immutable from 'immutable';
 import {ReduceStore} from 'flux/utils';
@@ -178,7 +173,7 @@ export default new TodoStore();
 ```
 
 Let's set up a really simple view using React. Open `views/AppView.js`.
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-7)
+####[Note: the following is not needed in Hyperloop](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-3)
 ```js
 import React from 'react';
 
@@ -214,10 +209,9 @@ export default Container.createFunctional(AppView, getStores, getState);
 
 Finally, let's update the root of our application to render this new
 `AppContainer`. 
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-8)
-Open `root.js`:
 
 ```js
+// root.js
 import AppContainer from './containers/AppContainer';
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -228,11 +222,11 @@ ReactDOM.render(<AppContainer />, document.getElementById('todoapp'));
 - [ ] **Reload the page, it should look basically the same as the last step but say "Hello from Flux!"**
 
 ## 4. Rendering some Todos
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-10)
 
 We will use Immutable.js to hold onto data about each Todo. This will give us
 a nice API to update their information without needing to worry about
 accidentally mutating the Todo. Create `data/Todo.js`.
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-3)
 
 ```js
 import Immutable from 'immutable';
@@ -277,7 +271,7 @@ class TodoStore extends ReduceStore {
 Let's update our view to actually render the Todos that are being stored. Update
 `views/AppView.js`.
 
-####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-11)
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-4)
 ```js
 function AppView(props) {
   return (
