@@ -5,7 +5,7 @@ classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
 
 ## Prerequisites
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
 
 - ES6
   - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
@@ -439,7 +439,7 @@ Flux is the container, this means we have to define the callbacks in
 actions directly. This makes it easier to reuse, test, and change views.
 
 Update `containers/AppContainer.js`
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
+####[compare the following with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
 ```js
 function getState() {
   return {
