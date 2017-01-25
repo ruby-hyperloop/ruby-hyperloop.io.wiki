@@ -1,12 +1,14 @@
-The intention is to follow closely the [Flux TodoMVC tutorial](https://github.com/facebook/flux/tree/master/examples/flux-todomvc), but do it in Hyperloop, and see what happens:
+The intention is to follow closely the [Flux TodoMVC tutorial](https://github.com/facebook/flux/tree/master/examples/flux-todomvc), but do it in Hyperloop, and see what happens
 
-# flux-todomvc
+# hyperloop-todomvc
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version)
 
 This example is where you should start. It walks you through creating the
-classic [TodoMVC](http://todomvc.com/) application using a simple Flux
+classic [TodoMVC](http://todomvc.com/) application using a simple client side only Hyperloop
 implementation.
 
 ## Prerequisites
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-1)
 
 Rewrite this, if we want to keep this around:
 
@@ -143,6 +145,7 @@ export default Actions;
 
 
 ***
+RUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBY
 
 Create the Operations (known as Actions + ActionTypes in Flux)
 
@@ -252,7 +255,7 @@ export default Container.createFunctional(AppView, getStores, getState);
 
 ***
 
-**Not needed in Hyperloop (I think)**
+**In Hyperloop these connections are automatically made**
 
 ***
 
