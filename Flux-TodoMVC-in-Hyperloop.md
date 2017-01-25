@@ -146,7 +146,7 @@ export default Actions;
 
 Create the Operations (known as Actions + ActionTypes in Flux)
 
-```
+```ruby
 class AddTodo < HyperOperation
   param :text 
 end
@@ -579,6 +579,7 @@ class TodoStore < HyperStore
   receives DeleteTodo { |todo| state.todos!.delete todo }
   receives ToggleTodo { |todo| todo.completed != todo.completed; state.todos! }
 end
+```
 
 ***
 
@@ -656,7 +657,7 @@ function Footer(props) {
 ```
 
 ***
-
+```ruby
 class Main < React::Component::Base
   render(SECTION, id: :main) do
     UL(id: 'todo-list') do
@@ -685,6 +686,7 @@ class Footer < React::Component::Base
     end
   end
 end
+```
 
 ***
 
