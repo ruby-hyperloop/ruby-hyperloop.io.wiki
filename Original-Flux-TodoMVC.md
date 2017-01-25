@@ -5,7 +5,7 @@ classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
 
 ## Prerequisites
-####[compare with hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-with-flux-version-1)
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
 
 - ES6
   - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
@@ -17,6 +17,7 @@ implementation.
   - [Flux Utils](../../docs/Flux-Utils.md)
 
 ## 1. Getting started
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-2)
 
 Clone and build the flux repo:
 
@@ -40,6 +41,7 @@ Open `examples/my-todomvc/index.html` in your browser.
 - [ ] **You should see a blank page that says "Hello World!"**
 
 ## 2. Set up TodoMVC assets
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-3)
 
 Copy assets from `examples/todomvc-common`
 
