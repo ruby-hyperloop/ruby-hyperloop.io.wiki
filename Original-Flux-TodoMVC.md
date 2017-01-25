@@ -1,5 +1,5 @@
 # flux-todomvc
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version)
 This example is where you should start. It walks you through creating the
 classic [TodoMVC](http://todomvc.com/) application using a simple Flux
 implementation.
@@ -429,7 +429,7 @@ class TodoStore extends ReduceStore {
 
 Now our store is capable of deleting or toggling a Todo. Let's hook it up to
 our view now. 
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-1)
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
 In a Flux app the **only** place that should have knowledge of
 Flux is the container, this means we have to define the callbacks in
 `AppContainer` and pass them down to `AppView`, the view does not dispatch the
