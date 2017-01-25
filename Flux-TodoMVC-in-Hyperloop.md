@@ -7,84 +7,60 @@ This example is where you should start. It walks you through creating the
 classic [TodoMVC](http://todomvc.com/) application using a simple client side only Hyperloop
 implementation.
 
+
 ## Prerequisites
 ####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-1)
 
-Rewrite this, if we want to keep this around:
-
-> - ES6
+> - Opal/Ruby ??? (original had stuff about ES6)
    - [ES6 Overview in 350 Bullet Points](https://ponyfoo.com/articles/es6)
    - [Additional Resources](https://github.com/ericdouglas/ES6-Learning)
+- Hyperloop
+   - links...
+- HyperReact
+   - links
 - React
   - [Getting Started](https://facebook.github.io/react/docs/getting-started.html)
-- Exposure to the high-level concepts of Flux, this tutorial will be an application of those concepts
-  - [Flux Concepts](../flux-concepts)
-  - [Flux Utils](../../docs/Flux-Utils.md)
+
 
 ## 1. Getting started
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-2)
 
-Clone and build the flux repo:
-
-```bash
-git clone https://github.com/facebook/flux.git
-cd flux
-npm install
-```
-
-Copy and build [flux-shell](../flux-shell):
-
-```bash
-cp -R examples/flux-shell examples/my-todomvc
-cd examples/my-todomvc
-npm install
-npm run watch
-```
-
-Open `examples/my-todomvc/index.html` in your browser.
-
-- [ ] **You should see a blank page that says "Hello World!"**
-
-## 2. Set up TodoMVC assets
-
-Copy assets from `examples/todomvc-common`
-
-```bash
-cp -R ../todomvc-common todomvc-common
-```
-
-Update `examples/my-todomvc/index.html` to include the assets:
-
+1. make a new directory
+2. add a file named index.html
 ```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Flux • TodoMVC</title>
+    <title>Hyperloop • TodoMVC</title>
+    grab style sheet from cdn
     <link rel="stylesheet" href="todomvc-common/base.css">
+    grab hyper-express, hyper-ops, hyper-stores from cdn
   </head>
   <body>
-    <section id="todoapp"></section>
-    <footer id="info">
-      <p>Double-click to edit a todo</p>
-      <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
-    </footer>
-    <script src="./bundle.js"></script>
+    <div data-hyperloop- = ></div>
   </body>
 </html>
 ```
 
-Update `examples/my-todomvc/src/root.js` to render into correct element:
+3. run server (have look how to do this)
+4. visit localhost:3000/index.html in your browser
 
-```js
-ReactDOM.render(<div>Hello World!</div>, document.getElementById('todoapp'));
-```
+- [ ] **You should see a blank page that says "Hello World!"**
+
+## 2. Set up TodoMVC assets
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-3)
+
+figure this out... maybe we dont need this step..
 
 Refresh `examples/my-todomvc/index.html` in your browser.
 
 - [ ] **The page should now have some styling and still say "Hello World!" in the center.**
   - _If it doesn't, make sure `npm run watch` is still running_
 
-## 3. Setting up Flux
+
+## 3. Setting up Your App Structure
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-4)
 
 Set up folder structure:
 
@@ -102,52 +78,8 @@ src
     └── AppView.js
 ```
 
-Set up `TodoDispatcher`. Here we just need to import dispatcher from Flux
-and instantiate a new dispatcher to use throughout the application.
-
-```js
-import {Dispatcher} from 'flux';
-
-export default new Dispatcher();
-```
-
-Create the actions and action types. Let's set up the files that will eventually
-contain all of the actions in the application.
-
-Set up `data/TodoActionTypes.js`. This is a simple enum to list the kinds of
-actions we will be creating.
-
-```js
-const ActionTypes = {
-  ADD_TODO: 'ADD_TODO',
-};
-
-export default ActionTypes;
-```
-
-Set up `data/TodoActions.js`. Each function here dispatches an action.
-
-```js
-import TodoActionTypes from './TodoActionTypes';
-import TodoDispatcher from './TodoDispatcher';
-
-const Actions = {
-  addTodo(text) {
-    TodoDispatcher.dispatch({
-      type: TodoActionTypes.ADD_TODO,
-      text,
-    });
-  },
-};
-
-export default Actions;
-```
-
-
-***
-RUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBYRUBY
-
 Create the Operations (known as Actions + ActionTypes in Flux)
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-5)
 
 ```ruby
 class AddTodo < HyperOperation
@@ -155,48 +87,16 @@ class AddTodo < HyperOperation
 end
 ```
 
-*** 
- 
-Now we can set up our first store! Open `data/TodoStore.js`. This will save
-information about all of the Todo objects in our application. It will use an
-Immutable map as the state.
+HyperOperation takes care of setting up the dispatcher, action-types and action-creators automatically when it is subclassed.
 
-```js
-import Immutable from 'immutable';
-import {ReduceStore} from 'flux/utils';
-import TodoActionTypes from './TodoActionTypes';
-import TodoDispatcher from './TodoDispatcher';
-
-class TodoStore extends ReduceStore {
-  constructor() {
-    super(TodoDispatcher);
-  }
-
-  getInitialState() {
-    return Immutable.OrderedMap();
-  }
-
-  reduce(state, action) {
-    switch (action.type) {
-      case TodoActionTypes.ADD_TODO:
-        // Do nothing for now, we will add logic here soon!
-        return state;
-
-      default:
-        return state;
-    }
-  }
-}
-
-export default new TodoStore();
-```
-
-***
+Now we can set up our first Store!  Add a file named stores/todo_store.rb.  The Store will save
+information about all of the Todo objects in our application. 
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-6) 
 
 Now we can set up our first store! 
 
 ```ruby
-# file name???
+# stores/todo_store.rb
 class TodoStore < HyperStore::Base
   class << self
     receives AddTodo do
@@ -206,136 +106,53 @@ class TodoStore < HyperStore::Base
 end
 ```
 
-***
+Notice how we can decouple the AddTodo Operation from its implementation, using the `receives` method.
 
-Let's set up a really simple view using React. Open `views/AppView.js`.
-
-```js
-import React from 'react';
-
-function AppView() {
-  return <div>Hello from Flux!</div>;
-}
-
-export default AppView;
-```
-
-***
+Let's set up a simple top level React component.  Add a file `components/app.rb`.
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-7)
 
 ```ruby
-class AppView < React::Component::Base
+class App < React::Component::Base
   render(DIV) { 'Hello from Hyperloop!' }
 end
 ```
 
-***
+Flux uses containers to further decouple stores from the application components.  In Hyperloop this is not necessary as the bindings between components and stores are dynamic and automatic.
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-8)
 
-Containers are what connects the state from stores to views, let's set up
-`containers/AppContainer.js` now.
 
-```js
-import AppView from '../views/AppView';
-import {Container} from 'flux/utils';
-import TodoStore from '../data/TodoStore';
+Finally, let's update the our index.html file to load our app component
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-9)
 
-function getStores() {
-  return [
-    TodoStore,
-  ];
-}
-
-function getState() {
-  return {
-    todos: TodoStore.getState(),
-  };
-}
-
-export default Container.createFunctional(AppView, getStores, getState);
+```html
+blah blah
 ```
 
-***
+We are using HyperExpress in this tutorial so that is all you have to do.  In a real world app, you would compile and bundle the code server side either using a rake task or by having rails sprockets do it for you.
 
-**In Hyperloop these connections are automatically made**
+- [ ] **Reload the page, it should look basically the same as the last step but say "Hello from Hyperloop!"**
 
-***
-
-Finally, let's update the root of our application to render this new
-`AppContainer`. Open `root.js`:
-
-```js
-import AppContainer from './containers/AppContainer';
-import React from 'react';
-import ReactDOM from 'react-dom';
-
-ReactDOM.render(<AppContainer />, document.getElementById('todoapp'));
-```
-
-***
-
-We will set up layout to automatically render
-
-***
-
-- [ ] **Reload the page, it should look basically the same as the last step but say "Hello from Flux!"**
 
 ## 4. Rendering some Todos
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-10)
 
-We will use Immutable.js to hold onto data about each Todo. This will give us
-a nice API to update their information without needing to worry about
-accidentally mutating the Todo. Create `data/Todo.js`.
+In `stores/todo_store.rb` we are going to...
 
-```js
-import Immutable from 'immutable';
-
-const Todo = Immutable.Record({
-  id: '',
-  complete: false,
-  text: '',
-});
-
-export default Todo;
-```
-
-Now we can use this structure, along with a simple
-[`Counter`](./src/data/Counter.js) to implement the `ADD_TODO` action. Update
-`data/TodoStore.js`.
-
-```js
-class TodoStore extends ReduceStore {
-  ...
-  reduce(state, action) {
-    switch (action.type) {
-      case TodoActionTypes.ADD_TODO:
-        // Don't add todos with no text.
-        if (!action.text) {
-          return state;
-        }
-        const id = Counter.increment();
-        return state.set(id, new Todo({
-          id,
-          text: action.text,
-          complete: false,
-        }));
-
-      default:
-        return state;
-    }
-  }
-}
-```
-
-***
+1. add the `class Todo` inside of TodoStore (this will hold each individual Todo.) 
+2. add a private state variable to keep an array of our Todos. 
+3. push a new Todo onto state.todos in our AddTodo receiver.
+4. add an `all` method (a getter) to return the array of todos. 
 
 ```ruby
+# stores/todo_store.rb
 class TodoStore < HyperStore
-  # small difference we moved the Todo class into the TodoStore
-  # where it belongs in our opinion
   class Todo < Struct.new(:text, :completed)
     alias id object_id
   end
   class << self
+    private_state todos: []
     receives AddTodo do |text|
-      state.todos << Todo.new(text: text, completed: false) unless text.blank?
+      state.todos! << Todo.new(text: text, completed: false) unless text.blank?
     end
     def all
       state.todos
@@ -344,83 +161,12 @@ class TodoStore < HyperStore
 end
 ```
 
-***
+Notice that `state.todos` returns the current value of todos, but `state.todos!` indicates that we are modifying the state.  
 
-Let's update our view to actually render the Todos that are being stored. Update
-`views/AppView.js`.
+Let's fill out or application components to actually render the Todos that are being stored. 
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-11)
 
-```js
-function AppView(props) {
-  return (
-    <div>
-      <Header {...props} />
-      <Main {...props} />
-      <Footer {...props} />
-    </div>
-  );
-}
-
-function Header(props) {
-  return (
-    <header id="header">
-      <h1>todos</h1>
-    </header>
-  );
-}
-
-function Main(props) {
-  if (props.todos.size === 0) {
-    return null;
-  }
-  return (
-    <section id="main">
-      <ul id="todo-list">
-        {[...props.todos.values()].reverse().map(todo => (
-          <li key={todo.id}>
-            <div className="view">
-              <input
-                className="toggle"
-                type="checkbox"
-                checked={todo.complete}
-                onChange={
-                  // Empty function for now, we will implement this later.
-                  () => {}
-                }
-              />
-              <label>{todo.text}</label>
-              <button
-                className="destroy"
-                onClick={
-                  // Empty function for now, we will implement this later.
-                  () => {}
-                }
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Footer(props) {
-  if (props.todos.size === 0) {
-    return null;
-  }
-  return (
-    <footer id="footer">
-      <span id="todo-count">
-        <strong>
-          {props.todos.size}
-        </strong>
-        {' items left'}
-      </span>
-    </footer>
-  );
-}
-```
-
-***
+Update `components/components.rb`.
 
 ```ruby
 class AppView < React::Component::Base
@@ -470,28 +216,8 @@ class Footer < React::Component::Base
 end
 ```
 
-***
-
-To make sure it all works we have to create some fake data for now. Modify
-`root.js` to create some fake Todos after the initial render.
-
-```js
-import AppContainer from './containers/AppContainer';
-import React from 'react';
-import ReactDOM from 'react-dom';
-
-ReactDOM.render(<AppContainer />, document.getElementById('todoapp'));
-
-// We will remove these lines later:
-
-import TodoActions from './data/TodoActions';
-
-TodoActions.addTodo('My first task');
-TodoActions.addTodo('Another task');
-TodoActions.addTodo('Finish this tutorial');
-```
-
-***
+To make sure it all works we have to create some fake data for now. 
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-12)
 
 ```ruby
 ready? do
@@ -505,69 +231,8 @@ end
   - _Keep in mind that it's not interactive yet, so no buttons will work_
 
 ## 5. Adding some interactivity
-
-Let's add a few more actions so that the buttons do something.
-
-Update `data/TodoActionTypes.js`
-
-```js
-const ActionTypes = {
-  ADD_TODO: 'ADD_TODO',
-  DELETE_TODO: 'DELETE_TODO',
-  TOGGLE_TODO: 'TOGGLE_TODO',
-};
-```
-
-Update `data/TodoActions.js`
-
-```js
-const Actions = {
-  addTodo(text) {
-    TodoDispatcher.dispatch({
-      type: TodoActionTypes.ADD_TODO,
-      text,
-    });
-  },
-
-  deleteTodo(id) {
-    TodoDispatcher.dispatch({
-      type: TodoActionTypes.DELETE_TODO,
-      id,
-    });
-  },
-
-  toggleTodo(id) {
-    TodoDispatcher.dispatch({
-      type: TodoActionTypes.TOGGLE_TODO,
-      id,
-    });
-  },
-};
-```
-
-Update `data/TodoStore.js`
-
-```js
-class TodoStore extends ReduceStore {
-  ...
-  reduce(state, action) {
-    switch (action.type) {
-      ...
-      case TodoActionTypes.DELETE_TODO:
-        return state.delete(action.id);
-
-      case TodoActionTypes.TOGGLE_TODO:
-        return state.update(
-          action.id,
-          todo => todo.set('complete', !todo.complete),
-        );
-      ...
-    }
-  }
-}
-```
-
-***
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-12)
+Let's add a few more Operations (called Actions in flux) so that the buttons do something.
 
 ```ruby
 class DeleteTodo < HyperOperation
@@ -584,82 +249,11 @@ class TodoStore < HyperStore
 end
 ```
 
-***
+Now that the Store is capable of deleting or toggling a Todo, let's hook it up to our components. 
+####[compare with flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-with-hyperloop-version-13)
 
-Now our store is capable of deleting or toggling a Todo. Let's hook it up to
-our view now. In a Flux app the **only** place that should have knowledge of
-Flux is the container, this means we have to define the callbacks in
-`AppContainer` and pass them down to `AppView`, the view does not dispatch the
-actions directly. This makes it easier to reuse, test, and change views.
+In our Main component, we execute the Toggle and DeleteTodo operations at the appropriate user input:
 
-Update `containers/AppContainer.js`
-
-```js
-function getState() {
-  return {
-    todos: TodoStore.getState(),
-
-    onDeleteTodo: TodoActions.deleteTodo,
-    onToggleTodo: TodoActions.toggleTodo,
-  };
-}
-```
-
-Now we need to use the callbacks and update a small amount of rendering logic
-that displays the number of completed todos. Update `views/AppView.js`
-
-```js
-function Main(props) {
-  if (props.todos.size === 0) {
-    return null;
-  }
-  return (
-    <section id="main">
-      <ul id="todo-list">
-        {[...props.todos.values()].reverse().map(todo => (
-          <li key={todo.id}>
-            <div className="view">
-              <input
-                className="toggle"
-                type="checkbox"
-                checked={todo.complete}
-                onChange={() => props.onToggleTodo(todo.id)}
-              />
-              <label>{todo.text}</label>
-              <button
-                className="destroy"
-                onClick={() => props.onDeleteTodo(todo.id)}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Footer(props) {
-  if (props.todos.size === 0) {
-    return null;
-  }
-
-  const remaining = props.todos.filter(todo => !todo.complete).size;
-  const phrase = remaining === 1 ? ' item left' : ' items left';
-
-  return (
-    <footer id="footer">
-      <span id="todo-count">
-        <strong>
-          {remaining}
-        </strong>
-        {phrase}
-      </span>
-    </footer>
-  );
-}
-```
-
-***
 ```ruby
 class Main < React::Component::Base
   render(SECTION, id: :main) do
@@ -678,7 +272,11 @@ class Main < React::Component::Base
     end
   end
 end
+```
 
+In the Footer component we can now count the number of complete todos:
+
+```ruby
 class Footer < React::Component::Base
   render(FOOTER, id: :footer) do
     remaining = TodoStore.all.select { |todo| todo.complete }.count
@@ -691,11 +289,11 @@ class Footer < React::Component::Base
 end
 ```
 
-***
-
 - [ ] **Refresh the page and you should be able to toggle todos and delete them. Toggling todos should also update the counter of todos remaining in the footer.**
 
 ## 6. Remaining functionality
+
+EDIT NAMES TO BE RUBY
 
 Now you should be familiar enough with the structure of the todo app to
 implement the remaining pieces on your own. This last step outlines a good
