@@ -93,8 +93,7 @@ Now we can set up our first Store!  Add a file named stores/todo_store.rb.  The 
 information about all of the Todo objects in our application. 
 ####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-6) 
 
-Now we can set up our first store! 
-
+Following the original Flux TodoMVC, TodoStore will only have class methods.
 ```ruby
 # stores/todo_store.rb
 class TodoStore < HyperStore::Base
@@ -106,7 +105,7 @@ class TodoStore < HyperStore::Base
 end
 ```
 
-Notice how we can decouple the AddTodo Operation from its implementation, using the `receives` method.
+Notice how we decouple the AddTodo Operation from its implementation using the `receives` method.
 
 Let's set up a simple top level React component.  Add a file `components/app.rb`.
 ####[compare the following with the flux version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Original-Flux-TodoMVC/#compare-the-following-with-the-hyperloop-version-7)
