@@ -82,7 +82,7 @@ Refresh `examples/my-todomvc/index.html` in your browser.
   - _If it doesn't, make sure `npm run watch` is still running_
 
 ## 3. Setting up Flux
-
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-4)
 Set up folder structure:
 
 ```
@@ -99,6 +99,8 @@ src
     └── AppView.js
 ```
 
+Now we setup the dispatcher, actions, and action creators.
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-5)
 Set up `TodoDispatcher`. Here we just need to import dispatcher from Flux
 and instantiate a new dispatcher to use throughout the application.
 
@@ -143,6 +145,7 @@ export default Actions;
 Now we can set up our first store! Open `data/TodoStore.js`. This will save
 information about all of the Todo objects in our application. It will use an
 Immutable map as the state.
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-6)
 
 ```js
 import Immutable from 'immutable';
@@ -175,7 +178,7 @@ export default new TodoStore();
 ```
 
 Let's set up a really simple view using React. Open `views/AppView.js`.
-
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-7)
 ```js
 import React from 'react';
 
@@ -210,7 +213,9 @@ export default Container.createFunctional(AppView, getStores, getState);
 ```
 
 Finally, let's update the root of our application to render this new
-`AppContainer`. Open `root.js`:
+`AppContainer`. 
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-8)
+Open `root.js`:
 
 ```js
 import AppContainer from './containers/AppContainer';
@@ -223,6 +228,7 @@ ReactDOM.render(<AppContainer />, document.getElementById('todoapp'));
 - [ ] **Reload the page, it should look basically the same as the last step but say "Hello from Flux!"**
 
 ## 4. Rendering some Todos
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-10)
 
 We will use Immutable.js to hold onto data about each Todo. This will give us
 a nice API to update their information without needing to worry about
@@ -271,6 +277,7 @@ class TodoStore extends ReduceStore {
 Let's update our view to actually render the Todos that are being stored. Update
 `views/AppView.js`.
 
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-11)
 ```js
 function AppView(props) {
   return (
@@ -345,6 +352,7 @@ function Footer(props) {
 To make sure it all works we have to create some fake data for now. Modify
 `root.js` to create some fake Todos after the initial render.
 
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-12)
 ```js
 import AppContainer from './containers/AppContainer';
 import React from 'react';
@@ -370,17 +378,16 @@ Let's add a few more actions so that the buttons do something.
 
 Update `data/TodoActionTypes.js`
 
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-13)
 ```js
 const ActionTypes = {
   ADD_TODO: 'ADD_TODO',
   DELETE_TODO: 'DELETE_TODO',
   TOGGLE_TODO: 'TOGGLE_TODO',
 };
-```
-
-Update `data/TodoActions.js`
-
-```js
+/*-------------------------------------------
+ Update `data/TodoActions.js`
+---------------------------------------------*/
 const Actions = {
   addTodo(text) {
     TodoDispatcher.dispatch({
@@ -403,11 +410,9 @@ const Actions = {
     });
   },
 };
-```
-
-Update `data/TodoStore.js`
-
-```js
+/*-------------------------------------------
+ Update `data/TodoStore.js`
+---------------------------------------------*/
 class TodoStore extends ReduceStore {
   ...
   reduce(state, action) {
@@ -428,15 +433,13 @@ class TodoStore extends ReduceStore {
 ```
 
 Now our store is capable of deleting or toggling a Todo. Let's hook it up to
-our view now. 
-####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
-In a Flux app the **only** place that should have knowledge of
+our view now. In a Flux app the **only** place that should have knowledge of
 Flux is the container, this means we have to define the callbacks in
 `AppContainer` and pass them down to `AppView`, the view does not dispatch the
 actions directly. This makes it easier to reuse, test, and change views.
 
 Update `containers/AppContainer.js`
-
+####[compare with the hyperloop version](https://github.com/ruby-hyperloop/ruby-hyperloop.io/wiki/Flux-TodoMVC-in-Hyperloop/#compare-the-following-with-the-flux-version-14)
 ```js
 function getState() {
   return {
@@ -446,12 +449,10 @@ function getState() {
     onToggleTodo: TodoActions.toggleTodo,
   };
 }
-```
-
+/*-------------------------------------------
 Now we need to use the callbacks and update a small amount of rendering logic
 that displays the number of completed todos. Update `views/AppView.js`
-
-```js
+---------------------------------------------*/
 function Main(props) {
   if (props.todos.size === 0) {
     return null;
