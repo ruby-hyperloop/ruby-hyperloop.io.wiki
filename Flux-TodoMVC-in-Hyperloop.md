@@ -1,4 +1,4 @@
-The intention is to follow closely the Flux TodoMVC tutorial, but do it in Hyperloop, and see what happens:
+The intention is to follow closely the [Flux TodoMVC tutorial](https://github.com/facebook/flux/tree/master/examples/flux-todomvc), but do it in Hyperloop, and see what happens:
 
 # flux-todomvc
 
