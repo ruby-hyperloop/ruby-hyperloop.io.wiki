@@ -45,7 +45,7 @@ That same point in the system that the flux architecture, trailblazer, and other
 
 > The point in the code where your Data Store is mutated is easy to identify and it will decouple things for improved maintainability, comprehension, and reuse. 
 
-What we place at this point are `Operations` taking the Trailblazer term rather than `Action/Dispatcher` because for one thing its
+What we place at this point are `Operations` taking the Trailblazer term rather than `Action/Dispatcher` because for one thing its *blah blah blah*
 
 Consider a very simple example:
 
