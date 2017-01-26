@@ -26,6 +26,7 @@ Here are three good things that having a central point like the Dispatcher or Op
 
 1. **Decoupling Interface from Implementation**
   The flux Action paradigm decouples the Action protocol from the implementation completely.  An Action is a separate object from the Store receiving the action.  Some event handler calls the action, and the Store registers with the action.  In fact, you can have multiple Stores respond to the same Action.  Cool! 
+
   But even without a Dispatcher you get all the biggest benefit which is the decoupling.  So I think its important to understand the first goal is to give a separate name to the Action (or Operation) and which can then be associated whatever Stores need to be updated. 
 
 2. **Debuggability***
@@ -33,6 +34,7 @@ Here are three good things that having a central point like the Dispatcher or Op
 
 3. **Keeping Store Concerns Clean**
   Without some entity such as Actions to decouple Stores from *each other* you end up with Store A, knowing too much about Store B. So to emphasize the earlier example: we have a cart, we want to add an item.  Great.  But now you also want to update a "User Interest List" with any item a user has added to a cart.  So the naive implementation would probably have the Cart "add item" mechanism call some method on the UserInterestList Store.  Now the Cart which seems like the more "fundamental" class, is linked to the UserInterestList, and the spagetti begins to tangle.  
+
   This is a huge problem everywhere.  The "Action" solution is a simplified version of the TrailBlazer Operation, which itself is derived from the Mutation gem.  So the problem has been around for a while, and the solutions that work are similiar.
 
 And here is and example of something Actions or Operations and having a central dispatcher does not solve:
@@ -79,10 +81,10 @@ class Cart < HyperStore
 end
 ```
 
-(+) Nice and easy
-(-) Adds (maybe) 2 lines to every mutator (`class ... end`)
-(+) Allows for other stores to participate in the Operation 
-(+) Clearly corresponds to the Flux model (i.e. Operation == Action + Action Creator + Dispatcher)
+  (+) Nice and easy  
+  (-) Adds (maybe) 2 lines to every mutator (`class ... end`)  
+  (+) Allows for other stores to participate in the Operation   
+  (+) Clearly corresponds to the Flux model (i.e. Operation == Action + Action Creator + Dispatcher)  
 
 ### Improving on the above
 
