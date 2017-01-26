@@ -1,81 +1,68 @@
 @catmando
 
-## The Myth of the One Way Flux Loop
-
-After a lot of thought and research, I can find no "semantic reason" for a Store not to have mutations.  The one-way flux loop seems to be a myth which is confused with a couple of other problems.
-
-1. **Bad class protocol design**  
-  For example we can describe how to "kill" a role playing character many ways.   
-  ```ruby
-  Person.set_is_alive(id, boolean) # normal method call
-  {type: :set_is_alive, payload: {id: id, boolean: boolean}} # flux action
-  # BAD! what if u change "alive-ness" to be a scale instead of yes/no?
-  Person.set_life_level(id, integer) # normal method call
-  {type: :set_life_level, payload: {id: id, level: level}} # flux action
-  # STILL BAD! Its less brittle but it still reveals too much implemenation 
-  Person.kill(id) 
-  {type: :kill, data: {id: id}}
-  # This is the correct protocol!!!
-  ```
-  The point being that it doesn't matter whether you use an "Action" or a method call, there are many ways to construct the protocol that will be brittle, BUT that in any case you are **Mutating** the store as a direct result of invoking the action/method.  There is no "one-way data flow".
-
-2. **Decoupling Interface from Implementation**
-  The flux Action paradigm does decouple the Action protocol from the implementation completely.  An Action is a separate object from the Store receiving the action.  Some event handler calls the action, and the Store registers with the action.  In fact, you can have multiple Stores respond to the same Action.  Cool!  
-  But again this has nothing to do with one-way flow of data.  Sorry, an Action causes the Store to mutate, and the Action is caused (and sent the data) by an event handler.  So the data flowed directly from event to store, just because we added 10 miles of piping between the two does not change the direction of the data flow.
-
-3. **Debuggability***
-  Running everything through the Action-Dispatcher means that you can easily trace all actions.  If you are using immutable data you can have even more fun.  
-  Having a central place that all data flows back to the Store is helpful but it's NOT one-way flow of data.
-
-4. **Keeping Store Concerns Clean**
-  Without some mechanism such as Actions to decouple Stores from *each other* you end up with Store A, knowing too much about Store B.  So for example we have a cart, we want to add an item.  Great.  But now you also want to update a "User Interest List" with any item a user has added to a cart.  So the naive implementation would probably have the Cart "add item" mechanism call some method on the UserInterestList Store.  Now the Cart which seems like the more "fundamental" class, is linked to the UserInterestList, and the spagetti begins to tangle.  
-  This is a huge problem everywhere.  The "Action" solution is a simplified version of the TrailBlazer Operation, which itself is derived from the Mutation gem.  So the problem has been around for a while
-  But lets be clear - we are not talking about 1-way data flow.  We are talking about keeping the stores decoupled.  Good stuff, but not 1-way data flow.
-
-## Great but So What
-
-We can focus on what we are trying to achieve, and design our framework around that:
-
-1. Decouple Stores from Each Other and From External Events
-2. Provide some point in the system where we can monitor activity for debug purposes
-
-To do this we need some obvious point in the code to insert an intermediary between Stores and between Stores and Event handlers.
-
-That same point in the system that the flux architecture, trailblazer, and others before have all pin-pointed is *where the Stores are mutated.*  You need to insert another entity at this point whether you call it a Dispatcher, an Operation, or a Mutation.
-
-> The point in the code where your Data Store is mutated is easy to identify and it will decouple things for improved maintainability, comprehension, and reuse. 
-
-What we place at this point are `Operations` taking the Trailblazer term rather than `Action/Dispatcher` because for one thing its *blah blah blah*
-
-Consider a very simple example:
+This started as some thoughts about when to use notation like 
 
 ```ruby
 
-AddItemToCart(item: sku, qty: 1)
+AddItemToCart(item: sku, qty: 1) # Use an operation
 
 # vs
 
-Cart.addItem(item: sku, qty: 1)
+Cart.addItem(item: sku, qty: 1) # Use a method on the Store
 
 ```
 
-Both lines of code clearly do the same thing.  At first glance the second seems more natural and simple.  However consider the case where eventually we want to also update the `UserInterest` store.  We can either clutter up the internals of `addItem`, or we move the interface out of the Cart itself, and  
+Which in thinking it through (the answer is 'always use the Operation', read on for details) led me to understand what I think is the real truth about the "flux loop."  And the answer to that is, it is nothing really to do with the "data flow" but with the coupling between parts of the system.
 
-When do you which approach.  If you change approaches midstream you have to update all code calling addItem.
+Actions (and Operations, Mutations, and to some extent decorators - maybe) provide a way to decouple elements of the system.
 
-So we can do this a couple of ways:  (brainstorming here)
+In the above example, why is the Operation better?  Sometime in the future, you may want to note that the current user showed interest in an SKU whenever that SKU gets added to the cart.  Where does this additional code go?  If you have gone down the path of directly calling `Cart.addItem` you have no place to logically add this code.  You can add it the Cart, but this now couples the Cart to some other model like UserInterests.  The two are pretty unrelated.  So you would end up moving the logic upwards and that puts it where it belonged in the first place: the AddItemToCart Operation.
 
-1. Have robust recommendations, that if followed will result in most of the time logic ending up in the right place, where there is little chance of it moving from a Store to an Operation in the future.
-2. Store mutations go through Operations, reading is directly from the Store.  
-3. Similar to 2, except Operations themselves may access mutators in the Store.
+Having Operations (which are basically the same as Actions + Action Creators + the Dispatcher) and using them *whenever data is mutated*  is a really good rule of thumb which is simple to understand, helps structure the code in a way that leaves it more maintainable, less brittle, and more reusable. 
 
-#### Robust Recommendations
+It also creates a "one-way data flow" but the problem is that I can create a system with one-way data flow that does not provide me with good decoupling between parts of the system.  I can also in perfectly good flux architecture still make dumb design decisions.
 
-Problem is I am not sure what these would look like, and if you wouldn't in the end, end up with choice (2) or (3).
+Here are three good things that having a central point like the Dispatcher or Operations solves:
 
-#### Only Operations Should Mutate
+1. **Decoupling Interface from Implementation**
+  The flux Action paradigm decouples the Action protocol from the implementation completely.  An Action is a separate object from the Store receiving the action.  Some event handler calls the action, and the Store registers with the action.  In fact, you can have multiple Stores respond to the same Action.  Cool! 
+  But even without a Dispatcher you get all the biggest benefit which is the decoupling.  So I think its important to understand the first goal is to give a separate name to the Action (or Operation) and which can then be associated whatever Stores need to be updated. 
 
-For example:
+2. **Debuggability***
+  Running everything through the Action-Dispatcher (or an Operation base class) means that you can easily trace all actions/operations.  If you are using immutable data you can have even more fun.  This is good!
+
+3. **Keeping Store Concerns Clean**
+  Without some entity such as Actions to decouple Stores from *each other* you end up with Store A, knowing too much about Store B. So to emphasize the earlier example: we have a cart, we want to add an item.  Great.  But now you also want to update a "User Interest List" with any item a user has added to a cart.  So the naive implementation would probably have the Cart "add item" mechanism call some method on the UserInterestList Store.  Now the Cart which seems like the more "fundamental" class, is linked to the UserInterestList, and the spagetti begins to tangle.  
+  This is a huge problem everywhere.  The "Action" solution is a simplified version of the TrailBlazer Operation, which itself is derived from the Mutation gem.  So the problem has been around for a while, and the solutions that work are similiar.
+
+And here is and example of something Actions or Operations and having a central dispatcher does not solve:
+
++ **Bad class protocol design**  
+  We can describe how to "kill" a role playing character many ways.   
+  ```ruby
+  Person.set_is_alive(id, boolean) # normal method call
+  {type: :set_is_alive, payload: {id: id, boolean: boolean}} # flux action
+  SetIsAlive(id, boolean) # Operation / Action Creator
+  # BAD! what if u change "alive-ness" to be a scale instead of yes/no?
+  Person.set_life_level(id, integer) # normal method call
+  {type: :set_life_level, payload: {id: id, level: level}} # flux action
+  SetLifeLevel(id, level) # Operation / Action Creator
+  # STILL BAD! Its less brittle but it still reveals too much implemenation 
+  Person.kill(id) 
+  {type: :kill, data: {id: id}}
+  Kill(id) # Operation / Action Creator
+  # This is a much better protocol!!!
+  ```
+  
+  Regardless of whether I think of my system in terms of Classes and methods, actions, or operations, I can build good protocols or bad protocols.  Just declaring that I use "actions" to define my system does not solve this problem.  People must realize that "Actions" are just another way to describe messages to move data between elements of the system.  Just changing terminology from methods, classes or procedure calls to 'Actions' and 'Stores' solves nothing.
+
+So there are three good reasons to use an architecture that centralizes the mutation of stores to a single point (or a single class) plus one thing such an architecture does not solve.  **But note:  No place in that discussion did we say anything about one-way data flow.**  That is a side effect and frankly a distraction I think.  There are going to be times where its best to violate the "one-way data flow" but that does not mean you have to in any way give up good design principles. 
+
+I think its much easier and clearer to think in terms of who mutates the stores.  Providing an answer like "in general it should be the Operations", is a good starting point to discovering the best way to decouple the system.  I don't think saying "make the data flow one way" is as helpful. 
+
+#### How is this going to work in Hyperloop
+
+Here is the basic approach:
 
 ```ruby
 class AddItemToCart < HyperOperation
@@ -84,7 +71,6 @@ class AddItemToCart < HyperOperation
 end
 
 class Cart < HyperStore
-
   state_reader items: Hash.new { |h, k| h[k] = 0 }, scope: :class
 
   receives AddItemToCart, scope: :class do
@@ -94,30 +80,13 @@ end
 ```
 
 (+) Nice and easy
-(-) Adds at least 2 lines to every mutator
-(+) Allows for other stores to participate in the Operation (not that i can think of many examples of that)
-(+) Appeals to fluxites
+(-) Adds (maybe) 2 lines to every mutator (`class ... end`)
+(+) Allows for other stores to participate in the Operation 
+(+) Clearly corresponds to the Flux model (i.e. Operation == Action + Action Creator + Dispatcher)
 
-#### Only Operations can call Mutators
+### Improving on the above
 
-This is more of a "recommendation" that would allow for cases where you have an operation that needs to mutate a couple of stores.  I'm actually having a hard time thinking of case where this would be big problem, especially given that Operations will by default dispatch so you can write something like this:
-
-```ruby
-class AddItemToCart < HyperOperation
-  param :sku
-  param qty: 1
-  def execute
-    super
-    AddToUsersInterestList(sku: sku)
-  end
-end
-```
-
-### Removing the big MINUS
-
-The only real minus to making all mutations handled by Operations is that it's just extra typing to declare the Operation class.  
-
-However, in many cases there is a "default" association between the Operation and the Store.  You can see this in the names - Cart, AddItemToCart..  This is very common in the flux examples.  Given this it makes sense to namespace the actions with the store:
+In many cases there is a "default" association between the Operation and the Store.  You can see this in the names `Cart` and `AddItemToCart`. This is very common in real world examples.  Given this it makes sense to namespace the actions with the store:
 
 ```ruby
 class Cart < HyperStore
@@ -133,47 +102,65 @@ class Cart < HyperStore
 end
 ```
 
-We have not changed much, but to me things look much logical.  you would say:
+We have not changed much, but things look much logical.  You would say:
 
 ```ruby
   Cart.items # works just like a scope
   Cart::AddItem(...)  # stands out!!! must be a mutator
 ```
 
-If it's not obvious which class the Operation belongs (you can probably see it right in the name) to then it really is its own thing and should be placed in its own namespace.
+You can still have other unrelated Stores receive AddItem:
 
-So it is a little more typing but it's consistent and does some nice things for you:
-
-+ Incoming params can have matchers, defaults, type checking.  All good to have if you are going mutate something.   
-  ```ruby   
-  class Cart < HyperStore  
-    class AddItem < HyperOperation 
-      param :sku, type: String, matches: SKU_PATTERN    
-      param qty: 1, type: Numeric, minimum: 1
-    end   
+```ruby
+class UserInterestList < HyperStore
+  receives Cart::AddItem, scope: :class do
+    ...
   end
+end 
+```
+
+And because we know that Cart is by default related to AddItem, we can make sure that Cart always receives AddItem first, thus doing away with a common reason for needing to explicitly specify the order that Stores should receive an action.
+
+If it's not obvious which class the Operation belongs (you can probably see it right in the name) to then it really is its own thing and should be placed in its own namespace.  So for example:
+```ruby
+class ResetToDefaults < HyperOperation
+end
+```
+Clearly there is no associated Store, so ResetToDefaults stands alone.
+
+While it's a little more typing (2 lines) you now can give a robust specification to the parameters coming into the Operation.  This seems important if the rule of thumb is that Operations are controlling mutations of our Stores
+
+```ruby   
+class Cart < HyperStore  
+  class AddItem < HyperOperation 
+    param :sku, type: String, matches: SKU_PATTERN    
+    param qty: 1, type: Numeric, minimum: 1
+  end   
+  ...
+end
   ```  
 
-+ You can move any special logic for the operation into a separate declaration   
-  ```ruby
-  # some where else in the code:
-  class Cart::AddItem < HyperOperation
-    def execute 
-      ConfirmItemAvailability(sku: sku).then { super }
-    end
+Finally note that nesting the declaration of the Operation inside a Store, does not prevent you from adding special logic not related to the Store elsewhere:
+   
+```ruby
+# some where else in the code:
+class Cart::AddItem < HyperOperation
+  def execute 
+    ConfirmItemAvailability(sku: sku).then { super }
   end
-  ```
+end
+```
 
-+ Because we know AddItem "belongs to the cart" we can run its receiver first, which is a common dependency ordering.
-  ```ruby
-  class UserInterestList < HyperStore
-    receives Cart::AddItem, scope: :class do
-      # by the time we get here item is already in cart
-      # because Cart 'owns' the Operation
-    end
-  end 
-  ```
+Other questions:
 
++ **Can Stores Invoke Operations**
+  In general no.  Stores should be kept as simple as possible.  If possible move invocation of the Operation upwards into another Operation's execute method.  The obvious exception would be if the Store is providing a stream of data from an asynchronous source.  In this case, a Store's 'getter' is going to detect the Data has run out, and can invoke an Operation to get more.  The Operation will be asynchronous and when it resolves can inform the Store that it can update its state with new data.  The way Operations, states, and promises work together make this straight forward to do.
+
++ **Can Operations Read From Stores**
+  Yes.  Often an Operation will read from one Store to determine if it should update another store.  
+
++ **Can Operations Invoke Other Operations**
+  Yes.  Note that Operations return promises, so asynchronous operation is assumed, Operations can be easily chained.
  
   
     
