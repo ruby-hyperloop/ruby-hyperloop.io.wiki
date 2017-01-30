@@ -1,6 +1,6 @@
 @catmando
 
-This is the proposed HyperOperation readme.  Please let me know ASAP if you see any issues, as implementation is commencing forthwith!
+This is the proposed HyperOperation readme.  Please let me know ASAP if you see any issues with the function, and feel free to update to make doc clearer as needed.  Implementation is commencing forthwith!
 
 ## HyperOperation
 
