@@ -83,7 +83,7 @@ end
 
 This makes it easy to keep asynchronous code out of your stores.
 
-HyperOperations will *always* return a *Promise*.  If an Operation's run method returns something other than a promise it will be wrapped in a resolved promise.  This lets you easily chain Operations, regardless of their internal implementation:
+HyperOperations will *always* return a *Promise*.  If an Operation's execute method returns something other than a promise it will be wrapped in a resolved promise.  This lets you easily chain Operations, regardless of their internal implementation:
 
 ```ruby
 class QuickCheckout < HyperOperation
