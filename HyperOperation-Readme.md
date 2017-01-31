@@ -291,7 +291,7 @@ end
 
 ### Flux and Operations
 
-Hyperloop is a merger of the concepts of the Flux pattern, the Mutation Gem, and Trailblazer Operations.
+Hyperloop is a merger of the concepts of the Flux pattern, the [Mutation Gem](https://github.com/cypriss/mutations), and Trailblazer Operations.
 
 We chose the name `Operation` rather than `Action` or `Mutation` because we feel it best captures all the capabilities of a HyperOperation.  Nevertheless HyperOperations are fully compatible with the Flux Pattern.
 
