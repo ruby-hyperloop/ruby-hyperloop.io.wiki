@@ -1,28 +1,40 @@
 ```ruby
 module HyperStore
   module ClassMethods 
-    def public_state(name = nil, opts = {})
+    def state_reader(*args)
+      name, opts = [args.first.is_a?(Hash) ? nil : args.shift,  args[0] || {}]
       opts = {name => nil}.merge(opts) if name
-      puts "calling public_state(#{opts})"
+      opts[:scope] ||= :instance
+      puts "defining public_state(#{opts})"
+    end
+    def private_state(*args)
+      name, opts = [args.first.is_a?(Hash) ? nil : args.shift,  args[0] || {}]
+      opts[:as] = nil
+      state_reader(name, opts)
     end
   end
   class Base  
     def self.inherited(child)
       child.extend(ClassMethods)
-      child.singleton_class.define_singleton_method(:public_state) do |name = nil, opts = {}|
-        opts[:scope] ||= :class
-        child.public_state name, opts
+      [:state_reader, :private_state].each do |method|
+        child.singleton_class.define_singleton_method(method) do |*args|
+          name, opts = [args.first.is_a?(Hash) ? nil : args.shift,  args[0] || {}]
+          opts[:scope] ||= :class
+          child.send(method, name, opts)
+        end
       end
     end
   end
 end
 
 class Store < HyperStore::Base
-  public_state :foo_is_instance
-  public_state :foo_is_class, scope: :class
+  state_reader :foo_is_instance
+  state_reader :foo_is_class, scope: :class
+  state_reader foo_is_initialized: 12
   class << self 
-    public_state :bar_is_instance, scope: :instance
-    public_state :bar_is_class
+    state_reader :bar_is_instance, scope: :instance
+    state_reader :bar_is_class
+    state_reader bar_is_initialized: 12
   end
 end
 ```
