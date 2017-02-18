@@ -106,14 +106,33 @@ end
 ```ruby
 class GetRandomUserOperation < Hyperloop::Operation
   step scope: :class do 
-    exit @users.delete_at(rand(@users.length)) unless @users.blank?
+    next @users.delete_at(rand(@users.length)) unless @users.blank?
     @promise = get_more_users.then do |users|
       @users = users
     end if @promise.nil? || @promise.resolved?
-    @promise.then { execute }
+    @promise.then { run }
   end
 end
 ```
+
+
+```ruby
+class GetRandomUserOperation < Hyperloop::Operation
+  class << self
+    step { succeed_now_with @users.delete_at(rand(@users.length)) unless @users.blank? }
+    step { succeed_now_with @promise.then { run } if @promise && !@promise.resolved? }
+    step { @promise = get_more_users.then { |users| @users = users } }
+    step { run }
+  end
+end
+```
+
+```
+going to failure track?  exceptions!  failed promises!  fail raises an exception!  handy
+
+skipping to end succeed_now / succeed_now_with
+
+execute still exists and can be used for recursive calls, or just if you want a simple definition instead of steps.
 
 
 
