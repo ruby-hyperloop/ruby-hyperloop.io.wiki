@@ -54,7 +54,7 @@ class Announcement < Hyperloop::ServerOp
   validate { params.receiver = User.find_by_login(params.receiver) }
   dispatch { params.receiver } 
 end
-``
+```
 
 Likewise we use the trailblazer `step` in place of execute,
 
