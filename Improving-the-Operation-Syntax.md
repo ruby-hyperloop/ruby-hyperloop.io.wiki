@@ -13,9 +13,9 @@ class Announcement < Hyperloop:ServerOp
 end
 ```
 
-why? Its inconsistent... we have a mix of macro declarations (param and dispatch_to) and methods (validate, execute).  This is not only internally inconsistent, but also inconsistent with the Components class.  
+why? It's inconsistent... we have a mix of macro declarations (param and dispatch_to) and methods (validate, execute).  This is not only internally inconsistent, but also inconsistent with the Components class.  
 
-Its also makes `validate` problematic.  If I going to create a base class Operation (like AdminOperation) which has a validate method, then I really want my subclasses to also run my validate method (contrary to normal ruby inheritence rules)
+It also makes `validate` problematic.  If I going to create a base class Operation (like AdminOperation) which has a validate method, then I really want my subclasses to also run my validate method (contrary to normal ruby inheritance rules)
 
 ```ruby
 class AdminOp < Hyperloop::ServerOp
@@ -40,7 +40,28 @@ end
 
 It is quite possible to make sure that all superclass validate methods *will* get called, but it seems in bad taste.  As a developer I don't want to have to "remember" that this validate method works specially.
 
-To solve these problems I am thinking of using some more stuff stolen from Trailblazer 2.0
+To solve these problems we should use more ideas stolen from [Trailblazer 2.0](http://trailblazer.to/gems/operation/2.0/api.html) / [railway programming](http://fsharpforfunandprofit.com/rop/) / [monad](http://dry-rb.org/gems/dry-monads/)
+
+We make the structure of Operations a series of macros and callbacks including:
+
++ `param` declares params
++ `outbound` declares outbound dispatched data
++ `failure` callbacks that are run if anything before the failure point fails
++ `validate` callbacks that are run *after* params are processed.  returning false or raising an exception fails the validation.
++ `step` callbacks that are run after validations are complete
++ `dispatch` call backs are run as after the last step, and sends the params and outbound data to stores.
++ `on_dispatch` is how stores attach to the dispatches.
+
+Notes:
+
+### Validations and Failures
+
+incoming params are processed, and any validation failures are recorded.  To immediately exit the Operation at this point (without running further validations) you can add 
+
+`failure { abort! }` 
+
+but normally you want all the validations to be run and recorded.
+
 
 ```ruby
 class AdminOp < Hyperloop::ServerOp
@@ -92,6 +113,7 @@ we can say
 and now `def self.execute` becomes `step scope: :class` which is beautifully consistent with store syntax:
 
 ```ruby
+# old school:
 class GetRandomUserOperation < Hyperloop::Operation
   def self.execute
     return @users.delete_at(rand(@users.length)) unless @users.blank?
@@ -104,6 +126,7 @@ end
 ```
 
 ```ruby
+# now
 class GetRandomUserOperation < Hyperloop::Operation
   step scope: :class do 
     next @users.delete_at(rand(@users.length)) unless @users.blank?
@@ -117,22 +140,29 @@ end
 
 
 ```ruby
+# or even
 class GetRandomUserOperation < Hyperloop::Operation
   class << self
-    step { succeed_now_with @users.delete_at(rand(@users.length)) unless @users.blank? }
-    step { succeed_now_with @promise.then { run } if @promise && !@promise.resolved? }
-    step { @promise = get_more_users.then { |users| @users = users } }
+    step { return! @users.delete_at(rand(@users.length)) unless @users.blank? }
+    step { return! @promise.then { run } if @promise && !@promise.realized? }
+    step { @promise = get_more_users }
+    step { |users| @users = users }
     step { run }
   end
 end
 ```
 
-```
-going to failure track?  exceptions!  failed promises!  fail raises an exception!  handy
+going to failure track?  
++ exceptions move to failure track 
++ failed promises move to failure track  
++ fail (this simply which raises an exception)
 
-skipping to end succeed_now / succeed_now_with
 
-execute still exists and can be used for recursive calls, or just if you want a simple definition instead of steps.
+skipping to end:  return! and abort!
+
+use self.class.run to rerun the operation
+
+
 
 
 
