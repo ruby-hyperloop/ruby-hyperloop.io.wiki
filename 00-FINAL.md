@@ -18,7 +18,7 @@ Hyperloop lets you write code that is directed toward solving the user's needs i
 
 Hyperloop is an Isomorphic Web Application Framework consisting of Components, Operations, Models, Policies, and Stores. This structure is analogous to and replaces the older MVC architecture, but with a more logical and finer grained division of labor.  
 
-![](/images/HSCOMP-schematic.png)
+![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/sprint/source/images/HSCOMP-schematic.png)
 
 + **Components** describe how the UI will display the *current* application state and how it will handle user actions.  Using React Components automatically rerender parts of the display as state changes due to local or remote activities.
 + **Operations** encapsulate activities. In an MVC architecture operations end up either in controllers, models or some other secondary construct such as service objects, helpers, or concerns. Here they are first class objects.
