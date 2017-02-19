@@ -50,7 +50,7 @@ end
 
 Notice how our component directly scopes the `Book` model and reads the `name` attribute.  Models are dynamically synchronized to all connected and authorized clients using ActionCable, pusher.com or polling.  The synchronization is completely automatic and magical to behold.
 
-## Operations (coming soon)
+## Operations 
 
 Hyperloop *recommends* that only scopes, relations, and validations are described in model classes. All business logic can be encapsulated in reusable *isomorphic* Operations that do not complicate your Models or Components.  Each Operation is a self-contained piece of logic that does one simple thing.  
 
