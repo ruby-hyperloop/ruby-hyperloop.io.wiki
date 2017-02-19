@@ -1,12 +1,12 @@
 # GEMS
 
-Hyperloop Components ---> HyperReact Gem
-Hyperloop Models ---> HyperMesh Gem
-Hyperloop Stores ---> HyperStore Gem
-Hyperloop Operations ---> HyperOperation Gem
-Hyperloop Specs ---> HyperSpec Gem
-Hyperloop Rails Installer ---> HyperRails Gem
-** where are Policies?**
++ Hyperloop Components ---> HyperReact Gem
++ Hyperloop Models ---> HyperMesh Gem
++ Hyperloop Stores ---> HyperStore Gem
++ Hyperloop Operations ---> HyperOperation Gem
++ Hyperloop Specs ---> HyperSpec Gem
++ Hyperloop Rails Installer ---> HyperRails Gem
++ ** where are Policies?**
 
 # Hyperloop Architecture
 
