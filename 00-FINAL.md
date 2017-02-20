@@ -33,7 +33,7 @@ Hyperloop is an Isomorphic Web Application Framework consisting of Components, O
 
 ![](https://github.com/ruby-hyperloop/ruby-hyperloop.io/blob/sprint/source/images/HSCOMP-schematic.png)
 
-+ **Components** describe how the UI will display the *current* application state and how it will handle user actions.  Using React Components automatically rerender parts of the display as state changes due to local or remote activities.
++ **Components** describe how the UI will display the *current* application state and how it will handle user actions.  React Components automatically rerender parts of the display as state changes due to local or remote activities.
 + **Operations** encapsulate activities. In an MVC architecture operations end up either in controllers, models or some other secondary construct such as service objects, helpers, or concerns. Here they are first class objects.
 + **Models** can now focus on one thing and that is the structure of the data as it is persisted.  Any business logic is moved to Operations.
 + **Policies** keep authorization logic out of models, and operations, and also allows the isomorphic transport mechanism to know what and when to communicate between client and server.
@@ -45,7 +45,7 @@ This overview will take you through all the main Hyperloop architectural layers.
 
 ## Components
 
-You build your UI using React Components described as Ruby classes.  Within your Components, you can display other components, change state, access models, or communicate with third party APIs.  Typically you will want to use Operations to encapsulate these activities.  Here is a simple example using our `AddBookToBasket` operation.
+You build your UI using React Components described as Ruby classes.  Within your Components, you can display other components, change state, access models, or communicate with third party APIs.  Typically you will want to use Operations to encapsulate these activities.  Here is a simple example using an `AddBookToBasket` operation, which will define later.
 
 ```ruby
 class BookList < React::Component::Base
@@ -65,22 +65,19 @@ Notice how our component directly scopes the `Book` model and reads the `name` a
 
 ## Operations 
 
-Hyperloop *recommends* that only scopes, relations, and validations are described in model classes. All business logic can be encapsulated in reusable *isomorphic* Operations that do not complicate your Models or Components.  Each Operation is a self-contained piece of logic that does one simple thing.  
+Hyperloop *recommends* that only scopes, relations, and validations are described in model classes. All business logic can be encapsulated in reusable *isomorphic* Operations that do not complicate your Models or Components.  Each Operation is a self-contained piece of logic that does one simple thing, as defined by a series of steps.
 
 ```ruby
-class AddToActingUsersWatchList < Hyperloop::Operation
+class AddToActingUsersWatchList < Hyperloop::ServerOp
   # Add a book to the current acting_user's watch list, and
   # send an initial email about the book.
-
+  param :acting_user
   param :book, type: Book
-  # Operations have access to the current 'acting_user'
-  # so we do not need to pass it as a parameter.
-
-  def execute
-    return if acting_user.watch_list.include? params.book
-    WatchListMailer.new_book_email\
-      WatchList.create(user: acting_user,  book: params.book)
-  end
+  # Operations will automatically be supplied with the
+  # current 'acting_user'.
+  step { succeed! if params.acting_user.watch_list.include? params.book }
+  step { WatchList.create(user: params.acting_user,  book: params.book) }
+  step { |watch_list| WatchListMailer.new_book_email watch_list }
 end
 ```
 
@@ -89,14 +86,13 @@ Pretty simple.  Typically code like this might be found in a controller which ma
 Of course, Operations can invoke other Operations:
 
 ```ruby
-class AddBookToBasket < Hyperloop::Operation
+class AddBookToBasket < Hyperloop::ServerOp
   # Add a book to the basket and add to users watchlist
+  param :acting_user
   param :book, type: Book
 
-  def execute
-    acting_user.basket << book
-    AddToActingUsersWatchList(book: params.book)
-  end
+  step { params.acting_user.basket << book }
+  step { AddToActingUsersWatchList(params) }
 end
 ```
 
@@ -122,7 +118,7 @@ Changes made to Models on a client or server are **automatically synchronized** 
 
 ## Policies
 
-While communication between the client and server is automatic it does need to be authorized.  This is accomplished by *regulations* which can be grouped into pundit style Policy classes.  This allows your access rules to be described separately from your Models and Operations.
+While communication between the client and server is automatic it does need to be authorized.  This is accomplished by *regulations* which can be grouped into pundit style Policy classes.  This allows your access rules to be described separately from your Models.
 
 ```ruby
 class BookPolicy
@@ -133,12 +129,6 @@ class BookPolicy
   end
   # but only acting_user's who are admins can make changes to Books
   allow_change(on: [:create, :update]) { acting_user.admin? }
-end
-
-class OperationPolicy
-  # We need AddToActingUsersWatchList to execute on the server but
-  # it can be invoked from the client if there is a logged in user.
-  AddToActingUsersWatchList.execute_on_server { acting_user }
 end
 ```
 
@@ -153,7 +143,7 @@ Anything but a completely static web page will have dynamic states that change b
 For example here is Store that keeps track of time at a given location:
 
 ```ruby
-class WorldClock < HyperStore
+class WorldClock < Hyperloop::Store
   # Keep track of the time at multiple locations
   attr_reader :name
   attr_reader :lattitude
@@ -171,8 +161,8 @@ class WorldClock < HyperStore
 
   def WorldClock.gmt
     unless state.gmt
-      every(1) { state.gmt! = Time.now.gmt }
-      state.gmt! = Time.now
+      every(1) { mutate.gmt Time.now.gmt }
+      mutate.gmt Time.now
     end
     state.gmt
   end
@@ -196,6 +186,9 @@ end
 ```
 
 This will automatically rerender the contents of the 'new-york' DIV **whenever the store changes**
+
+
+**How about dispatching, and receiving dispatches** ?
 
 
 ## Benefits of COMPS Architecture
