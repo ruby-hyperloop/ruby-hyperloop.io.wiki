@@ -3,10 +3,12 @@
 + Hyperloop Components ---> HyperReact Gem
 + Hyperloop Models ---> HyperMesh Gem
 + Hyperloop Stores ---> HyperStore Gem
-+ Hyperloop Operations ---> HyperOperation Gem
++ Hyperloop Operations & Policies ---> HyperOperation Gem
 + Hyperloop Specs ---> HyperSpec Gem
 + Hyperloop Rails Installer ---> HyperRails Gem
-+ ** where are Policies?**
+
+# How to write about COMPS
+Note on terminology: It's very refreshing to speak about Hyperloop Components, Stores, and Models instead of HyperReact components or HyperMesh models. Outside of the Hyperloop qualifier (which is rarely needed) you just flow into Components, Stores, and Models. I believe we need to update everything to read that way - only referencing the Gem by name when it is necessary to do so “Components are found in the HyperReact Gem, Stores are defined in the HyperStore Gem”, but outside of that the Gem names do not need to be a part of the description or text. This feels like it is working well, and unless anyone disagrees I am updating everything to read that way.
 
 # Hyperloop Architecture
 
