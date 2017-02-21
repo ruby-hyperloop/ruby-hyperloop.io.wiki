@@ -143,10 +143,22 @@ end
 # or even
 class GetRandomUserOperation < Hyperloop::Operation
   class << self
-    step { return! @users.delete_at(rand(@users.length)) unless @users.blank? }
-    step { return! @promise.then { run } if @promise && !@promise.realized? }
-    step { @promise = get_more_users }
-    step { |users| @users = users }
+    step { succeed! @users.delete_at(rand(@users.length)) unless @users.blank? }
+    step { succeed! @promise.then { run } if @promise && !@promise.realized? }
+    step { @promise = get_more_users.then { |users| @users = users } }
+    step { run }
+  end
+end
+```
+
+```ruby
+# or even
+class GetRandomUserOperation < Hyperloop::Operation
+  class << self
+    step scope: :class { succeed! @users.delete_at(rand(@users.length)) unless @users.blank? }
+    step scope: :class { succeed! @promise.then { run } if @promise && !@promise.realized? }
+    step scope: :class { @promise = get_more_users }
+    step scope: :class { |op, users| @users = users } }
     step { run }
   end
 end
@@ -158,7 +170,7 @@ going to failure track?
 + fail (this simply which raises an exception)
 
 
-skipping to end:  return! and abort!
+skipping to end:  succeed! and abort!
 
 use self.class.run to rerun the operation
 
