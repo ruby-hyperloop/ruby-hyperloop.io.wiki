@@ -1,4 +1,6 @@
-gem file dependencies:
+This describes how we get from the current mixed bag of HyperReact/Mesh gems to a a consistent set of Hyperloop gems (and hyperloop-express js files.)
+
+First the gem file dependencies:
 ```text
 
   hyperloop-config
@@ -17,13 +19,14 @@ gem file dependencies:
    |--hyper-rails (might use hyperloop config for control?)
 ```
 
-Notes
+###Notes
+
 #### hyperloop-config gem
 This just provides a standard way for the other gems to define config params that can be stored in a rails style initializer.  It is never needed to be directly referenced in a gemfile or require by the developer.
 
 #### Version Numbers and Content
 | gem | version | notes |
-|-----|---------|-------|
+|-----------------|---------|-------|
 | hyper-loop | 0.8 | initial release |
 | hyper-store | 0.8 | initial release |
 | hyper-operation | 0.8 | initial release |
@@ -64,4 +67,4 @@ To make the hyper-component transition we will
 
 The `hyper-model` gem should be basically compatible with the `hyper-mesh` gem.  So users are warned that hyper-mesh is going away we will do a hyper-mesh 0.6.0 release that prints a deprecation warning so developers will know to switch gem names.  (See the above hyper-react transition how this is done.)
 
-The 'hyper-model` gem will be implemented using Stores (for `state`) and Operations (for remote procedure call and broadcasting model updates, but no other changes should be needed.
+The `hyper-model` gem will be implemented using Stores (for `state`) and Operations (for remote procedure call and broadcasting model updates,) but no other changes should be needed.
