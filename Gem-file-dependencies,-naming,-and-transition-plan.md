@@ -50,6 +50,8 @@ Stores depend on `Hyperloop::Application::Boot`, which is an operation defined i
 
 There is no gem here, just JS files.  We will have two: hyperloop-express.js which includes hyper-component (and therefore hyper-store) and hyperloop-express-operation.js which brings in the `Hyperloop::Operation` class (but not the `Hyperloop::ServerOp` class)
 
+To support this the `hyper-operation` gem will have a `hyper-operation/client_only` require file.
+
 #### `hyper-react` gem -> `hyper-component` gem transition plan
 
 To make the hyper-component transition we will
