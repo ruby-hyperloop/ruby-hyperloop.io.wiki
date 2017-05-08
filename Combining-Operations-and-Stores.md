@@ -3,7 +3,7 @@ The [[HyperStore wiki page|hyperstore]] presented an example class called `GitHu
 Here is that class:
 
 ```ruby
-class GitHubUserStream < HyperStore::Base
+class GitHubUserStream < HyperLoop::Store
   # This store can have many instances.
   # Each instance provides a stream of unique GitHub user profiles
 
@@ -62,7 +62,7 @@ Lets refactor to use an Operation and while we are at it, we will make the class
 at initialization and giving the accessor methods generic names.  It will be up to the Operation to deliver a hash that has the hash keys we desire. 
 
 ```ruby
-class UserIconStream < HyperStore::Base
+class UserIconStream < Hyperloop::Store
   # Create a new Icon Stream by passing an Operation that
   # returns a hash with the keys :name, :avatar and :website.
   def initialize(select_random_user_operation)
