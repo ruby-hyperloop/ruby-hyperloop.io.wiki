@@ -13,7 +13,7 @@ class GitHubUserStream < HyperStore::Base
   def reload!
     # Reload the state variable. 
     # Note that the syntax is just like in a React::Component
-    state.user! GitHubUserStream.select_random_user
+    mutate.user GitHubUserStream.select_random_user
   end
 
   # extract various attributes from the user hash
@@ -71,7 +71,7 @@ class UserIconStream < HyperStore::Base
   end
 
   def reload!
-    state.user! @select_random_user.call
+    mutate.user @select_random_user.call
   end
 
   [:name, :avatar, :website].each do |method|
