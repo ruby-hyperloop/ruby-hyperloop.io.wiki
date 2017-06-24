@@ -79,7 +79,10 @@ end
 In addition unlike Hyperloop::Component params,  Operation params are *not* reactive, and so you can assign to them as well:
 ```ruby
   params.some_value = 12
+
+
 ```
+THE USE OF REACTIVE ABOVE SHOULD HAVE A LINK TO A DEFINITION OF 'REACTIVE' KENB
 
 The parameter filter types and options are taken from the [Mutations](https://github.com/cypriss/mutations) gem with the following changes:
 
