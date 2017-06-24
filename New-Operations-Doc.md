@@ -28,9 +28,9 @@ KEN: WHAT FOLLOWS IS MY FIRST ATTEMPT AT REARRANGING THESE DOCS SO THEY FOLLOW T
 
 This documentation will outline Hyperloop's Operations classes and provide you with enough information and examples to show you how to implement them in your application. It is important for the get-go to understand that Operations are packaged as one neat package but perform three different functions:
 
-1. They encapsulate business logic which can then execute on the client or server
-2. They can be used as an implementation of the flux loop's action and action creator entities
-3. They can be used as a bi-directional RPC mechanism replacing a traditional API
++ Function 1: Operations encapsulate business logic
++ Function 2: Operations can dispatch messages
++ Function 3: Operations can replace an API through a bi-directional RPC mechanism
 
 KEN: I HAVE REORDERED THE THREE SECTIONS SO WE GET TO EXPLAIN THE FUNDEMENTALOF AN OPERATION IN SECTION 1, IN SECTION 2 WE ADD DISPATCHES AND RECEIVERS AND THEN IN THE LAST SECTION WE SHOW HOW AN OPERATION CAN BE INVOKED FROM THE CLIENT TO THE SERVER AND VISA VERSA.  
 
