@@ -16,9 +16,9 @@ title: Operations
 # Goals of the refactor:
 + In my years as a Senior Enterprise Architect at IBM, I gave a lot of presentations. We told speakers to (1) Tell 'em what you are going to tell 'em., (2) Tell 'em. (3) Tell 'em what you told 'em. Introduce a topic, deliver the topic, and then wrap up with some corroborating evidence about the topic. The same applies, slightly reordered, in technical writing.
 + I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
- + encapsulation of business logic
- + an RPC mechanism
-+ an implementation of the flux loop's action and action-creator entities.
+    + encapsulation of business logic
+    + an RPC mechanism
+    + an implementation of the flux loop's action and action-creator entities.
 
 ---
 
