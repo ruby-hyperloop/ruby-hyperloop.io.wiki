@@ -18,45 +18,25 @@ title: Operations
 + I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
     + encapsulation of business logic
     + an RPC mechanism
-    + an implementation of the flux loop's action and action-creator entities.
+    + an implementation of the flux loop's action and action creator entities.
 
 ---
 
+KEN: WHAT FOLLOWS IS MY FIRST ATTEMPT AT REARRANGING THESE DOCS SO THEY FOLLOW THE LOGIC PROPOSED BY MITCH, BREAKING DOWN OPERATIONS INTO THREE FUNCTIONS:
+
 ## Hyperloop Operations
 
+This documentation will outline Hyperloop's Operations classes and provide you with enough information and examples to show you how to implement them in your application. It is important for the get-go to understand that Operations are packaged as one neat package but perform three different functions:
+
+1. They encapsulate business logic which can then execute on the client or server
+2. They can be used as an implementation of the flux loop's action and action creator entities
+3. They can be used as a bi-directional RPC mechanism replacing a traditional API
+
+KEN: I HAVE REORDERED THE THREE SECTIONS SO WE GET TO EXPLAIN THE FUNDEMENTALOF AN OPERATION IN SECTION 1, IN SECTION 2 WE ADD DISPATCHES AND RECEIVERS AND THEN IN THE LAST SECTION WE SHOW HOW AN OPERATION CAN BE INVOKED FROM THE CLIENT TO THE SERVER AND VISA VERSA.  
+
+### Function 1: Operations encapsulate business logic
+
 Operations encapsulate business logic. In a traditional MVC architecture, Operations end up either in Controllers, Models or some other secondary construct such as service objects, helpers, or concerns. Here they are first class objects. Their job is to mutate state in the Stores and Models.
-
-+ `Hyperloop::Operation` is the base class for *Operations*.  
-+ An Operation orchestrates the updating of the state of your system.  
-+ Operations also wrap asynchronous operations such as HTTP API requests.  
-+ Operations serve the role of both Action Creators and Dispatchers described in the Flux architecture.  
-+ Operations also serve as the bridge between client and server.  An operation can run on the client or the server, and can be invoked remotely.
-
-Here is the simplest Operation:
-
-```ruby
-class Reset < Hyperloop::Operation
-end
-```
-
-To 'Reset' the system you would say
-```ruby
-  Reset() # short for Reset.run
-```
-
-Elsewhere your HyperStores can receive the Reset *Dispatch* using the `receives` macro:
-
-```ruby
-class Cart < Hyperloop::Store
-  receives Reset do
-    mutate.items Hash.new { |h, k| h[k] = 0 }
-  end
-end
-```
-
-Note that multiple stores can receive the same *Dispatch*.
-
-### Operation Structure
 
 An operation does the following things:
 
@@ -68,9 +48,19 @@ An operation does the following things:
 
 These are defined by series of class methods described below.
 
+### Operation Structure
+
++ `Hyperloop::Operation` is the base class for *Operations*.  
++ An Operation orchestrates the updating of the state of your system.  
++ Operations also wrap asynchronous operations such as HTTP API requests.  
+
+TODO
+
 ### Parameters
 
 Operations can take parameters when they are run.  Parameters are described and accessed with the same syntax as HyperReact components.
+
+CHANGE THIS EXAMPLE SO THAT IT DOES NOTGO INTO RECEIVERS AND DISPATCHERS AT THIS TIME, USE STEPS INSTEAD
 
 ```ruby
 class AddItemToCart < Hyperloop::Operation
@@ -113,30 +103,6 @@ The parameter filter types and options are taken from the [Mutations](https://gi
 ```
 
 All incoming params are validated against the param declarations, and any errors are posted to the `@errors` instance variable.  Extra params are ignored, but missing params unless they have a default value will cause a validation error.
-
-### Flux and Operations
-
-Hyperloop is a merger of the concepts of the Flux pattern, the [Mutation Gem](https://github.com/cypriss/mutations), and Trailblazer Operations.
-
-We chose the name `Operation` rather than `Action` or `Mutation` because we feel it best captures all the capabilities of a `Hyperloop::Operation`.  Nevertheless Operations are fully compatible with the Flux Pattern.  
-
-| Flux | HyperLoop |
-|-----| --------- |
-| Action | Hyperloop::Operation subclass |
-| ActionCreator | `Hyperloop::Operation.step/failed/async` methods |
-| Action Data | Hyperloop::Operation parameters |
-| Dispatcher | `Hyperloop::Operation#dispatch` method |
-| Registering a Store | `Store.receives` |
-<br>
-In addition Operations have the following capabilities:
-
-+ Can easily be chained because they always return promises.
-+ Clearly declare both their parameters, and what they will dispatch.
-+ Parameters can be validated and type checked.
-+ Can run remotely on the server.
-+ Can be dispatched from the server to all authorized clients.
-+ Can hold their own state data when appropriate.
-
 
 ### Defining Execution Steps
 
@@ -321,6 +287,132 @@ MyOperation.run ...params...
 ```ruby
 MyOperation.then(...params...) { alert 'operation completed' }
 ```
+
+### Instance Versus Class Execution Context
+
+Normally the Operation's steps are declared and run in the context of an instance of the Operation.  An instance of the Operation is created, runs and is thrown away.  
+
+Sometimes it's useful to run a step (or other macro such as `validate`) in the context of the class.  This is useful especially for caching values between calls to the Operation.  You can do this by defining the steps in the class context, or by providing the option `scope: :class` to the step.
+
+Note that the primary use should be in interfacing to outside APIs.  Don't hide your application state inside an Operation - Move it to a Store.
+
+```ruby
+class GetRandomGithubUser < Hyperloop::Operation
+  def self.reload_users
+    @promise = HTTP.get("https://api.github.com/users?since=#{rand(500)}").then do |response|
+      @users = response.json.collect do |user|
+        { name: user[:login], website: user[:html_url], avatar: user[:avatar_url] }
+      end
+    end
+  end
+  self.class.step do # as one big step
+    return @users.delete_at(rand(@users.length)) unless @users.blank?
+    reload_users unless @promise && @promise.pending?
+    @promise.then { run }
+  end
+end
+# or
+class GetRandomGithubUser < Hyperloop::Operation
+  class << self # as 4 steps - whatever you like
+    step  { succeed! @users.delete_at(rand(@users.length)) unless @users.blank? }
+    step  { succeed! @promise.then { run } if @promise && @promise.pending? }
+    step  { self.class.reload_users }
+    async { @promise.then { run } }
+  end
+end
+```
+
+An instance of the operation is always created to hold the current parameter values, dispatcher, etc.  The first parameter to a class level `step` block or method (if it takes parameters) will always be the instance.
+
+```ruby
+class Interesting < Hyperloop::Operation
+  param :increment
+  param :multiply
+  outbound :result
+  outbound :total
+  step scope: :class { @total ||= 0 }
+  step scope: :class { |op| op.params.result = op.params.increment * op.params.multiply }
+  step scope: :class { |op| op.params.total = (@total += op.params.result) }
+  dispatch
+end
+```
+
+### The Boot Operation
+
+Hyperloop includes one predefined Operation, `Hyperloop::Application::Boot`, that runs at system initialization.  Stores can receive `Hyperloop::Application::Boot` to initialize their state.  To reset the state of the application you can simply execute `Hyperloop::Application::Boot`
+
+### Function 2: Operations can dispatch messages
+
+### Flux and Operations
+
+Hyperloop is a merger of the concepts of the Flux pattern, the [Mutation Gem](https://github.com/cypriss/mutations), and Trailblazer Operations.
+
+We chose the name `Operation` rather than `Action` or `Mutation` because we feel it best captures all the capabilities of a `Hyperloop::Operation`.  Nevertheless Operations are fully compatible with the Flux Pattern.  
+
+| Flux | HyperLoop |
+|-----| --------- |
+| Action | Hyperloop::Operation subclass |
+| ActionCreator | `Hyperloop::Operation.step/failed/async` methods |
+| Action Data | Hyperloop::Operation parameters |
+| Dispatcher | `Hyperloop::Operation#dispatch` method |
+| Registering a Store | `Store.receives` |
+<br>
+In addition Operations have the following capabilities:
+
++ Can easily be chained because they always return promises.
++ Clearly declare both their parameters, and what they will dispatch.
++ Parameters can be validated and type checked.
++ Can run remotely on the server.
++ Can be dispatched from the server to all authorized clients.
++ Can hold their own state data when appropriate.
+
++ Operations serve the role of both Action Creators and Dispatchers described in the Flux architecture.  
++ Operations also serve as the bridge between client and server.  An operation can run on the client or the server, and can be invoked remotely.
+
+Here is the simplest Operation:
+
+```ruby
+class Reset < Hyperloop::Operation
+end
+```
+
+To 'Reset' the system you would say
+```ruby
+  Reset() # short for Reset.run
+```
+
+Elsewhere your HyperStores can receive the Reset *Dispatch* using the `receives` macro:
+
+```ruby
+class Cart < Hyperloop::Store
+  receives Reset do
+    mutate.items Hash.new { |h, k| h[k] = 0 }
+  end
+end
+```
+
+Note that multiple stores can receive the same *Dispatch*.
+
+### Dispatching With New Parameters
+
+The `dispatch` method sends the `params` object on to any registered receivers.  Sometimes it's useful to add additional outbound params before dispatching.  Additional params can be declared using the `outbound` macro:
+
+```ruby
+class AddItemToCart < Hyperloop::Operation
+  param :sku, type: String
+  param qty: 1, type: Integer, minimum: 1
+  outbound :available
+
+  step { HTTP.get('/inventory/#{params.sku}/qty') }
+  step { |response| params.available = response.to_i }
+  step { fail if params.qty > params.available }
+  dispatch
+end
+```
+
+
+### Function 3: Operations can replace an API through a bi-directional RPC mechanism 
+
 
 ### Server Operations
 
@@ -680,73 +772,3 @@ end
 ### Isomorphic Operations
 
 Unless the Operation is a Server Operation it will run where it was invoked.   This can be handy if you have an Operation that needs to run on both the server and the client.  For example an Operation that calculates the customers discount, will want to run on the client so the user gets immediate feedback, and then will be run again on the server when the order is submitted as a double check.
-
-### Dispatching With New Parameters
-
-The `dispatch` method sends the `params` object on to any registered receivers.  Sometimes it's useful to add additional outbound params before dispatching.  Additional params can be declared using the `outbound` macro:
-
-```ruby
-class AddItemToCart < Hyperloop::Operation
-  param :sku, type: String
-  param qty: 1, type: Integer, minimum: 1
-  outbound :available
-
-  step { HTTP.get('/inventory/#{params.sku}/qty') }
-  step { |response| params.available = response.to_i }
-  step { fail if params.qty > params.available }
-  dispatch
-end
-```
-
-### Instance Versus Class Execution Context
-
-Normally the Operation's steps are declared and run in the context of an instance of the Operation.  An instance of the Operation is created, runs and is thrown away.  
-
-Sometimes it's useful to run a step (or other macro such as `validate`) in the context of the class.  This is useful especially for caching values between calls to the Operation.  You can do this by defining the steps in the class context, or by providing the option `scope: :class` to the step.
-
-Note that the primary use should be in interfacing to outside APIs.  Don't hide your application state inside an Operation - Move it to a Store.
-
-```ruby
-class GetRandomGithubUser < Hyperloop::Operation
-  def self.reload_users
-    @promise = HTTP.get("https://api.github.com/users?since=#{rand(500)}").then do |response|
-      @users = response.json.collect do |user|
-        { name: user[:login], website: user[:html_url], avatar: user[:avatar_url] }
-      end
-    end
-  end
-  self.class.step do # as one big step
-    return @users.delete_at(rand(@users.length)) unless @users.blank?
-    reload_users unless @promise && @promise.pending?
-    @promise.then { run }
-  end
-end
-# or
-class GetRandomGithubUser < Hyperloop::Operation
-  class << self # as 4 steps - whatever you like
-    step  { succeed! @users.delete_at(rand(@users.length)) unless @users.blank? }
-    step  { succeed! @promise.then { run } if @promise && @promise.pending? }
-    step  { self.class.reload_users }
-    async { @promise.then { run } }
-  end
-end
-```
-
-An instance of the operation is always created to hold the current parameter values, dispatcher, etc.  The first parameter to a class level `step` block or method (if it takes parameters) will always be the instance.
-
-```ruby
-class Interesting < Hyperloop::Operation
-  param :increment
-  param :multiply
-  outbound :result
-  outbound :total
-  step scope: :class { @total ||= 0 }
-  step scope: :class { |op| op.params.result = op.params.increment * op.params.multiply }
-  step scope: :class { |op| op.params.total = (@total += op.params.result) }
-  dispatch
-end
-```
-
-### The Boot Operation
-
-Hyperloop includes one predefined Operation, `Hyperloop::Application::Boot`, that runs at system initialization.  Stores can receive `Hyperloop::Application::Boot` to initialize their state.  To reset the state of the application you can simply execute `Hyperloop::Application::Boot`
