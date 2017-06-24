@@ -1,6 +1,6 @@
 ---
 title: Operations
-Problems needing solving with the docs refactor:
+# Problems needing solving with the docs refactor:
 +  I think the fundamental issue here is that when we (I) first was thinking through operations it was first to address the flux loop issues. And that is how the doc is focused. Perhaps we need to redo so it focuses on the idea of Operations as a way to encapsulate business logic.
 + To be specific, the docs on ServerOps is very vague. 
 + The syntax and semantics of Operations, Dispatch and Receive are, basically non-existent. 
@@ -13,9 +13,9 @@ Problems needing solving with the docs refactor:
 + There is no code there that shows the use of the passed parameter within the Operation....but its true that the assumption (not a so good) is that the reader understands that operation params work just like component params
 +The operations examples sort of show one side or the other side, but not the whole beginning to end for one example. There is one: http://ruby-hyperloop.io/docs/operations/overview/#channels but its buried at the end. and complicated by the fact that its a server op with authorization etc. so here is a more complete example:
 
-Goals of the refactor:
+# Goals of the refactor:
 + In my years as a Senior Enterprise Architect at IBM, I gave a lot of presentations. We told speakers to (1) Tell 'em what you are going to tell 'em., (2) Tell 'em. (3) Tell 'em what you told 'em. Introduce a topic, deliver the topic, and then wrap up with some corroborating evidence about the topic. The same applies, slightly reordered, in technical writing.
-+ Also I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
++ I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
  + encapsulation of business logic
  + an RPC mechanism
 + an implementation of the flux loop's action and action-creator entities.
