@@ -1,5 +1,25 @@
 ---
 title: Operations
+Problems needing solving with the docs refactor:
++  I think the fundamental issue here is that when we (I) first was thinking through operations it was first to address the flux loop issues. And that is how the doc is focused. Perhaps we need to redo so it focuses on the idea of Operations as a way to encapsulate business logic.
++ To be specific, the docs on ServerOps is very vague. 
++ The syntax and semantics of Operations, Dispatch and Receive are, basically non-existent. 
++ If you attempt to read the section on Operations, the receiver is a Store, but there is no method of dispatching from a store. 
++ All you can do is trigger a render, which is useless with a ServerOp
++  @catmando told me that the 'step' operation is a 'stylistic' construct in a ServerOp, but necessary in an Operation because of asynchronous promises. That means nothing on the server side. So, a complete rewrite with a good example is required.
++ ServerOps are important to any rails developer, since they are the only way to trigger a backend service, like payment systems and so forth. I think that ServerOp is a cousin of Operation, and it inherits some functionality that is really can't use effectively. Not a criticism, but it must be clearly explained. 'step' in a ServerOp is synchronous, so it makes one wonder 'what is the point?'
++ The docs refer to Flux and so forth, and that violates a rule: 'don't make your readers to do research just to understand what you are saying' If we credit some other work, great, but we have to summarize what we did and how it is used, even if the reader never heard of the technology. Flux is new to me, for example.
++ Ctrl-F to the rescue, I found the reference, but, from what I can see, the reference is made in a separate Store component, with no documentation on how the data got from one Op to the Store. I would just like to see a simple parameter used in a normal Ruby context. At this point, Stores and Mutations gems just muddy the water.
++ There is no code there that shows the use of the passed parameter within the Operation....but its true that the assumption (not a so good) is that the reader understands that operation params work just like component params
++The operations examples sort of show one side or the other side, but not the whole beginning to end for one example. There is one: http://ruby-hyperloop.io/docs/operations/overview/#channels but its buried at the end. and complicated by the fact that its a server op with authorization etc. so here is a more complete example:
+
+Goals of the refactor:
++ In my years as a Senior Enterprise Architect at IBM, I gave a lot of presentations. We told speakers to (1) Tell 'em what you are going to tell 'em., (2) Tell 'em. (3) Tell 'em what you told 'em. Introduce a topic, deliver the topic, and then wrap up with some corroborating evidence about the topic. The same applies, slightly reordered, in technical writing.
++ Also I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
+ + encapsulation of business logic
+ + an RPC mechanism
++ an implementation of the flux loop's action and action-creator entities.
+
 ---
 
 ## Hyperloop Operations
