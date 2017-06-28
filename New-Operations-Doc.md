@@ -417,7 +417,6 @@ end
 
 ### Function 3: Operations can replace an API through a bi-directional RPC mechanism 
 
-
 ### Server Operations
 
 Operations will run on the client or the server.  Some Operations like `ValidateUserDefaultCC` probably need to check information server side, and make secure API calls to our credit card processor.  Rather than build an API and controller to "validate the user credentials" you simply specify that the operation must run on the server by using the `Hyperloop::ServerOp` class.
@@ -462,6 +461,10 @@ end
 ```
 
 Because Operations always return a promise, there is nothing to change on the client to call a Server Operation. A Server Operation will return a promise that will be resolved (or rejected) when the Operation completes (or fails) on the server.  
+
+### Isomorphic Operations
+
+Unless the Operation is a Server Operation it will run where it was invoked.   This can be handy if you have an Operation that needs to run on both the server and the client.  For example, an Operation that calculates the customers discount will want to run on the client so the user gets immediate feedback, and then will be run again on the server when the order is submitted as a double check.
 
 ### Keeping server code on the server
 
@@ -773,6 +776,51 @@ def self.deserialize_dispatch(object)
 end
 ```
 
-### Isomorphic Operations
+### Accessing the Controller
 
-Unless the Operation is a Server Operation it will run where it was invoked.   This can be handy if you have an Operation that needs to run on both the server and the client.  For example an Operation that calculates the customers discount, will want to run on the client so the user gets immediate feedback, and then will be run again on the server when the order is submitted as a double check.
+ServerOps the ability to receive the "controller" as a param. This is handy for low-level stuff (like login) where you need access to the controller. There is a subclass of ServerOp called ControllerOp that simply declares this param and will delegate any controller methods to the controller param. So within a `ControllerOp` if you say `session` you will get the session object from the controller.
+
+Here is a sample of the SignIn operation using the Devise Gem:
+
+```ruby
+class SignIn < Hyperloop::ControllerOp
+  param :email
+  inbound :password
+  add_error(:email, :does_not_exist, 'that login does not exist') { !(@user = User.find_by_email(params.email)) }
+  add_error(:password, :is_incorrect, 'password is incorrect') { !@user.valid_password?(params.password)  }
+ # no longer have to do this step { params.password = nil }
+  step { sign_in(:user, @user)  }
+end
+```
+You will notice in the code above that we have another parameter type in ServerOps, called inbound, which will not get dispatched.
+
+### Broadcasting to the current_session
+
+Let's say you would like to be able to broadcast to the current session. For example, after the user signs in we want to broadcast to all the browser windows the user happens to have open, so they can update.
+
+For this, we have a `current_session` method in the `ControllerOp` that you can dispatch to.
+
+```ruby
+class SignIn < Hyperloop::ControllerOp
+  param :email
+  inbound :password
+  add_error(:email, :does_not_exist, 'that login does not exist') { !(@user = User.find_by_email(params.email)) }
+  add_error(:password, :is_incorrect, 'password is incorrect') { !@user.valid_password?(params.password)  }
+  step { sign_in(:user, @user)  }
+  dispatch_to { current_session }
+end
+```
+The Session channel is special so to attach to the application to it you would say in the top level component:
+
+```ruby
+class App < Hyperloop::Component
+  after_mount :connect_session
+end
+```
+
+
+
+
+
+
+
