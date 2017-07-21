@@ -1,30 +1,8 @@
 ---
 title: Operations
-# Problems needing solving with the docs refactor:
-+  I think the fundamental issue here is that when we (I) first was thinking through operations it was first to address the flux loop issues. And that is how the doc is focused. Perhaps we need to redo so it focuses on the idea of Operations as a way to encapsulate business logic.
-+ To be specific, the docs on ServerOps is very vague. 
-+ The syntax and semantics of Operations, Dispatch and Receive are, basically non-existent. 
-+ If you attempt to read the section on Operations, the receiver is a Store, but there is no method of dispatching from a store. 
-+ All you can do is trigger a render, which is useless with a ServerOp
-+  @catmando told me that the 'step' operation is a 'stylistic' construct in a ServerOp, but necessary in an Operation because of asynchronous promises. That means nothing on the server side. So, a complete rewrite with a good example is required.
-+ ServerOps are important to any rails developer, since they are the only way to trigger a backend service, like payment systems and so forth. I think that ServerOp is a cousin of Operation, and it inherits some functionality that is really can't use effectively. Not a criticism, but it must be clearly explained. 'step' in a ServerOp is synchronous, so it makes one wonder 'what is the point?'
-+ The docs refer to Flux and so forth, and that violates a rule: 'don't make your readers to do research just to understand what you are saying' If we credit some other work, great, but we have to summarize what we did and how it is used, even if the reader never heard of the technology. Flux is new to me, for example.
-+ Ctrl-F to the rescue, I found the reference, but, from what I can see, the reference is made in a separate Store component, with no documentation on how the data got from one Op to the Store. I would just like to see a simple parameter used in a normal Ruby context. At this point, Stores and Mutations gems just muddy the water.
-+ There is no code there that shows the use of the passed parameter within the Operation....but its true that the assumption (not a so good) is that the reader understands that operation params work just like component params
-+The operations examples sort of show one side or the other side, but not the whole beginning to end for one example. There is one: http://ruby-hyperloop.io/docs/operations/overview/#channels but its buried at the end. and complicated by the fact that its a server op with authorization etc. so here is a more complete example:
-
-# Goals of the refactor:
-+ In my years as a Senior Enterprise Architect at IBM, I gave a lot of presentations. We told speakers to (1) Tell 'em what you are going to tell 'em., (2) Tell 'em. (3) Tell 'em what you told 'em. Introduce a topic, deliver the topic, and then wrap up with some corroborating evidence about the topic. The same applies, slightly reordered, in technical writing.
-+ I think we have to accept that you can slice operations several ways, as they perform in one neat package 3 different functions:
-    + encapsulation of business logic
-    + an RPC mechanism
-    + an implementation of the flux loop's action and action creator entities.
-
 ---
 
-KEN: WHAT FOLLOWS IS MY FIRST ATTEMPT AT REARRANGING THESE DOCS SO THEY FOLLOW THE LOGIC PROPOSED BY MITCH, BREAKING DOWN OPERATIONS INTO THREE FUNCTIONS:
-
-## Hyperloop Operations
+# Hyperloop Operations
 
 This documentation will outline Hyperloop's Operations classes and provide you with enough information and examples to show you how to implement them in your application. It is important for the get-go to understand that Operations are packaged as one neat package but perform three different functions:
 
@@ -32,9 +10,7 @@ This documentation will outline Hyperloop's Operations classes and provide you w
 + Function 2: Operations can dispatch messages
 + Function 3: Operations can replace an API through a bi-directional RPC mechanism
 
-KEN: I HAVE REORDERED THE THREE SECTIONS SO WE GET TO EXPLAIN THE FUNDEMENTALOF AN OPERATION IN SECTION 1, IN SECTION 2 WE ADD DISPATCHES AND RECEIVERS AND THEN IN THE LAST SECTION WE SHOW HOW AN OPERATION CAN BE INVOKED FROM THE CLIENT TO THE SERVER AND VISA VERSA.  
-
-### Function 1: Operations encapsulate business logic
+## Function 1: Operations encapsulate business logic
 
 Operations encapsulate business logic. In a traditional MVC architecture, Operations end up either in Controllers, Models or some other secondary construct such as service objects, helpers, or concerns. Here they are first class objects. Their job is to mutate state in the Stores and Models.
 
@@ -52,37 +28,22 @@ These are defined by series of class methods described below.
 
 + `Hyperloop::Operation` is the base class for *Operations*.  
 + An Operation orchestrates the updating of the state of your system.  
-+ Operations also wrap asynchronous operations such as HTTP API requests.  
++ An Operation can be used to encapsulate business logic
++ Operations can also wrap asynchronous operations such as HTTP API requests (we cover this later).
 
-TODO
+```ruby
+class LuckyDipOp < Hyperloop::Operation
+   def check_usage_policy
+     abort! if Discounter.tries > 2 # Discounter is a Store (defined elsewhere)
+   end
+   step { check_usage_policy }
+   step { Discounter.lucky_dip! }
+end
+```
 
 ### Parameters
 
 Operations can take parameters when they are run.  Parameters are described and accessed with the same syntax as HyperReact components.
-
-CHANGE THIS EXAMPLE SO THAT IT DOES NOT GO INTO RECEIVERS AND DISPATCHERS AT THIS TIME, USE STEPS INSTEAD.
-ADD AN EXAMPLE OF A REFERENCE TO ONE OR MORE PARAMS.  I THINK THAT SHOULD BE params.sku OR SOME SUCH, BUT IT IS NOT DEFINED.  I THINK A TECHNICAL READER WANTS TO KNOW EXACTLY WHAT IS COMING IN TO THE OPERATION AS PARAMETERS, AND HOW TO ACCESS THEM, BEFORE HE THINKS ABOUT STEPS. IT IS ALSO CONFUSING TO REFERENCE A PARAMETER TO THE OPERATION IN A SEPARATE CLASS, THE Store Cart.  HOW DID 'sku' GET VISIBLE TO 'Cart'? YOU HAVE TO KNOW ABOUT STORES AND RECEIVERS BEFORE YOU CAN GROK THAT. IT IS COMPLETELY REASONABLE TO REFER TO VALIDATION OF INCOMING PARAMS HERE, HOWEVER. ALSO, MENTION THE .run METHOD ON Operation FOR HOW TO INVOKE AN OPERATION. OTHERWISE, A SIMPLE TEST WILL FAIL AND TEARS WILL ENSUE. KENB
-
-```ruby
-class AddItemToCart < Hyperloop::Operation
-  param :sku, type: String
-  param qty: 1, type: Integer, min: 1
-end
-
-class Cart < Hyperloop::Store
-  receives AddItemToCart do
-    mutate.items[params.sku] += params.qty
-  end
-end
-```
-
-In addition unlike Hyperloop::Component params,  Operation params are *not* reactive, and so you can assign to them as well:
-```ruby
-  params.some_value = 12
-
-
-```
-THE USE OF REACTIVE ABOVE SHOULD HAVE A LINK TO A DEFINITION OF 'REACTIVE' KENB
 
 The parameter filter types and options are taken from the [Mutations](https://github.com/cypriss/mutations) gem with the following changes:
 
@@ -130,9 +91,7 @@ end
   failed  {  } # do this if anything above has failed
 ```
 
-Together `step` and `failed` form two *railway tracks*.  Initially execution proceeds down the success track until something goes wrong, then
-execution switches to the failure track starting at the next `failed` statement.  Once on the failed track execution continues performing each
-`failed` callback and skipping any `step` callbacks.
+Together `step` and `failed` form two *railway tracks*.  Initially execution proceeds down the success track until something goes wrong, then execution switches to the failure track starting at the next `failed` statement.  Once on the failed track execution continues performing each `failed` callback and skipping any `step` callbacks.
 
 Failure occurs when either an exception is raised or a promise fails (more on this in the next section.) The Ruby `fail` keyword can be used as a simple way to switch to the failed track.
 
@@ -261,6 +220,7 @@ end
 end
 ```
 Failures to validate params result in `Hyperloop::ValidationException` which contains a [Mutations error object](https://github.com/cypriss/mutations#what-about-validation-errors).
+
 ```ruby
 MyOperation.run.fail do |e|
   if e.is_a? Hyperloop::ValidationException
@@ -345,7 +305,7 @@ end
 
 Hyperloop includes one predefined Operation, `Hyperloop::Application::Boot`, that runs at system initialization.  Stores can receive `Hyperloop::Application::Boot` to initialize their state.  To reset the state of the application you can simply execute `Hyperloop::Application::Boot`
 
-### Function 2: Operations can dispatch messages
+## Function 2: Operations can dispatch messages
 
 ### Flux and Operations
 
@@ -414,8 +374,7 @@ class AddItemToCart < Hyperloop::Operation
 end
 ```
 
-
-### Function 3: Operations can replace an API through a bi-directional RPC mechanism 
+## Function 3: Operations can replace an API through a bi-directional RPC mechanism 
 
 ### Server Operations
 
