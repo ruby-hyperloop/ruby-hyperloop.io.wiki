@@ -183,7 +183,9 @@ if (observer == null) observer = nil;
 })(Opal);
 ```
 
-Which is 109 lines of pretty dense javascript.
+Which is 109 lines of pretty dense Javascript.
+
+How about minification: http://refresh-sf.com/
 
 Minified this will be 3,255 bytes, and then gzipping will reduce this to which minified-gzipped will be 1,190 bytes.  (a total 82% minification ratio)
 
