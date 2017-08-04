@@ -265,6 +265,6 @@ Writing the JS code really sucked.  It's not just that you have to write 30% mor
 
 But given this great "inefficiency" of Ruby code once compiled, doesn't this hurt Hyperloop?
 
-Not really.  Hyperloop (like Rails) is providing most of the functionality, so as demonstrated by the Todo App the actual "application" code is probably 4-5 times smaller than the same functionality in JS.  This means that the resulting compressed and gzipped payload is going to be just about the same.  
+Not really.  Hyperloop (like Rails) is providing most of the functionality, so as demonstrated by the Todo App the actual "application" code is probably 4-5 times smaller than the same functionality in JS.  This means that the resulting compressed and gzipped payload is going to be just about the same.  *Why is the application code 4-5X smaller when the above example is only 30% smaller?  Because at the application level you are accessing the rich facilities of hyperloop, while in the above example the saving is simply because of Ruby's expressiveness.*
 
 But the developer is writing code at a much higher level.  
