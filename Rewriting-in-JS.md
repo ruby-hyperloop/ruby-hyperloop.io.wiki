@@ -183,7 +183,9 @@ if (observer == null) observer = nil;
 })(Opal);
 ```
 
-Which is 109 lines of pretty dense javascript, which minified will be 3,255 bytes.  (50% minification ratio)
+Which is 109 lines of pretty dense javascript.
+
+Minified this will be 3,255 bytes, and then gzipping will reduce this to which minified-gzipped will be 1,190 bytes.  (a total 82% minification ratio)
 
 Here is the same functionality written in JS:
 
@@ -253,6 +255,16 @@ React.State = function () {
 
 Which is 60 lines of code - about 30% more than Ruby.
 
-However minified this will be only 334 bytes (84% compression), almost 10X smaller than the same compiled and compressed Ruby code.  
+However minified this is only 334 bytes and once gzipped is only 240 bytes (89% total compression), almost 5X smaller than the same compiled and compressed Ruby code.  
 
-This is because the compiled ruby code is very dense and more than 2X bigger than the original ruby code.  I would guess that if the compiled ruby code were formatted so that it was easily readable it would be at least twice as big again.  The other problem is that the compression ratio is much better for the straight javascript code.
+This is because the compiled ruby code is very dense and more than 2X bigger than the original ruby code.  I would guess that if the compiled ruby code were formatted so that it was easily readable it would be at least twice as big again.  The other problem is that minification compression ratio is much better for the straight javascript code.
+
+### Other Observations
+
+Writing the JS code really sucked.  It's not just that you have to write 30% more lines of code, but it's just the lack of any expressiveness.  Guards are harder to write; expressions like foo ||= ... become complicated obscuring what the code is trying to do; the lack of a robust Hash initializer is especially difficult in this modules' case; also niceties like `each`, `empty?` are missing, and on and on.  Frankly it was just a hot mess.
+
+But given this great "inefficiency" of Ruby code once compiled, doesn't this hurt Hyperloop?
+
+Not really.  Hyperloop (like Rails) is providing most of the functionality, so as demonstrated by the Todo App the actual "application" code is probably 4-5 times smaller than the same functionality in JS.  This means that the resulting compressed and gzipped payload is going to be just about the same.  
+
+But the developer is writing code at a much higher level.  
