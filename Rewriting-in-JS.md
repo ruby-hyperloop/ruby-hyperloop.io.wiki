@@ -72,8 +72,10 @@ React.State = function () {
   var _current_observer;
   var by_name = {};
   var bulk_update_flag = false;
+  var states = {};
   var set_observer = function (observer, k1, k2, value) {
-    if (!observer[k1]) { observer[k1] = {} }
+    if (!observer[k1]) { observer[k1] = new Object() }
+    if (!observer[k2]) { observer[k1][k2] = new Array() }
     observer[k1][k2] = value
   };
   var get_observer = function (observer, k1, k2) {
@@ -90,6 +92,18 @@ React.State = function () {
     }
     if (!object_needs_notification) { updates[object].push += [null, name, value] }
   }
+  var get_state = function(object, name, curr_observer) {
+    if (!current_observer) { curr_observer = current_observer }
+    if (curr_observer) { 
+      var names = get_observers[_new, curr_observer, object]
+      if (!names.includes(name)) { names.push(name) }
+    }
+    if (delayed_updates) {
+      var observers = delayed_updates[object][name]
+      if (observers) { observers[1].push(curr_observer) }
+    }
+    return (states[object] && states[object][name])
+  }   
 
   return {
     current_observer: function () { return _current_observer; }
@@ -107,28 +121,8 @@ React.State = function () {
         bulk_update_flag = saved_bulk_update_flag
       }
     }
-    
-	var myPrivateVar = "I can be accessed only from within YAHOO.myProject.myModule.";
-	
-	//"private" method:
-	var myPrivateMethod = function () {
-		YAHOO.log("I can be accessed only from within YAHOO.myProject.myModule");
-	}
-
-
-	return  {
-		myPublicProperty: "I'm accessible as YAHOO.myProject.myModule.myPublicProperty.",
-		myPublicMethod: function () {
-			YAHOO.log("I'm accessible as YAHOO.myProject.myModule.myPublicMethod.");
-
-			//Within myProject, I can access "private" vars and methods:
-			YAHOO.log(myPrivateVar);
-			YAHOO.log(myPrivateMethod());
-
-			//The native scope of myPublicMethod is myProject; we can
-			//access public members using "this":
-			YAHOO.log(this.myPublicProperty);
-		}
-	};
-
+    initialize_states: function (object, initial_values) {
+      states[object] = Object.assign({}, states[object] || {}, initial_values || {})
+    }
+  }
 }();
